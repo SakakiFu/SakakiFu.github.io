@@ -8,14 +8,14 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-JS_DIR = ROOT / "js"
+DATA_DIR = ROOT / "js" / "data"
 
 SERIES_FILES = [
-    ("plus", "せーはす Plus", "data-sehasu-plus.js"),
-    ("prayer", "劇場版大賣祈願", "data-movie-prayer.js"),
-    ("sehasu103", "せーはす 103", "data-sehasu-103.js"),
-    ("sehasu104", "せーはす 104", "data-sehasu-104.js"),
-    ("sehasu105", "せーはす 105", "data-sehasu-105.js"),
+    ("plus", "せーはす Plus", "sehasu-plus.js"),
+    ("prayer", "劇場版大賣祈願", "movie-prayer.js"),
+    ("sehasu103", "せーはす 103", "sehasu-103.js"),
+    ("sehasu104", "せーはす 104", "sehasu-104.js"),
+    ("sehasu105", "せーはす 105", "sehasu-105.js"),
 ]
 
 
@@ -64,7 +64,7 @@ def extract_locations_and_episodes(path: pathlib.Path):
 
 
 def main() -> int:
-    coords_path = JS_DIR / "map-location-coordinates.js"
+    coords_path = DATA_DIR / "map-coordinates.js"
     coords, dup_coords = parse_coordinates(coords_path)
     errors = []
     warnings = []
@@ -77,7 +77,7 @@ def main() -> int:
     total_empty_tls = 0
 
     for series_key, label, filename in SERIES_FILES:
-        fpath = JS_DIR / filename
+        fpath = DATA_DIR / filename
         if not fpath.exists():
             errors.append(f"找不到資料檔: {filename}")
             continue
