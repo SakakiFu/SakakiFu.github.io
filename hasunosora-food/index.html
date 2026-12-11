@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>" />
+    <meta name="description" content="蓮之空 11 位聲優在 IG、X 分享過的同款食物資料庫：157 筆紀錄，可依聲優、分類、關鍵字搜尋，點進去連回原始貼文。" />
+    <meta name="theme-color" content="#b9374f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="蓮之空聲優同款食物資料庫 — 11 位聲優" />
+    <meta property="og:description" content="11 位聲優、157 筆食物紀錄、18 家店，可搜尋篩選並連回原始貼文。" />
+    <title>蓮之空聲優同款食物資料庫 — 11 位聲優</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root{
+        --bg:#fdf8f1;
+        --surface:#ffffff;
+        --surface-2:#f7ecdd;
+        --ink:#2c2019;
+        --ink-soft:#6f5d4e;
+        --line:#e8d9c6;
+        --brand:#b9374f;        /* lotus crimson */
+        --brand-ink:#ffffff;
+        --brand-soft:#fbe7ea;
+        --green:#2f6f5e;
+        --green-soft:#e2efe9;
+        --gold:#c07f1f;
+        --gold-soft:#fbf0d7;
+        --chip:#ffffff;
+        --shadow:0 10px 28px rgba(90,52,20,.10);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#1d1712;
+          --surface:#2a211a;
+          --surface-2:#332820;
+          --ink:#f3e9dc;
+          --ink-soft:#c4ae97;
+          --line:#4a3a2d;
+          --brand:#e06a80;
+          --brand-ink:#2a1218;
+          --brand-soft:#452730;
+          --green:#7fc3ac;
+          --green-soft:#22392f;
+          --gold:#e5b45e;
+          --gold-soft:#3d3016;
+          --chip:#2a211a;
+          --shadow:0 10px 28px rgba(0,0,0,.35);
+        }
+      }
+
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Noto Sans TC",system-ui,sans-serif;
+        line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+      }
+      .ja{font-family:"Noto Sans JP","Noto Sans TC",sans-serif}
+      a{color:var(--green);font-weight:700}
+      button{font-family:inherit;cursor:pointer}
+      :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+      .wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:34px 0 8px}
+      .hero-top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+      h1{
+        font-family:"Noto Serif TC",serif;font-weight:900;
+        font-size:clamp(30px,5.4vw,46px);line-height:1.2;margin:0 0 8px;letter-spacing:.01em;
+      }
+      h1 .accent{color:var(--brand)}
+      .hero p.lede{margin:0;max-width:56ch;color:var(--ink-soft);font-size:16px}
+      .sample-banner{
+        margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+        background:var(--gold-soft);border:1px solid var(--gold);
+        border-radius:var(--radius);padding:12px 16px;font-size:14px;
+      }
+      .sample-banner svg{flex:none;margin-top:3px}
+      .sample-banner b{color:var(--gold)}
+      .profile-strip{
+        margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+        background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        padding:16px 18px;box-shadow:var(--shadow);
+      }
+      .profile-strip .big-avatar{
+        width:60px;height:60px;border-radius:50%;flex:none;background:var(--gold);color:#fff;
+        display:flex;align-items:center;justify-content:center;
+        font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;
+      }
+      .profile-strip .p-name{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;line-height:1.25}
+      .profile-strip .p-role{font-size:13.5px;color:var(--ink-soft)}
+      .profile-strip .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+      .stats{display:flex;gap:10px;flex-wrap:wrap}
+      .stat{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:10px 16px;min-width:96px;text-align:center;box-shadow:var(--shadow);
+      }
+      .stat .num{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;line-height:1.1}
+      .stat .lab{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+
+      /* ---------- Search / filters ---------- */
+      .panel{
+        background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        box-shadow:var(--shadow);padding:18px;margin-top:22px;
+      }
+      .search-row{display:flex;gap:10px;flex-wrap:wrap}
+      .search-box{flex:1 1 260px;position:relative}
+      .search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+      .search-box input{
+        width:100%;padding:10px 14px 10px 40px;font-size:16px;color:var(--ink);
+        background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
+      }
+      .search-box input::placeholder{color:var(--ink-soft)}
+      select{
+        padding:8px 12px;font-size:15px;color:var(--ink);
+        background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:44px;
+      }
+      .filter-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ink-soft);margin:16px 0 8px}
+      .chips{display:flex;flex-wrap:wrap;gap:8px}
+      .chip{
+        border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;min-height:38px;
+        display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,background .15s;
+      }
+      .chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
+      .chip .cnt{font-size:12px;background:var(--surface-2);color:var(--ink-soft);border-radius:999px;padding:1px 8px;font-weight:700}
+      .chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.25);color:inherit}
+      .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+      .chip[aria-pressed="true"] .dot{background:var(--brand-ink)!important}
+      .chip.cat[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+      .result-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 2px 12px}
+      .result-bar .count{font-size:15px}
+      .result-bar .count b{color:var(--brand);font-size:19px}
+      .text-btn{background:none;border:none;color:var(--ink-soft);font-size:14px;text-decoration:underline;padding:8px;min-height:38px}
+
+      /* ---------- Cards ---------- */
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+        display:flex;flex-direction:column;box-shadow:var(--shadow);
+      }
+      .card-art{height:118px;position:relative;display:flex;align-items:center;justify-content:center}
+      .card-art svg{width:76px;height:76px}
+      /* 有原帖照片的紀錄：示意圖位置改放縮圖 */
+      .card-art.has-thumb{height:152px;padding:0;display:block;background:#efe3d0}
+      .card-art.has-thumb .thumb{width:100%;height:100%;display:block}
+      .card-art.has-thumb .thumb svg{width:100%;height:100%;display:block}
+      /* X 原帖照片：蓋在重畫示意圖上，載入失敗移除後自動露出備援示意圖 */
+      .card-art.has-photo .photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .card-art .thumb-badge,.card-art .src-badge{z-index:2}
+      .dlg-art .dlg-photos{position:absolute;inset:0;display:flex}
+      .dlg-art .dlg-photos .photo-img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block}
+      .dlg-art .thumb-badge{z-index:2}
+      .thumb-badge{
+        position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;
+        background:rgba(44,32,25,.86);color:#fff;border-radius:999px;padding:3px 9px;letter-spacing:.02em;
+      }
+      .no-photo-badge{
+        position:absolute;left:10px;bottom:8px;font-size:10.5px;color:var(--ink-soft);
+      }
+      .art-ramen{background:#f6dfc8}.art-sweets{background:#f9dde3}.art-cafe{background:#e6ddcb}
+      .art-japanese{background:#dcebe2}.art-western{background:#f3e5c3}.art-fastfood{background:#f8dcc4}
+      @media (prefers-color-scheme: dark){
+        .art-ramen{background:#4a3520}.art-sweets{background:#4a2731}.art-cafe{background:#3d3626}
+        .art-japanese{background:#24382e}.art-western{background:#453a1e}.art-fastfood{background:#4a3018}
+      }
+      .src-badge{
+        position:absolute;top:10px;right:10px;font-size:11px;font-weight:900;letter-spacing:.06em;
+        background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 8px;
+      }
+      .sample-tag{
+        position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;
+        background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold);border-radius:6px;padding:2px 7px;
+      }
+      .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+      .who{display:flex;align-items:center;gap:9px}
+      .avatar{
+        width:34px;height:34px;border-radius:50%;flex:none;color:#fff;font-weight:900;font-size:15px;
+        display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;
+      }
+      .who .name{font-weight:700;font-size:14.5px;line-height:1.3}
+      .who .role{font-size:12px;color:var(--ink-soft);line-height:1.3}
+      .food-name{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;line-height:1.35;margin:2px 0 0}
+      .food-ja{font-size:13px;color:var(--ink-soft)}
+      .meta{font-size:13.5px;color:var(--ink-soft);display:grid;gap:3px}
+      .meta b{color:var(--ink);font-weight:700}
+      .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+      .tag{font-size:11.5px;background:var(--surface-2);border-radius:999px;padding:2px 9px;color:var(--ink-soft)}
+      .card-actions{margin-top:auto;padding-top:10px;display:flex;gap:8px}
+      .btn{
+        border-radius:10px;font-size:14px;font-weight:700;padding:9px 14px;min-height:40px;
+        border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+        display:inline-flex;align-items:center;gap:6px;justify-content:center;
+      }
+      .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);flex:1}
+      .btn.want[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+      .empty{
+        border:1.5px dashed var(--line);border-radius:18px;padding:44px 20px;text-align:center;color:var(--ink-soft);
+        background:var(--surface);
+      }
+      .empty .big{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;color:var(--ink);margin-bottom:6px}
+
+      /* ---------- Sections ---------- */
+      section.block{margin-top:52px}
+      h2{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3.6vw,29px);font-weight:900;margin:0 0 6px}
+      .sec-lede{color:var(--ink-soft);margin:0 0 18px;max-width:64ch}
+      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      @media (max-width:760px){.two-col{grid-template-columns:1fr}}
+      .box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+      .box h3{margin:0 0 10px;font-size:16.5px;font-weight:900}
+      .box p{margin:0 0 10px;font-size:14.5px;color:var(--ink-soft)}
+      .box p:last-child{margin-bottom:0}
+      pre{
+        margin:0;background:#241a12;color:#f3e3cb;border-radius:12px;padding:16px;
+        font-size:12.8px;line-height:1.7;overflow-x:auto;white-space:pre;
+        font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+      }
+      @media (prefers-color-scheme: dark){pre{background:#120d09}}
+      @media (max-width:640px){ pre{white-space:pre-wrap;word-break:break-word} }
+      pre .k{color:#e8a2b0}pre .s{color:#a8d3a2}pre .c{color:#9b8b78}
+      .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+      .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+      .step .n{
+        width:30px;height:30px;border-radius:50%;background:var(--green-soft);color:var(--green);
+        font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:14px;
+      }
+      .step h4{margin:0 0 4px;font-size:15px}
+      .step p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+      table.shops{width:100%;border-collapse:collapse;font-size:14.5px}
+      table.shops th,table.shops td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+      table.shops th{font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
+      table.shops tr:last-child td{border-bottom:none}
+      .shop-stack{display:grid;gap:0}
+      @media (max-width:640px){
+        table.shops thead{display:none}
+        table.shops tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+        table.shops td{display:block;border:none;padding:2px 8px}
+      }
+      .copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+      .copy-ok{font-size:13.5px;color:var(--green);font-weight:700;opacity:0;transition:opacity .2s}
+      .copy-ok.show{opacity:1}
+      footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--ink-soft)}
+
+      /* ---------- Dialog ---------- */
+      dialog{
+        border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);
+        max-width:560px;width:calc(100% - 32px);padding:0;box-shadow:0 24px 60px rgba(0,0,0,.28);
+      }
+      dialog::backdrop{background:rgba(30,18,10,.5)}
+      .dlg-art{height:130px;display:flex;align-items:center;justify-content:center;position:relative}
+      .dlg-art svg{width:88px;height:88px}
+      .dlg-art.has-thumb{height:210px;padding:0;display:block}
+      .dlg-art.has-thumb .thumb{width:100%;height:100%;display:block}
+      .dlg-art.has-thumb .thumb svg{width:100%;height:100%;display:block}
+      .dlg-art .dlg-close{z-index:3}
+      .dlg-body{padding:20px 22px 24px}
+      .dlg-body h3{font-family:"Noto Serif TC",serif;font-size:23px;margin:0 0 2px;font-weight:900}
+      .dlg-close{
+        position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;
+        border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:1;color:var(--ink);
+      }
+      dl.fields{display:grid;grid-template-columns:86px 1fr;gap:7px 14px;font-size:14.5px;margin:16px 0}
+      dl.fields dt{color:var(--ink-soft);font-size:13px;padding-top:2px}
+      dl.fields dd{margin:0}
+      .note-box{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+      .dlg-actions{display:flex;gap:10px;flex-wrap:wrap}
+      .dlg-actions .btn{flex:1}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===================== HERO ===================== -->
+      <nav aria-label="站內導覽" style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 0;font-size:.92rem"><a href="../hasunosora-guide/index.html">🌸 蓮ノ空外景與美食指南</a><span aria-hidden="true">·</span><a href="../hasunosora-guide/sehasu104.html">せーはす 104</a><span aria-hidden="true">·</span><a href="../hasunosora-guide/map.html">聖地美食巡禮地圖</a></nav>
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>蓮之空聲優<span class="accent">同款食物</span>資料庫</h1>
+            <p class="lede">收錄蓮之空 11 位聲優在 IG、X 分享過的食物，共 157 筆。先選聲優，再用關鍵字或分類搜尋，點卡片可連回原始貼文。貼文沒寫店名就留空不猜；只在照片裡出現、未確認有吃或喝的，會標成待確認。X 紀錄附原貼文照片，IG 紀錄為依描述重畫的示意圖。</p>
+          </div>
+          <div class="stats" aria-label="資料庫概覽">
+            <div class="stat"><div class="num" id="statSeiyuu">–</div><div class="lab">聲優人數</div></div>
+            <div class="stat"><div class="num" id="statFoods">–</div><div class="lab">食物紀錄</div></div>
+            <div class="stat"><div class="num" id="statCats">–</div><div class="lab">食物分類</div></div>
+            <div class="stat"><div class="num" id="statShops">–</div><div class="lab">店家</div></div>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="野中ここな簡介">
+          <span class="big-avatar" aria-hidden="true">野</span>
+          <div>
+            <div class="p-name ja">野中ここな</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 村野さやか（<span class="ja">村野さやか</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @cocona_nnk</span>
+            <span class="tag">X @cocona_nonaka</span>
+            <span class="tag">16 筆紀錄（1 筆待確認）</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="佐々木琴子簡介">
+          <span class="big-avatar" style="background:#4a6fa5" aria-hidden="true">佐</span>
+          <div>
+            <div class="p-name ja">佐々木琴子</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部・DOLLCHESTRA — 夕霧綴理（<span class="ja">夕霧つづり</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @sasaki_kotoko828</span>
+            <span class="tag">X @ssk_ktk828</span>
+            <span class="tag">51 筆紀錄（2 筆待確認）</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="楡井希実簡介">
+          <span class="big-avatar" style="background:#b9374f" aria-hidden="true">楡</span>
+          <div>
+            <div class="p-name ja">楡井希実</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 日野下花帆（<span class="ja">日野下花帆</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @nirei_nozomi_official</span>
+            <span class="tag">X @NozomiNirei</span>
+            <span class="tag">5 筆紀錄（1 筆待確認）</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="菅叶和簡介">
+          <span class="big-avatar" style="background:#2f6f5e" aria-hidden="true">菅</span>
+          <div>
+            <div class="p-name ja">菅叶和</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 大澤瑠璃乃（<span class="ja">大沢瑠璃乃</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @fuwafuwanna</span>
+            <span class="tag">X @kannkannna</span>
+            <span class="tag">8 筆紀錄</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="月音こな簡介">
+          <span class="big-avatar" style="background:#2a7f7f" aria-hidden="true">月</span>
+          <div>
+            <div class="p-name ja">月音こな</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 藤島慈（<span class="ja">藤島慈</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @cona.paw</span>
+            <span class="tag">X @KonaTsukine</span>
+            <span class="tag">23 筆紀錄</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="葉山風花簡介">
+          <span class="big-avatar" style="background:#7a8c2f" aria-hidden="true">葉</span>
+          <div>
+            <div class="p-name ja">葉山風花</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 徒町小鈴（<span class="ja">徒町小鈴</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @hayama_fuka_official</span>
+            <span class="tag">X @Hayama_Fuka</span>
+            <span class="tag">4 筆紀錄</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="来栖りん簡介">
+          <span class="big-avatar" style="background:#8c5a2b" aria-hidden="true">来</span>
+          <div>
+            <div class="p-name ja">来栖りん</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 安養寺姫芽（<span class="ja">安養寺姫芽</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @ringring_rin</span>
+            <span class="tag">X @kurusurindesu</span>
+            <span class="tag">4 筆紀錄</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="三宅美羽簡介">
+          <span class="big-avatar" style="background:#8a5a7a" aria-hidden="true">三</span>
+          <div>
+            <div class="p-name ja">三宅美羽</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — セラス・柳田・リリエンフェルト（<span class="ja">セラス・柳田・リリエンフェルト</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @miyake_miu_</span>
+            <span class="tag">X @_mmiya_mm</span>
+            <span class="tag">15 筆紀錄</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="進藤天音簡介">
+          <span class="big-avatar" style="background:#4a7a8c" aria-hidden="true">進</span>
+          <div>
+            <div class="p-name ja">進藤天音</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 桂城泉（<span class="ja">桂城泉</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">IG @amane_shindo_official</span>
+            <span class="tag">X @amane_bushi</span>
+            <span class="tag">8 筆紀錄</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="花宮初奈簡介">
+          <span class="big-avatar" style="background:#a03d63" aria-hidden="true">花</span>
+          <div>
+            <div class="p-name ja">花宮初奈</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 乙宗梢（<span class="ja">乙宗梢</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">無 IG 帳號</span>
+            <span class="tag">X @hanamiya_nina</span>
+            <span class="tag">11 筆紀錄</span>
+          </div>
+        </div>
+        <div class="profile-strip" aria-label="櫻井陽菜簡介">
+          <span class="big-avatar" style="background:#2e6da4" aria-hidden="true">櫻</span>
+          <div>
+            <div class="p-name ja">櫻井陽菜</div>
+            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 百生吟子（<span class="ja">百生吟子</span>）聲優</div>
+          </div>
+          <div class="p-tags">
+            <span class="tag">無 IG 帳號</span>
+            <span class="tag">X @sakuraihi_na</span>
+            <span class="tag">12 筆紀錄</span>
+          </div>
+        </div>
+        <div class="sample-banner" role="note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#c07f1f" stroke-width="2"/><path d="M12 8v5M12 16.5v.5" stroke="#c07f1f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div><b>真實資料 — 最近一年 SNS 搜尋（2026 年 11 月 10 日查證，琴子 X 貼文兩批於 2026 年 11 月 11 日追加驗證、ここな X 貼文兩批、楡井希実、菅叶和與月音こな X 貼文於 2026 年 11 月 12 日追加驗證、葉山風花與来栖りん X 貼文於 2026 年 11 月 25 日追加驗證、三宅美羽與進藤天音 X 貼文於 2026 年 11 月 26 日追加驗證、花宮初奈與櫻井陽菜 X 貼文於 2026 年 11 月 26 日追加驗證、櫻井陽菜 X 媒體頁補查 3 筆與邊緣 7 筆於 2026 年 11 月 28 日追加驗證）：</b>野中ここな共 16 筆：Instagram（@cocona_nnk）7 筆（其中 2026 年 9 月 27 日的越南料理店用餐一筆依照片所見記錄，菜名未確認、店家留空），加上 X（@cocona_nonaka）貼文 9 筆。其中 7 筆是手動提供、已逐則打開查證的（2026 年 5 月 19 日、5 月 16 日、4 月 27 日、2 月 14 日、1 月 27 日、1 月 25 日、1 月 1 日），後 5 筆標為「照片所見」；另 1 筆是 Grok 第一段清單（2026 年 5 月 11 日至 11 月 11 日）後，於 2026 年 11 月 12 日逐則開啟原帖驗證加入的——2026 年 11 月 10 日的薑汁汽水與蘋果汁（照片中有飲料、她在文字裡標明名稱，但未確認有喝，標為待確認），本文沒有寫店名。同批驗證加入的 9 月 27 日與親友在餐廳用餐（照片所見，菜名未確認）、8 月 5 日直播結束後大家一起吃的獎勵食物（內容未寫明）2 筆，已移除。Grok 這段清單共列 10 則：5 月 18 日的手捲壽司已在庫內（庫內日期記為 5 月 19 日），沒有重複加入；其餘 6 則逐則驗證後未加入——11 月 3 日照片裡的容器食物無法辨識品項（僅能懷疑是布丁或醬類）、10 月 13 日的「Coco麺」是節目企劃名稱而非實際用餐、7 月 11 日是叮嚀粉絲吃飯休息、6 月 9 日的漢堡只是節目標題與 emoji、6 月 8 日只提到最近曾與嘉賓去吃飯但沒寫食物、5 月 23 日是邀約吃飯尚未成行，都不是她本人的飲食紀錄。她的 IG 在 2026 年 2 月 4 日之前、X 在手動提供的 7 筆與 Grok 清單涵蓋範圍之外的貼文未能系統查閱，可能有遺漏。Grok 第二段清單（2025 年 11 月 11 日至 2026 年 5 月 10 日）共列 8 則，同樣於 2026 年 11 月 12 日逐則開啟原帖驗證，作者、日期與全文皆一致，其中 1 則加入——2026 年 2 月 13 日的海鮮丼，內文自述在節目收錄中吃了海鮮丼、續了約三碗（照片未清楚拍到丼飯，品項以文字自述為據），本文沒有寫店名；其餘 7 則未加入：2025 年 12 月 14 日與 11 月 19 日兩則照片裡確實在吃東西、但品項無法辨識，2026 年 1 月 17 日的たこ焼き與 2025 年 12 月 29 日的みかん都只是尚未吃的計畫，2026 年 3 月 18 日只提到吃東西的樣子、照片已刪除無法確認，2026 年 2 月 27 日與 1 月 27 日只有蛋糕 emoji、照片裡沒有食物。佐々木琴子共列 51 筆（49 筆已確認、2 筆待確認）：其中 2026 年 10 月 21 日至 11 月 11 日的 21 則 X 貼文，是 Grok 列出的清單，於 2026 年 11 月 11 日逐則開啟原帖驗證加入的——作者、日期與全文皆與清單一致，21 則本文都沒有寫店名；這 21 則裡 11 月 10 日的おかし與 11 月 7 日的瓦そば原本已在庫內（沒有重複加），瓦そば那則原本只有聚合器索引、沒有直接連結，這次已補上驗證過的連結，實際新增 19 筆。之後 Grok 第二段清單（2025 年 11 月 11 日至 2026 年 5 月 10 日）又給了 28 則有連結的貼文，同樣於 2026 年 11 月 11 日逐則開啟原帖驗證後全數加入，28 則本文也都沒有寫店名；這批以 2026 年 4、5 月較密，2026 年 3 月至 2025 年 11 月只有代表性的幾則，覆蓋仍不完整。但她的覆蓋缺口仍然大得多：她在 X 幾乎每天都發一篇「今日は○○を食べました」的貼文（暱稱「おいしかったです通信」），這一年推估約有 365 篇，食物通常只寫在文字裡、照片多半是她的貓；未登入只能看到最近約 5 篇，X 搜尋也會被導去登入，兩段 Grok 清單裡只有食物名稱、沒有日期與連結的部分無法驗證，未加入，所以這一年絕大多數舊貼文仍查不到。她的 IG 未登入會被擋下，靠搜尋索引只浮出 7 篇期間內貼文，其中沒有明確的食物貼文。兩人的貼文沒寫店名的紀錄一律不列地點。另已加入其餘 5 位有 IG 的聲優——楡井希実（@nirei_nozomi_official）、菅叶和（@fuwafuwanna）、月音こな（@cona.paw）、葉山風花（@hayama_fuka_official）、来栖りん（@ringring_rin）。葉山風花的 IG 在同一查證範圍內未找到可驗證的食物貼文，但她的 X（@Hayama_Fuka）後來由 Grok 列出清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 16 則），於 2026 年 11 月 25 日逐則開啟原帖驗證後加入 4 筆：2026 年 8 月 17 日的かき氷、2 月 27 日的 8番らーめん（店名寫在內文裡）、2 月 13 日的海鮮丼（菜名依照片所見、內文沒有寫），以及 2025 年 12 月 7 日的曲奇。同清單其餘 12 則未加入：11 月 9 日只是想買ラムネ周邊、10 月 31 日吃飯沒寫菜色、10 月 28 日三則都是講ラムネ喜好或角色好物、三角チョコパイ只是驚呼、8 月 21 日吃了魚但魚種不明、8 月 14 日茶被拿走沒喝到、4 月 21 日只是想吃どら焼き、2 月 14 日是推薦觀眾吃どん兵衛、12 月 26 日派對桌上的水果麵包沒說吃了、11 月 26 日章魚壽司只是收到。菅叶和的 IG 在同一查證範圍內亦未找到，但她的 X（@kannkannna）後來由 Grok 列出清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 6 則），於 2026 年 11 月 12 日逐則開啟原帖驗證後只加入 1 筆：2026 年 5 月 16 日 GiGOコラボカフェ的ルリちゃんジュース，同則提到的滿喫セット沒有寫出具體菜色、未列入。同清單其餘 5 則未加入：2026 年 11 月 3 日、10 月 3 日、5 月 9 日三則只泛稱吃了好吃的東西、沒寫品項，7 月 30 日是問綠色馬鈴薯能不能吃、還沒吃，2 月 22 日的まぜそば vlog 一則尚待決定、暫不加入。月音こな的 IG 在同一查證範圍內亦未找到，但她的 X（@KonaTsukine）後來由 Grok 列出清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 7 則），於 2026 年 11 月 12 日逐則開啟原帖驗證後只加入 1 筆：2026 年 11 月 1 日的サーターアンダギー，內文說好吃、照片裡她手持該食物，本文沒有寫店名。同清單其餘 6 則未加入：10 月 28 日只說想吃ピザまん、跑了近 10 家便利商店，沒寫有沒有買到吃到；10 月 25 日是朗讀劇裡福爾摩斯吃東西的橋段，不是她本人吃；9 月 11 日是草莓掉到地上；7 月 5 日內文只泛稱吃了好吃的東西、沒寫品項（照片裡有章魚燒，但這則尚待決定、暫不加入）；5 月 28 日只是說要去吃ピーマンの肉詰め、還沒吃；5 月 5 日只是拿到めんたいこ、還沒吃。楡井希実的 IG 在同一查證範圍內同樣未找到，但她的 X（@NozomiNirei）後來由 Grok 列出清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 12 則），於 2026 年 11 月 12 日逐則開啟原帖驗證後加入 5 筆：2026 年 6 月 13 日的蜜瓜麵包（照片拍到她正在吃）、5 月 16 日的ユメワズライ聖代（GiGOコラボカフェ，照片裡聖代與飲料清楚可見）、4 月 26 日的拉麵・炒飯・餃子、2026 年 1 月 27 日的豪華可可（姫芽ちゃん客製），以及 2025 年 12 月 22 日的巧克力樹幹蛋糕——最後這筆內文只寫在聖誕派對上吃了好吃的東西、沒寫品項，蛋糕只在照片裡被她拿在手上、沒拍到她在吃，標為照片所見與待確認，照片旁那瓶未開封的深綠色瓶裝飲料同樣未確認飲用、不列入；5 筆本文除 GiGO 那筆外都沒有寫店名。同清單其餘 7 則未加入：2026 年 11 月 8 日、10 月 26 日、10 月 24 日、4 月 20 日四則只是生日祝福加上蛋糕 emoji，不是食物貼文；5 月 21 日只是說之後要多吃好吃的、還沒吃；10 月 10 日只泛稱拍攝時有很多好吃的東西、1 月 16 日只是節目預告提到草莓採摘與做蛋糕的活動，都沒有寫明她實際吃了什麼。来栖りん後來在半年查證（2026 年 5 月 11 日至 11 月 11 日）找到 1 筆：2026 年 8 月 8 日的 IG 貼文，照片裡她正在吃一個錐狀食物（名稱看不出來），調酒只在桌上、沒拍到她在喝；店名 Harry's Cafe - Brasserie La Maree 只出現在照片裡的杯墊上，貼文文字與標籤都沒有寫，連同店名一起加入，並在紀錄中標明為照片所見。她的 X（@kurusurindesu）後來由 Grok 列出清單（共 6 則），同樣於 2026 年 11 月 25 日逐則開啟原帖驗證後加入 2 筆：2026 年 5 月 9 日的爆米花（內文自述好吃、照片裡她手持爆米花貼近嘴唇）與 5 月 17 日的薯條與巧克力爆米花（照片所見，內文只說是各家電影院的好吃東西、沒說她有吃，爆米花袋上的字樣無法辨識為店名、不列店家）。同清單其餘 4 則未加入：11 月 3 日蛋糕只是團隊驚喜送上、5 月 27 日只是風花邀她去吃甜點、12 月 26 日糖果屋是另外兩人在做、11 月 25 日影片裡她只是端著蛋糕加冰淇淋擺姿勢、沒看到她吃。花宮初奈與櫻井陽菜查無 IG 帳號，這次依站長指示改走 X 路線：兩人的 X 貼文由 Grok 列出清單（花宮 7 則、櫻井 7 則），於 2026 年 11 月 26 日逐則開啟原帖驗證，帳號確認為花宮初奈 @hanamiya_nina、櫻井陽菜 @sakuraihi_na，加入 4 筆：花宮初奈 2026 年 7 月 10 日郭公だんご的お団子（店名寫在內文裡、好吃到忘記拍照，那則的照片是繡球花、沒有食物照片）；其後翻閱花宮初奈的 X 媒體頁，又找到 9 則 Grok 文字搜尋漏掉的照片貼文，同樣逐則開啟原帖核對後加入（花宮初奈共 11 筆）：2026 年 11 月 19 日マリアージュフレール的大吉嶺紅茶與茶巧克力、7 月 26 日竹むら的あわぜんざい（推定）・揚げまんじゅう・メロンソーダ（竹むら與マリアージュフレール為新增店家，地區留空）、5 月 6 日こもかぶり、5 月 5 日她在料理直播親手做的番茄燉漢堡排、2 月 19 日手作オランジェット（此 3 則是她做或準備的、未確認食用，經經確認決定加入）、1 月 29 日星巴克巧克力飲品、1 月 10 日マリアージュフレールの草莓覆盆子塔與紅茶、2025 年 12 月 21 日雪人拿鐵，以及 2025 年 6 月 18 日清酒「あましゅ」（日期在一年範圍外，經站長親自指定破例加入），以及 2025 年 8 月 6 日粉紅色冰飲（品名不明，日期同樣在一年範圍外，經站長親自指定破例加入，照片所見、無店家）；2025 年 11 月 1 日的瑪麗亞吉伯爵茶與其他範圍外貼文未經確認、未加入；櫻井陽菜 2026 年 11 月 9 日秋季下午茶（照片所見，朋友請的生日下午茶、照片裡尚未開動，經經確認決定加入）、3 月 20 日ほうとう與天ぷら（文字依據；ほうとう裡她說好吃的那樣食材貼文沒有指明，回覆有人猜南瓜、那不是她說的，不採）、1 月 14 日星巴克抹茶冰沙風飲品（她寫「美味しいものを飲みました」，品名依照片外觀辨認、未確認；回覆猜的「玉露抹茶フラペチーノ」是回覆者的猜測，不當作正式品名；店名沿用既有的スタバ）。其餘未加入：花宮初奈 2026 年 1 月 2 日喝了一杯酒（種類未指明，經經確認決定不加）、9 月 4 日廣播聊最近迷上的お菓子（沒品名）、5 月 8 日粉絲料理比賽【えびぷと料理王グランプリ】公告、5 月 4 日做午餐直播預告、4 月 24 日直播預告（只有料理 emoji）、4 月 16 日介紹微波爐可用鍋具；櫻井陽菜 2026 年 11 月 9 日維也納咖啡（只是想喝、無照片）、10 月 20 日插畫裡有咖啡和蛋糕的感謝貼文（插畫食物不算）、2 月 24 日「ポテト、食べる？」（照片只有自拍）、1 月 1 日泛稱朝ごはん（尚未吃、內容未指明）。三宅美羽（セラス・柳田・リリエンフェルト聲優，IG @miyake_miu_、X @_mmiya_mm）與進藤天音（桂城泉聲優；IG @amane_shindo_official、X @amane_bushi）兩位的 X 貼文後來由 Grok 列出清單（三宅美羽兩段、進藤天音由 Grok 列出清單），於 2026 年 11 月 26 日逐則開啟原帖驗證後加入 22 筆：三宅美羽 14 筆（2026 年 11 月 13 日栗きんとん——原頁日期為日本時間 11 月 13 日，Grok 清單寫 11 月 12 日是 UTC，這則比原範圍晚一天，經確認破例加入；11 月 10 日棒棒鶏、11 月 8 日ジャンドゥーヤ巧克力、11 月 7 日ペコちゃん焼き、11 月 3 日紫芋甜薯、10 月 25 日芭菲、10 月 22 日地瓜蛋糕、10 月 13 日十勝玉米夾心餅、5 月 9 日櫻花甜點與蜜瓜麵包、5 月 7 日小番茄與明太子法國麵包、5 月 5 日柏餅、4 月 26 日牛奶青汁、4 月 23 日優格——Grok 清單寫 4 月 22 日，差一天，以原頁為準、4 月 22 日玉米飯），其中新宿高島屋寫在貼文文字裡，オーベルジーヌ是便當照片標籤上所見；進藤天音 8 筆（10 月 20 日鬆餅、10 月 11 日 Paik's Coffee 元祖冰咖啡、8 月 26 日玉米拉麵、4 月 22 日蛋糕、4 月 16 日便當、4 月 8 日 HAPPY KEBAB 烤肉捲、3 月 6 日麥當勞套餐、2025 年 11 月 11 日草莓 Pocky——最後這筆是照片所見），其中 Paik's Coffee、HAPPY KEBAB 與マクドナルド三家店都是從照片辨認的。兩人其餘經逐則驗證排除的貼文未加入：三宅美羽的 2026 年 11 月 11 日糯米（只想料理方法）、11 月 9 日與 11 月 7 日與 5 月 10 日泛稱吃很多、11 月 6 日只說肚子餓、10 月 20 日地瓜造型帽、5 月 12 日與 5 月 11 日爆米花兩則與 10 月 25 日那則的青汁部分（經確認不加）、5 月 9 日想吃爆米花與冰淇淋日、5 月 8 日泛指觀影方式、5 月 6 日明太マヨ食パン（一般說法、無進食確認）、5 月 1 日與 4 月 27 日與 4 月 24 日與 4 月 18 日泛稱或預定、4 月 29 日預定做南瓜燉飯、4 月 20 日卡爾迪（品項不明且未吃）；進藤天音的 2026 年 11 月 11 日 Pocky 盒展示（沒吃）、9 月 24 日問午餐、4 月 27 日迪士尼海洋（品項無法辨認）、3 月 25 日 CRATZ（只有收到）、10 月 3 日 isaac toast 與 5 月 1 日鯛魚燒（經確認不加）。另於 2026 年 11 月 28 日，翻櫻井陽菜的 X 媒體頁逐則開啟原帖驗證後補上 3 筆：櫻井陽菜 2026 年 4 月 29 日薯條（與進藤天音出遊的貼文，內文「あまねに遊んでもらった日🏰」，4 張照片中第 4 張是她手持紅色杯裝薯條、正把一根送到嘴邊；場景是迪士尼樂園、杯身有迪士尼標誌，但貼文未寫店名，品名依照片辨認）與 6 月 12 日蜜瓜麵包（內文只有「🧡」，兩張照片都是她雙手拿著素白紙包裝的蜜瓜麵包，第 1 張已咬一口送到嘴邊），以及出自櫻井陽菜貼文的三宅美羽 2026 年 3 月 18 日烏骨鶏霜淇淋（內文「烏骨鶏ソフトクリームと、みやけ🧸」，照片是三宅手持甜筒、第 2 張正送到嘴邊吃；櫻井本人只有手臂在畫面左緣、未吃未拿，比照楡井希実 nirei-001 由他人貼文收錄本人的先例）；3 筆皆照片所見、皆無店家。其後同日依站長指示「邊緣的都加」，再加入同批媒體頁掃描找到的 7 筆邊緣紀錄：2026 年 9 月 30 日咖啡（粉絲俱樂部帳號 @hinappuccino 的貼文、由她本人轉發，照片拍到她正在喝咖啡，店名不可辨認）、9 月 18 日巧克力生日蛋糕（雜誌拍攝時慶生，她雙手捧著展示、未拍到吃）、9 月 16 日廣播《のんひな》兩人生日蛋糕（由主持搭檔捧著合照、無人吃）、9 月 13 日她自己生日活動『櫻井陽菜Birthday 2026』的蛋糕（店名 MARINE HOUSE 來自照片中蛋糕旁的卡片，為新增店家；她本人只有指尖入鏡）、8 月 28 日自助餐（食物只出現在被引用的 YouTube 影片縮圖裡）、2025 年 12 月 13 日麥當勞漢堡與飲料（她本人未入鏡，店名由包裝與杯身標誌辨認）、2025 年 11 月 11 日 Pocky 與 Pretz（廣播貼文，與搭檔各拿好幾盒合照、未拍到吃）；7 筆皆照片所見，每筆備註都標明為邊緣案例經確認加入。櫻井陽菜共 12 筆、三宅美羽共 15 筆，資料庫總數 157 筆。</div>
+        </div>
+      </header>
+
+      <!-- ===================== SEARCH ===================== -->
+      <div class="panel" role="search">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#6f5d4e" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="#6f5d4e" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="q" placeholder="搜尋食物、店名（中文或日文都可以）…" aria-label="關鍵字搜尋" />
+          </div>
+          <select id="sortSel" aria-label="排序方式">
+            <option value="new">排序：最新發文</option>
+            <option value="old">排序：最舊發文</option>
+            <option value="shop">排序：店名 A→Z</option>
+          </select>
+        </div>
+
+        <p class="filter-label">聲優</p>
+        <div class="chips" id="seiyuuChips">
+          <button type="button" class="chip" data-seiyuu="" aria-pressed="true">全部聲優</button>
+          <button type="button" class="chip" data-seiyuu="野中ここな" aria-pressed="false"><span class="dot" style="background:#c07f1f"></span><span class="ja">野中ここな</span><span class="cnt">16 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="佐々木琴子" aria-pressed="false"><span class="dot" style="background:#4a6fa5"></span><span class="ja">佐々木琴子</span><span class="cnt">51 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="楡井希実" aria-pressed="false"><span class="dot" style="background:#b9374f"></span><span class="ja">楡井希実</span><span class="cnt">5 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="菅叶和" aria-pressed="false"><span class="dot" style="background:#2f6f5e"></span><span class="ja">菅叶和</span><span class="cnt">1 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="月音こな" aria-pressed="false"><span class="dot" style="background:#2a7f7f"></span><span class="ja">月音こな</span><span class="cnt">1 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="葉山風花" aria-pressed="false"><span class="dot" style="background:#7a8c2f"></span><span class="ja">葉山風花</span><span class="cnt">4 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="来栖りん" aria-pressed="false"><span class="dot" style="background:#8c5a2b"></span><span class="ja">来栖りん</span><span class="cnt">3 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="三宅美羽" aria-pressed="false"><span class="dot" style="background:#8a5a7a"></span><span class="ja">三宅美羽</span><span class="cnt">0 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="進藤天音" aria-pressed="false"><span class="dot" style="background:#4a7a8c"></span><span class="ja">進藤天音</span><span class="cnt">0 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="花宮初奈" aria-pressed="false"><span class="dot" style="background:#a03d63"></span><span class="ja">花宮初奈</span><span class="cnt">1 筆</span></button>
+          <button type="button" class="chip" data-seiyuu="櫻井陽菜" aria-pressed="false"><span class="dot" style="background:#2e6da4"></span><span class="ja">櫻井陽菜</span><span class="cnt">3 筆</span></button>
+        </div>
+
+        <p class="filter-label">分類</p>
+        <div class="chips" id="catChips"></div>
+
+        <p class="filter-label">來源平台</p>
+        <div class="chips" id="srcChips">
+          <button type="button" class="chip" data-src="" aria-pressed="true">全部</button>
+          <button type="button" class="chip" data-src="IG" aria-pressed="false">Instagram</button>
+          <button type="button" class="chip" data-src="X" aria-pressed="false">X（Twitter）</button>
+        </div>
+
+        <p class="filter-label">照片</p>
+        <div class="chips">
+          <button type="button" class="chip" id="photoOnlyBtn" aria-pressed="false">只顯示有真實照片</button>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <div class="count" id="resultCount" aria-live="polite"></div>
+        <button type="button" class="text-btn" id="clearBtn">清除全部篩選</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="big" id="emptyTitle">找不到符合的食物</div>
+        <p id="emptyText">換個關鍵字，或清除部分篩選再試一次。</p>
+        <button type="button" class="btn" id="emptyClear">清除篩選</button>
+      </div>
+
+      <!-- ===================== SHOPS ===================== -->
+      <section class="block" aria-labelledby="shopH">
+        <h2 id="shopH">去過的店家</h2>
+        <p class="sec-lede">有店名的紀錄才會列在這裡：貼文有寫出店名，或像杯墊這種在照片裡看得清楚、並有標明來源的；沒寫店名的不猜地點、不會出現在這張表。目前 157 筆紀錄中有 24 筆有店名：野中ここな的スタバ與 GiGOコラボカフェ、楡井希実與菅叶和的 GiGOコラボカフェ、葉山風花的 8番らーめん、月音こな的ネッシーカフェ（聯名活動店家）、コッペ亭（包裝標籤與店家回覆）、貢茶（杯身標誌）、Carl's Jr.（包裝與杯身標誌）與 KUA'AINA（杯身標誌與回覆）、三宅美羽的新宿高島屋、花宮初奈的郭公だんご與竹むら是貼文寫的（都沒寫是哪間分店），来栖りん的 Harry's Cafe - Brasserie La Maree 是照片裡杯墊上所見、三宅美羽的オーベルジーヌ是便當照片標籤上所見、進藤天音的 Paik's Coffee 是照片裡杯套與店招所見、HAPPY KEBAB 是烤肉捲包裝上所見、進藤天音的マクドナルド是照片裡托盤與包裝可辨認的、櫻井陽菜的マクドナルド是照片裡包裝與杯身標誌辨認的、櫻井陽菜的スタバ與花宮初奈的スタバ是照片裡星巴克標誌辨認的、櫻井陽菜的 MARINE HOUSE 是照片中蛋糕旁的卡片所見、花宮初奈的マリアージュフレール兩筆中一筆內文與照片都有店名、另一筆是照片裡盤子與杯子標誌辨認的（這些同樣沒寫分店）。佐々木琴子的 51 筆、野中ここな其餘 14 筆、楡井希実其餘 4 筆、菅叶和其餘 7 筆、月音こな其餘 18 筆、葉山風花其餘 3 筆、来栖りん其餘 3 筆、三宅美羽其餘 13 筆、進藤天音其餘 5 筆、花宮初奈其餘 6 筆與櫻井陽菜其餘 9 筆都沒有寫店名。點「只看這間」可直接篩出該店的紀錄。</p>
+        <div class="box">
+          <table class="shops">
+            <thead><tr><th>店家</th><th>地區</th><th>被記錄次數</th><th>在這間店吃過的食物</th><th></th></tr></thead>
+            <tbody id="shopBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== ARCHITECTURE ===================== -->
+      <section class="block" aria-labelledby="archH">
+        <h2 id="archH">資料架構</h2>
+        <p class="sec-lede">沿用 sehasu104 現有的純靜態做法：一筆食物 = 人 + 食物 + 店家 + 來源四件事，<span class="ja">seiyuu</span> 欄位就是上方聲優篩選用的值。前端 JS 直接篩選，不需要後端。目前名單共 11 位聲優，11 位都已有紀錄；来栖りん已有 4 筆、楡井希実已有 5 筆、菅叶和已有 8 筆、月音こな已有 23 筆、葉山風花已有 4 筆、三宅美羽已有 15 筆、進藤天音已有 8 筆、花宮初奈已有 11 筆、櫻井陽菜已有 12 筆。</p>
+
+        <div class="two-col">
+          <div class="box">
+            <h3>一筆紀錄的欄位</h3>
+            <pre id="schemaPre">// data-food-nonaka.js / data-food-sasaki.js — 一人一檔
+{
+  id: "nonaka-001",
+  seiyuu: "野中ここな",      // 聲優篩選用的值
+  foodNameJa: "カフェラテとキッシュ",
+  foodNameZh: "咖啡拿鐵與鹹派",
+  category: "咖啡・茶",
+  shopId: "shop-sb",     // 對應店家表；貼文沒寫店名填 null，不猜
+  date: "2026-09-15",   // 發文日期
+  source: { platform: "IG", url: "https://www.instagram.com/p/DdTjd_7E1nL/" },
+  tags: ["貼文提及"],
+  note: "她在貼文裡說…",
+  // X 原帖有照片的加進 PHOTOS，卡片改放原貼文照片
+  // （載入失敗自動退回重畫示意圖）；
+  // IG 有照片的加進 THUMB_ALT／thumbSVG 放重畫示意圖，
+  // 沒有照片就維持分類示意圖
+  relatedEp: "sehasu104-…" // 選填
+}</pre>
+          </div>
+          <div class="box">
+            <h3>檔案結構（GitHub Pages）</h3>
+            <pre>hasunosora-food/
+  index.html                    <span class="c"># 本頁：11 位聲優共用</span>
+  js/data/
+    seiyuu-food-data.js         <span class="c"># 聲優、店家與 157 筆食物紀錄</span>
+    seiyuu-food-photos.js       <span class="c"># X 原貼文照片連結</span></pre>
+            <p style="margin-top:14px">一人一支資料檔：已有紀錄的野中ここな放在 <span class="ja">data-food-nonaka.js</span>、佐々木琴子放在 <span class="ja">data-food-sasaki.js</span>，主頁邏輯不用改，聲優篩選靠每筆的 <span class="ja">seiyuu</span> 欄位。来栖りん已有第一筆紀錄，放在 <span class="ja">data-food-kurusu.js</span>；楡井希実的 5 筆放在 <span class="ja">data-food-nirei.js</span>；菅叶和的 8 筆放在 <span class="ja">data-food-suga.js</span>；月音こな的 23 筆放在 <span class="ja">data-food-tsukine.js</span>；葉山風花的 4 筆放在 <span class="ja">data-food-hayama.js</span>；三宅美羽的 15 筆放在 <span class="ja">data-food-miyake.js</span>、進藤天音的 8 筆放在 <span class="ja">data-food-shindo.js</span>；花宮初奈的 11 筆放在 <span class="ja">data-food-hanamiya.js</span>、櫻井陽菜的 12 筆放在 <span class="ja">data-food-sakurai.js</span>。店家的經緯度可直接沿用現有的 <span class="ja">map-location-coordinates.js</span> 的寫法。</p>
+            <p>圖片處理分兩種：X 原帖有照片的紀錄（84 筆），卡片改放原貼文照片（照片取自原帖圖片，標為「原貼文照片」），照片載入失敗時自動改顯示依描述重畫的示意圖當備援；IG 原帖有照片的紀錄不下載原圖，卡片上方示意圖的位置改放依照片描述重畫的示意圖（標為「依描述重畫的示意圖」），詳情裡看大圖，原始照片連回原帖確認；沒有確認照片的紀錄維持分類示意圖，並標明「無確認照片・分類示意圖」。</p>
+          </div>
+        </div>
+
+        <h3 style="margin:26px 0 12px;font-size:16.5px">收集一筆新資料的流程</h3>
+        <div class="flow">
+          <div class="step"><div class="n">1</div><h4>看到她的貼文</h4><p>在 11 位聲優的 IG / X 看到食物照，先記下發文日期與貼文連結；像琴子這種只寫在文字裡的，也照樣記下來。</p></div>
+          <div class="step"><div class="n">2</div><h4>辨認食物與店家</h4><p>對照菜單、定位或留言確認店名；不確定就先在 note 標「待確認」。</p></div>
+          <div class="step"><div class="n">3</div><h4>套用範本新增一筆</h4><p>複製下方範本改內容；新店家才需要另外在店家表加一筆。</p></div>
+          <div class="step"><div class="n">4</div><h4>確認後再推上線</h4><p>推上 GitHub 前先檢查一遍連結與日期。</p></div>
+        </div>
+
+        <div class="box" style="margin-top:16px">
+          <h3>新增紀錄範本</h3>
+          <pre id="templatePre">{
+  id: "nonaka-0XX",    // 琴子用 sasaki-0XX、楡井用 nirei-0XX、菅用 suga-0XX、月音用 tsukine-0XX、葉山用 hayama-0XX、来栖用 kurusu-0XX、美羽用 miyake-0XX、天音用 shindo-0XX、花宮用 hanamiya-0XX、櫻井用 sakurai-0XX
+  seiyuu: "",          // 11 位之一：野中ここな / 佐々木琴子 / 楡井希実 / 菅叶和 / 月音こな / 葉山風花 / 来栖りん / 三宅美羽 / 進藤天音 / 花宮初奈 / 櫻井陽菜
+  foodNameJa: "",
+  foodNameZh: "",
+  category: "",        // 拉麵 / 甜點 / 咖啡・茶 / 和食 / 西式 / 速食 / 飲品
+  shopId: "",          // 先查店家表，沒有再新增
+  date: "YYYY-MM-DD",  // 發文日期
+  source: { platform: "IG", url: "" },
+  tags: [],
+  note: ""
+}</pre>
+          <div class="copy-row">
+            <button type="button" class="btn primary" id="copyBtn" style="flex:none">複製範本</button>
+            <span class="copy-ok" id="copyOk">已複製，貼到對應聲優的資料檔就能改</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>資料來源：野中ここな Instagram（@cocona_nnk）與 X（@cocona_nonaka）、佐々木琴子 Instagram（@sasaki_kotoko828）與 X（@ssk_ktk828）、楡井希実 X（@NozomiNirei）、菅叶和 X（@kannkannna）、月音こな X（@KonaTsukine）、葉山風花 X（@Hayama_Fuka）、来栖りん X（@kurusurindesu）、三宅美羽 X（@_mmiya_mm）、進藤天音 X（@amane_bushi）、花宮初奈 X（@hanamiya_nina）、櫻井陽菜 X（@sakuraihi_na），搜尋範圍 2025 年 11 月 10 日至 2026 年 11 月 11 日，於 2026 年 11 月 10 日查證（佐々木琴子 X 貼文兩批於 2026 年 11 月 11 日追加查證；野中ここな X 貼文兩批、楡井希実、菅叶和與月音こな X 貼文於 2026 年 11 月 12 日追加查證；葉山風花與来栖りん X 貼文於 2026 年 11 月 25 日追加查證；三宅美羽與進藤天音 X 貼文於 2026 年 11 月 26 日追加查證；花宮初奈與櫻井陽菜 X 貼文於 2026 年 11 月 26 日追加查證）。覆蓋不完整：野中ここな的 Instagram 2026 年 2 月 4 日之前、X 在手動提供貼文與 Grok 清單涵蓋範圍之外的貼文未能系統查閱，但手動提供的 7 則 X 連結（2026 年 5 月 19 日、5 月 16 日、4 月 27 日、2 月 14 日、1 月 27 日、1 月 25 日、1 月 1 日）已逐則打開查證並加入，後 5 則標為「照片所見」；另 Grok 第一段清單（2026 年 5 月 11 日至 11 月 11 日）列出的 10 則 X 貼文已於 2026 年 11 月 12 日逐則開啟原帖驗證，其中 1 則新增（11 月 10 日薑汁汽水與蘋果汁，照片所見、待確認）、2 則（9 月 27 日與親友在餐廳用餐、8 月 5 日直播後的獎勵食物）驗證加入後已依站長指示移除、1 則已在庫內未重複加入、6 則因非本人飲食紀錄或品項無法辨識未加入；另 Grok 第二段清單（2025 年 11 月 11 日至 2026 年 5 月 10 日）列出的 8 則 X 貼文已於 2026 年 11 月 12 日逐則開啟原帖驗證，其中 1 則新增（2026 年 2 月 13 日海鮮丼，內文自述在節目收錄中吃了海鮮丼、續了約三碗，照片未清楚拍到丼飯，品項以文字自述為據），7 則因品項無法辨識、僅為尚未吃的計畫或僅有蛋糕 emoji 未加入；佐々木琴子在 X 幾乎每天發一篇食物貼文，但未登入只能看到最近約 5 篇，這一年絕大多數未能直接查閱；2026 年 10 月 21 日至 11 月 11 日的 21 則改由Grok 清單、再逐則開啟原帖驗證後加入（新增 19 筆，另 2 筆原本已在庫內）；2025 年 11 月 22 日至 2026 年 5 月 10 日的 28 則再由Grok 第二段清單、同樣逐則開啟原帖驗證後加入，這批以 2026 年 4、5 月較多，2026 年 3 月至 2025 年 11 月僅有代表性的幾則，覆蓋仍不完整，她的 IG 也只靠搜尋索引找到 7 篇期間內貼文。佐々木琴子 2026 年 11 月 7 日的瓦そば一筆原先只有聚合器 Blogara 的索引、沒有直接貼文連結，已於 2026 年 11 月 11 日經 Grok 清單提供的連結開啟原帖驗證並補上連結；2026 年 9 月 18 日與 11 月 8 日兩筆 IG 只是照片裡出現飲品、未確認她有喝，標為待確認。她在高岡吃霜淇淋是 YouTube 行程的內容、不是 IG／X 貼文，故未列入。貼文未提及的店家與地點一律留空，不作推測。另已加入楡井希実（IG @nirei_nozomi_official、X @NozomiNirei）、菅叶和（IG @fuwafuwanna、X @kannkannna）、月音こな（IG @cona.paw）、葉山風花（IG @hayama_fuka_official、X @Hayama_Fuka）、来栖りん（IG @ringring_rin、X @kurusurindesu）五位聲優：其中葉山風花的 IG 在 2026 年 9 月 10 日至 11 月 10 日的查證範圍內未找到可驗證的食物貼文（未登入無法完整查閱 IG 貼文列表，不代表期間內完全沒有發過），但其 X 貼文由Grok 清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 16 則），已於 2026 年 11 月 25 日逐則開啟原帖驗證並加入 4 筆（2026 年 8 月 17 日かき氷、2 月 27 日 8番らーめん、2 月 13 日海鮮丼、2025 年 12 月 7 日曲奇），其餘 12 則因只是想買ラムネ周邊、吃飯沒寫菜色、只是講ラムネ喜好或角色好物、三角チョコパイ只是驚呼、吃了魚但魚種不明、茶被拿走沒喝到、只是想吃どら焼き、推薦觀眾吃どん兵衛、派對桌上的水果麵包沒說吃了，或章魚壽司只是收到，未加入；菅叶和的 IG 在同一範圍內亦未找到，但其 X 貼文由Grok 清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 6 則），已於 2026 年 11 月 12 日逐則開啟原帖驗證並加入 1 筆（2026 年 5 月 16 日 GiGOコラボカフェ的ルリちゃんジュース；同則提到的滿喫セット未寫出具體菜色，未列入），其餘 5 則因僅泛稱好吃的東西（2026 年 11 月 3 日、10 月 3 日、5 月 9 日）、只是問綠色馬鈴薯能不能吃（7 月 30 日），或尚待經確認決定（2026 年 2 月 22 日まぜそば vlog），未加入；月音こな的 IG 在同一範圍內亦未找到，但其 X 貼文由Grok 清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 7 則），已於 2026 年 11 月 12 日逐則開啟原帖驗證並加入 1 筆（2026 年 11 月 1 日サーターアンダギー；內文說好吃，照片裡她手持該食物，貼文未提及店家），其餘 6 則因只是想吃ピザまん（2026 年 10 月 28 日）、是朗讀劇角色吃東西（10 月 25 日）、草莓掉落（9 月 11 日）、內文只泛稱好吃的東西且照片裡的章魚燒尚待經確認決定（7 月 5 日）、只是說要去吃青椒鑲肉（5 月 28 日），或只是拿到明太子還沒吃（5 月 5 日），未加入；楡井希実的 IG 在同一範圍內亦未找到，但其 X 貼文由Grok 清單（2025 年 11 月 11 日至 2026 年 11 月 11 日，共 12 則），已於 2026 年 11 月 12 日逐則開啟原帖驗證並加入 5 筆（2026 年 6 月 13 日蜜瓜麵包、5 月 16 日ユメワズライ聖代、4 月 26 日拉麵・炒飯・餃子、2026 年 1 月 27 日豪華可可、2025 年 12 月 22 日巧克力樹幹蛋糕，其中樹幹蛋糕僅照片所見、未確認食用，標為待確認），其餘 7 則因僅為生日祝福的蛋糕 emoji、尚未吃到的計畫或僅泛稱好吃的東西，未加入；来栖りん有 3 筆：1 筆是半年查證（2026 年 5 月 11 日至 11 月 11 日）找到的 2026 年 8 月 8 日 IG 貼文，照片裡她正在吃一個錐狀食物（名稱看不出來），店名 Harry's Cafe - Brasserie La Maree 僅見於照片裡的杯墊、貼文文字與標籤未提及，依站長指示加入並標明來源；另 2 筆是其 X 貼文，由Grok 清單（共 6 則），已於 2026 年 11 月 25 日逐則開啟原帖驗證並加入（2026 年 5 月 9 日爆米花，內文自述；2026 年 5 月 17 日薯條與巧克力爆米花，照片所見、內文未說她有吃），其餘 4 則因蛋糕只是團隊驚喜送上、只是受邀去吃甜點、糖果屋是另外兩人在做，或影片裡只是端著蛋糕加冰淇淋擺姿勢沒看到她吃，未加入；花宮初奈（X @hanamiya_nina）與櫻井陽菜（X @sakuraihi_na）查無 IG 帳號，這次依站長指示改走 X 路線：兩人的 X 貼文由 Grok 列出清單（各 7 則），已於 2026 年 11 月 26 日逐則開啟原帖驗證並加入 4 筆（花宮初奈 2026 年 7 月 10 日郭公だんご的お団子，店名寫在內文裡、沒有食物照片；其後翻閱花宮初奈的 X 媒體頁，又逐則核對加入 9 筆（2026 年 11 月 19 日大吉嶺紅茶與茶巧克力、7 月 26 日竹むら的あわぜんざい（推定）・揚げまんじゅう・メロンソーダ、5 月 6 日こもかぶり、5 月 5 日番茄燉漢堡排、2 月 19 日手作オランジェット、1 月 29 日星巴克巧克力飲品、1 月 10 日草莓覆盆子塔與紅茶、2025 年 12 月 21 日雪人拿鐵，以及範圍外經站長指定破例加入的 2025 年 6 月 18 日清酒「あましゅ」與 2025 年 8 月 6 日粉紅色冰飲（品名不明）），花宮初奈共 11 筆，新增店家マリアージュフレール與竹むら兩家；櫻井陽菜 2026 年 11 月 9 日秋季下午茶，照片所見、經經確認決定加入；3 月 20 日ほうとう與天ぷら，文字依據、ほうとう裡的食材貼文未指明；1 月 14 日星巴克抹茶冰沙風飲品，品名依照片外觀辨認、未確認），其餘經逐則驗證排除或經經確認決定不加的貼文（花宮初奈的那杯酒、廣播聊零食、料理比賽公告、兩個直播預告、介紹鍋具；櫻井陽菜的維也納咖啡、插畫裡的咖啡和蛋糕、「ポテト、食べる？」、泛稱朝ごはん）未加入。三宅美羽（セラス・柳田・リリエンフェルト聲優，IG @miyake_miu_、X @_mmiya_mm）有 15 筆、進藤天音（桂城泉聲優，IG @amane_shindo_official、X @amane_bushi）有 8 筆：兩人的 X 貼文由 Grok 列出清單（三宅美羽兩段、進藤天音由 Grok 列出清單），已於 2026 年 11 月 26 日逐則開啟原帖驗證並加入（三宅美羽：2026 年 11 月 13 日栗きんとん、11 月 10 日棒棒鶏、11 月 8 日ジャンドゥーヤ巧克力、11 月 7 日ペコちゃん焼き、11 月 3 日紫芋甜薯、10 月 25 日芭菲、10 月 22 日地瓜蛋糕、10 月 13 日十勝玉米夾心餅、5 月 9 日櫻花甜點與蜜瓜麵包、5 月 7 日小番茄與明太子法國麵包、5 月 5 日柏餅、4 月 26 日牛奶青汁、4 月 23 日優格、4 月 22 日玉米飯；進藤天音：2026 年 10 月 20 日鬆餅、10 月 11 日 Paik's Coffee 元祖冰咖啡、8 月 26 日玉米拉麵、4 月 22 日蛋糕、4 月 16 日便當、4 月 8 日 HAPPY KEBAB 烤肉捲、3 月 6 日麥當勞套餐、2025 年 11 月 11 日草莓 Pocky，其中草莓 Pocky 為照片所見），其餘經逐則驗證排除或經經確認決定不加的貼文（三宅美羽的糯米、泛稱吃很多、只說肚子餓、地瓜造型帽、爆米花兩則、青汁、想吃或預定類、明太マヨ食パン、卡爾迪等；進藤天音的 Pocky 盒展示、問午餐、迪士尼海洋、CRATZ、isaac toast、鯛魚燒）未加入。另於 2026 年 11 月 26 日依照片優先的新規則，改翻菅叶和、月音こな、来栖りん三人的 X 媒體頁（這次三人的 Grok 清單連結多為編造，未採用），逐則開啟原帖驗證後新增 30 筆（菅叶和 7 筆：2026 年 10 月 3 日杯麵與零食、9 月 14 日麵條、8 月 25 日漢堡排、7 月 28 日藍色刨冰、6 月 6 日ほうとう、4 月 8 日結晶狀糖果、2025 年 12 月 31 日藍色飲料；月音こな 22 筆：2026 年 11 月 11 日 Pocky、10 月 31 日三明治、10 月 3 日コッペ亭的黃豆粉炸麵包、8 月 5 日ネッシーカフェ的拉麵・Ash 角色飲料・蒙布朗、8 月 2 日巧克力豆餅乾、7 月 5 日章魚燒、6 月 16 日拉麵、5 月 28 日青椒鑲肉定食、5 月 26 日抹茶捲蛋糕、4 月 17 日草莓大福、4 月 6 日火鍋、3 月 20 日炸蝦、2 月 27 日爆米花與吉拿棒、2 月 9 日巧克力瑪芬、1 月 18 日草莓甜點下午茶、1 月 17 日貢茶珍珠奶茶、1 月 6 日 Carl's Jr. 薯條與飲料、2025 年 12 月 30 日三層下午茶、12 月 12 日披薩・熱可可・南瓜焗烤、12 月 7 日曲奇、11 月 26 日烤番薯與豚汁、11 月 17 日 KUA'AINA 飲料；来栖りん 1 筆：2026 年 2 月 4 日小泡芙（推定）），其中 13 筆是食物只在照片裡出現的邊緣則、經確認加入；新增店家ネッシーカフェ、コッペ亭、貢茶、Carl's Jr.、KUA'AINA 五家，皆未寫分店、地區留空。月音こな 8 月 5 日ネッシーカフェ那筆的原帖照片，先前用的媒體 ID 有誤、下載回 404，2026 年 11 月 26 日已在原帖大圖頁重新逐字核對正確 ID 並補上 3 張，故有真實照片的紀錄為 74 筆。来栖りん 2026 年 5 月 17 日那筆另於同日複查補充：第 4 張照片是 Tio Pepe's 吉拿棒金屬罐（罐中只有姬芽娃娃、未見吉拿棒本體），吉拿棒不列入食物。另於 2026 年 11 月 28 日翻櫻井陽菜的 X 媒體頁，逐則開啟原帖驗證後補上 3 筆：櫻井陽菜 2026 年 4 月 29 日薯條（與進藤天音出遊的貼文，照片所見；場景為迪士尼樂園、杯身有迪士尼標誌、回覆亦確認，但貼文未寫任何店名）與 6 月 12 日蜜瓜麵包（內文只有「🧡」，照片所見，品名依外觀與回覆指認），以及出自櫻井陽菜貼文的三宅美羽 2026 年 3 月 18 日烏骨鶏霜淇淋（內文「烏骨鶏ソフトクリームと、みやけ🧸」，照片所見；櫻井本人只有手臂在畫面左緣、未吃未拿，比照楡井希実 nirei-001 由他人貼文收錄本人的先例）；3 筆皆無店家。其後同日依站長指示「邊緣的都加」，再加入同批掃描的 7 筆邊緣紀錄（2026 年 9 月 30 日咖啡、9 月 18 日巧克力生日蛋糕、9 月 16 日兩人生日蛋糕、9 月 13 日生日活動蛋糕（新增店家 MARINE HOUSE，店名來自照片中蛋糕旁的卡片）、8 月 28 日自助餐影片縮圖、2025 年 12 月 13 日麥當勞漢堡與飲料、2025 年 11 月 11 日 Pocky 與 Pretz；7 筆皆照片所見、備註皆標明為邊緣案例經確認加入），櫻井陽菜共 12 筆，資料庫總數為 157 筆、有真實照片的紀錄為 84 筆。</footer>
+    </div>
+
+    <!-- ===================== DETAIL DIALOG ===================== -->
+    <dialog id="detailDlg" aria-labelledby="dlgFoodName">
+      <div class="dlg-art" id="dlgArt">
+        <button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>
+      </div>
+      <div class="dlg-body">
+        <div class="who" id="dlgWho"></div>
+        <h3 id="dlgFoodName"></h3>
+        <div class="food-ja ja" id="dlgFoodJa"></div>
+        <dl class="fields" id="dlgFields"></dl>
+        <p class="note-box" id="dlgNote"></p>
+        <div class="dlg-actions">
+          <button type="button" class="btn primary" id="dlgSourceBtn">前往原始貼文</button>
+          <button type="button" class="btn" id="dlgMapBtn">在地圖找這間店</button>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-soft);margin:12px 0 0" id="dlgHint"></p>
+      </div>
+    </dialog>
+
+    <script src="js/data/seiyuu-food-data.js"></script>
+    <script src="js/data/seiyuu-food-photos.js"></script>
+    <script>
+      "use strict";
+
+      /* ============ 真實資料：最近一年 SNS 搜尋，2026-11-10 查證 ============ */
+      function hasPhoto(id){ return !!PHOTOS[id]; }
+      function photoAlt(id){
+        var a = THUMB_ALT[id] || "食物照片";
+        return "原貼文照片：" + a.replace("縮圖：", "：").replace("縮圖", "");
+      }
+      /* 照片載入失敗的備援：移除失敗的照片，底下原本的重畫示意圖就會露出來；
+         該筆照片全數失敗時，徽章文字改回「依描述重畫的示意圖」 */
+      document.addEventListener("error", function(e){
+        var t = e.target;
+        if (!t || t.tagName !== "IMG" || !t.classList || !t.classList.contains("photo-img")) return;
+        var art = t.closest(".card-art, .dlg-art");
+        t.remove();
+        if (art && !art.querySelector("img.photo-img")) {
+          var b = art.querySelector(".thumb-badge");
+          if (b) b.textContent = "依描述重畫的示意圖";
+        }
+      }, true);
+
+      function seiyuuOf(name){
+        for (var i=0;i<SEIYUU.length;i++) if (SEIYUU[i].name===name) return SEIYUU[i];
+        return { name:name, role:"", color:"#888" };
+      }
+      function fmtDate(d){
+        var p=d.split("-"); return p[0]+" 年 "+(+p[1])+" 月 "+(+p[2])+" 日";
+      }
+
+      /* ============ 篩選狀態 ============ */
+      var state = { q:"", seiyuu:"", cat:"", src:"", sort:"new", shopName:"", photoOnly:false };
+
+      var grid = document.getElementById("grid");
+      var emptyState = document.getElementById("emptyState");
+      var resultCount = document.getElementById("resultCount");
+
+      function buildChips(){
+        var counts = {};
+        FOODS.forEach(function(f){ counts[f.seiyuu] = (counts[f.seiyuu] || 0) + 1; });
+        var sHtml = '<button type="button" class="chip" data-seiyuu="" aria-pressed="true">全部聲優</button>';
+        SEIYUU.forEach(function(s){
+          sHtml += '<button type="button" class="chip" data-seiyuu="' + s.name + '" aria-pressed="false"><span class="dot" style="background:' + s.color + '"></span><span class="ja">' + s.name + '</span><span class="cnt">' + (counts[s.name] || 0) + ' 筆</span></button>';
+        });
+        document.getElementById("seiyuuChips").innerHTML = sHtml;
+
+        var catHtml = '<button type="button" class="chip cat" data-cat="" aria-pressed="true">全部分類</button>';
+        CATEGORIES.forEach(function(c){
+          catHtml += '<button type="button" class="chip cat" data-cat="'+c+'" aria-pressed="false">'+c+'</button>';
+        });
+        document.getElementById("catChips").innerHTML = catHtml;
+
+      }
+
+      function setChipGroup(container, attr, value){
+        var chips = container.querySelectorAll(".chip");
+        chips.forEach(function(ch){ ch.setAttribute("aria-pressed", ch.getAttribute(attr)===value ? "true":"false"); });
+      }
+
+      document.getElementById("seiyuuChips").addEventListener("click", function(e){
+        var b = e.target.closest(".chip"); if(!b) return;
+        state.seiyuu = b.getAttribute("data-seiyuu"); state.shopName="";
+        setChipGroup(document.getElementById("seiyuuChips"), "data-seiyuu", state.seiyuu); render();
+      });
+      document.getElementById("catChips").addEventListener("click", function(e){
+        var b = e.target.closest(".chip"); if(!b) return;
+        state.cat = b.getAttribute("data-cat"); state.shopName="";
+        setChipGroup(document.getElementById("catChips"), "data-cat", state.cat); render();
+      });
+      document.getElementById("srcChips").addEventListener("click", function(e){
+        var b = e.target.closest(".chip"); if(!b) return;
+        state.src = b.getAttribute("data-src"); state.shopName="";
+        setChipGroup(document.getElementById("srcChips"), "data-src", state.src); render();
+      });
+      document.getElementById("photoOnlyBtn").addEventListener("click", function(){
+        state.photoOnly = !state.photoOnly; state.shopName="";
+        this.setAttribute("aria-pressed", state.photoOnly ? "true" : "false"); render();
+      });
+      document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); state.shopName=""; render(); });
+      document.getElementById("sortSel").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+
+      function clearFilters(){
+        state = { q:"", seiyuu:"", cat:"", src:"", sort:state.sort, shopName:"", photoOnly:false };
+        document.getElementById("q").value = "";
+        setChipGroup(document.getElementById("seiyuuChips"), "data-seiyuu", "");
+        setChipGroup(document.getElementById("catChips"), "data-cat", "");
+        setChipGroup(document.getElementById("srcChips"), "data-src", "");
+        document.getElementById("photoOnlyBtn").setAttribute("aria-pressed", "false");
+        render();
+      }
+      document.getElementById("clearBtn").addEventListener("click", clearFilters);
+      document.getElementById("emptyClear").addEventListener("click", clearFilters);
+
+      function matches(f){
+        var shop = f.shopId ? SHOPS[f.shopId] : null;
+        if (state.seiyuu && f.seiyuu !== state.seiyuu) return false;
+        if (state.cat && f.category !== state.cat) return false;
+        if (state.src && f.source.platform !== state.src) return false;
+        if (state.photoOnly && !hasPhoto(f.id)) return false;
+        if (state.shopName && (!shop || shop.name !== state.shopName)) return false;
+        if (state.q){
+          var hay = (f.foodNameJa + " " + f.foodNameZh + " " + (shop ? shop.name : "") + " " + f.seiyuu + " " + f.category + " " + f.tags.join(" ")).toLowerCase();
+          if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+        }
+        return true;
+      }
+
+      var wantSet = {}; /* 本次開啟期間的「想去」標記（不儲存） */
+
+      function render(){
+        var list = FOODS.filter(matches);
+        if (state.sort === "new") list.sort(function(a,b){ return b.date < a.date ? -1 : 1; });
+        if (state.sort === "old") list.sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+        if (state.sort === "shop") list.sort(function(a,b){ var an=(a.shopId&&SHOPS[a.shopId])?SHOPS[a.shopId].name:""; var bn=(b.shopId&&SHOPS[b.shopId])?SHOPS[b.shopId].name:""; return an.localeCompare(bn, "zh-Hant"); });
+
+        resultCount.innerHTML = state.shopName
+          ? "「" + state.shopName + "」共 <b>" + list.length + "</b> 筆紀錄"
+          : (state.seiyuu
+            ? "「" + state.seiyuu + "」共 <b>" + list.length + "</b> 筆紀錄"
+            : "共找到 <b>" + list.length + "</b> 筆紀錄");
+        emptyState.hidden = list.length > 0;
+        if (list.length === 0) {
+          var eTitle = document.getElementById("emptyTitle");
+          var eText = document.getElementById("emptyText");
+          var seiyuuTotal = state.seiyuu ? FOODS.filter(function(f){ return f.seiyuu === state.seiyuu; }).length : -1;
+          if (state.seiyuu && seiyuuTotal === 0) {
+            eTitle.textContent = state.seiyuu + " 目前 0 筆紀錄";
+            eText.textContent = "這位聲優已加入清單，但在目前查證範圍內尚未找到可驗證的食物貼文；之後有新貼文會再補上。";
+          } else {
+            eTitle.textContent = "找不到符合的食物";
+            eText.textContent = "換個關鍵字，或清除部分篩選再試一次。";
+          }
+        }
+        grid.style.display = list.length ? "" : "none";
+
+        grid.innerHTML = list.map(function(f){
+          var s = seiyuuOf(f.seiyuu), shop = f.shopId ? SHOPS[f.shopId] : null;
+          var want = wantSet[f.id];
+          var thumb = hasThumb(f.id);
+          var photo = hasPhoto(f.id);
+          var artHtml = photo
+            ? '<div class="card-art has-thumb has-photo">' + thumbSVG(f.id)
+              + '<img class="photo-img" src="' + PHOTOS[f.id][0] + '" alt="' + photoAlt(f.id) + '" loading="lazy">'
+              + '<span class="thumb-badge">原貼文照片</span>'
+              + '<span class="src-badge">' + (f.source.platform === "IG" ? "Instagram" : "X") + '</span></div>'
+            : thumb
+            ? '<div class="card-art has-thumb">' + thumbSVG(f.id)
+              + '<span class="thumb-badge">依描述重畫的示意圖</span>'
+              + '<span class="src-badge">' + (f.source.platform === "IG" ? "Instagram" : "X") + '</span></div>'
+            : '<div class="card-art ' + CAT_ART[f.category] + '">' + artSVG(f.category)
+              + '<span class="no-photo-badge">無確認照片・分類示意圖</span>'
+              + '<span class="src-badge">' + (f.source.platform === "IG" ? "Instagram" : "X") + '</span></div>';
+          return '<article class="card">'
+            + artHtml
+            + '<div class="card-body">'
+            + '<div class="who"><span class="avatar" style="background:'+s.color+'">' + s.name.charAt(0) + '</span>'
+            + '<span><span class="name ja">' + s.name + '</span><br><span class="role">' + s.role + '</span></span></div>'
+            + '<h3 class="food-name">' + f.foodNameZh + '</h3>'
+            + '<div class="food-ja ja">' + f.foodNameJa + '</div>'
+            + '<div class="meta">' + (shop ? '<span>店家　<b>' + shop.name + '</b></span>' : '<span>店家　貼文未提及</span>')
+            + (shop && shop.area ? '<span>地區　' + shop.area + '</span>' : '')
+            + '<span>發文　' + fmtDate(f.date) + '</span></div>'
+            + '<div class="tags">' + f.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("") + '</div>'
+            + '<div class="card-actions">'
+            + '<button type="button" class="btn primary" data-detail="' + f.id + '">看詳情</button>'
+            + '<button type="button" class="btn want" data-want="' + f.id + '" aria-pressed="' + (want ? "true":"false") + '">' + (want ? "★ 想去" : "☆ 想去") + '</button>'
+            + '</div></div></article>';
+        }).join("");
+      }
+
+      grid.addEventListener("click", function(e){
+        var d = e.target.closest("[data-detail]");
+        if (d) { openDetail(d.getAttribute("data-detail")); return; }
+        var w = e.target.closest("[data-want]");
+        if (w) {
+          var id = w.getAttribute("data-want");
+          wantSet[id] = !wantSet[id]; render();
+        }
+      });
+
+      /* ============ 店家表 ============ */
+      function renderShops(){
+        var rows = Object.keys(SHOPS).map(function(k){
+          var shop = SHOPS[k];
+          var items = FOODS.filter(function(f){ return f.shopId === k; });
+          var foods = items.map(function(f){ return f.foodNameZh; });
+          return { shop: shop, count: items.length, foods: foods };
+        }).filter(function(r){ return r.count > 0; }).sort(function(a,b){ return b.count - a.count; });
+
+        document.getElementById("shopBody").innerHTML = rows.map(function(r){
+          return '<tr><td><b>' + r.shop.name + '</b></td><td>' + (r.shop.area || '未提及分店') + '</td>'
+            + '<td>' + r.count + ' 筆</td><td>' + r.foods.join("、") + '</td>'
+            + '<td><button type="button" class="btn" data-shop="' + r.shop.name + '">只看這間</button></td></tr>';
+        }).join("");
+      }
+      document.getElementById("shopBody").addEventListener("click", function(e){
+        var b = e.target.closest("[data-shop]"); if(!b) return;
+        clearFilters();
+        state.shopName = b.getAttribute("data-shop");
+        render();
+        document.querySelector(".result-bar").scrollIntoView({ behavior:"smooth", block:"start" });
+      });
+
+      /* ============ 詳情 dialog ============ */
+      var dlg = document.getElementById("detailDlg");
+      var current = null;
+      function openDetail(id){
+        var f = FOODS.filter(function(x){ return x.id === id; })[0];
+        if (!f) return;
+        current = f;
+        var s = seiyuuOf(f.seiyuu), shop = f.shopId ? SHOPS[f.shopId] : null;
+        var art = document.getElementById("dlgArt");
+        if (hasPhoto(f.id)) {
+          art.className = "dlg-art has-thumb has-photo";
+          var dlgImgs = PHOTOS[f.id].map(function(src){ return '<img class="photo-img" src="' + src + '" alt="' + photoAlt(f.id) + '">'; }).join("");
+          art.innerHTML = '<button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>' + thumbSVG(f.id) + '<div class="dlg-photos">' + dlgImgs + '</div><span class="thumb-badge">原貼文照片</span>';
+        } else if (hasThumb(f.id)) {
+          art.className = "dlg-art has-thumb";
+          art.innerHTML = '<button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>' + thumbSVG(f.id) + '<span class="thumb-badge">依描述重畫的示意圖</span>';
+        } else {
+          art.className = "dlg-art " + CAT_ART[f.category];
+          art.innerHTML = '<button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>' + artSVG(f.category);
+        }
+        document.getElementById("dlgClose").addEventListener("click", function(){ dlg.close(); });
+        document.getElementById("dlgWho").innerHTML =
+          '<span class="avatar" style="background:'+s.color+'">' + s.name.charAt(0) + '</span>'
+          + '<span><span class="name ja">' + s.name + '</span><br><span class="role">' + s.role + '</span></span>';
+        document.getElementById("dlgFoodName").textContent = f.foodNameZh;
+        document.getElementById("dlgFoodJa").textContent = f.foodNameJa;
+        document.getElementById("dlgFields").innerHTML =
+          '<dt>分類</dt><dd>' + f.category + '</dd>'
+          + (shop ? '<dt>店家</dt><dd><b>' + shop.name + '</b></dd>' : '<dt>店家</dt><dd>貼文未提及</dd>')
+          + (shop && shop.area ? '<dt>地區</dt><dd>' + shop.area + '</dd>' : '')
+          + '<dt>發文日期</dt><dd>' + fmtDate(f.date) + '</dd>'
+          + '<dt>來源</dt><dd>' + (f.source.platform === "IG" ? "Instagram" : "X（Twitter）") + ' 貼文</dd>'
+          + '<dt>標籤</dt><dd>' + f.tags.join("、") + '</dd>'
+          + '<dt>紀錄編號</dt><dd>' + f.id + (f.shopId ? '（店家 ' + f.shopId + '）' : '') + '</dd>';
+        document.getElementById("dlgNote").textContent = f.note;
+        var srcBtn = document.getElementById("dlgSourceBtn");
+        if (f.source.url) {
+          srcBtn.style.display = "";
+          document.getElementById("dlgHint").textContent = "原始貼文連結已逐則查證（琴子 X 貼文兩批於 2026 年 11 月 11 日查證、ここな X 貼文兩批、楡井希実、菅叶和與月音こな X 貼文於 2026 年 11 月 12 日查證、葉山風花與来栖りん X 貼文於 2026 年 11 月 25 日查證、三宅美羽與進藤天音 X 貼文於 2026 年 11 月 26 日查證、花宮初奈與櫻井陽菜 X 貼文於 2026 年 11 月 26 日查證、菅叶和・月音こな・来栖りん的媒體頁翻查批次於 2026 年 11 月 26 日查證）；Instagram／X 在未登入時可能要求先登入才能開啟。";
+        } else {
+          srcBtn.style.display = "none";
+          document.getElementById("dlgHint").textContent = "這一筆沒有直接貼文連結：僅由聚合器 Blogara 的索引確認貼文文字，原始貼文未能開啟查證。";
+        }
+        document.getElementById("dlgMapBtn").style.display = (shop && shop.mapQuery) ? "" : "none";
+        if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
+      }
+      document.getElementById("dlgSourceBtn").addEventListener("click", function(){
+        if (current && current.source.url) window.open(current.source.url, "_blank", "noopener");
+      });
+      document.getElementById("dlgMapBtn").addEventListener("click", function(){
+        if (!current) return;
+        var mShop = current.shopId ? SHOPS[current.shopId] : null;
+        if (!mShop || !mShop.mapQuery) return;
+        var q = encodeURIComponent(mShop.mapQuery);
+        window.open("https://www.google.com/maps/search/?api=1&query=" + q, "_blank", "noopener");
+      });
+      dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+
+      /* ============ 複製範本 ============ */
+      document.getElementById("copyBtn").addEventListener("click", function(){
+        var text = document.getElementById("templatePre").textContent;
+        function done(){ var ok=document.getElementById("copyOk"); ok.classList.add("show"); setTimeout(function(){ ok.classList.remove("show"); }, 2600); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+        } else fallback();
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch(e){}
+          document.body.removeChild(ta); done();
+        }
+      });
+
+      /* ============ 初始化 ============ */
+      buildChips();
+      document.getElementById("statSeiyuu").textContent = SEIYUU.length;
+      document.getElementById("statFoods").textContent = FOODS.length;
+      var catSet = {}; FOODS.forEach(function(f){ catSet[f.category]=1; });
+      document.getElementById("statCats").textContent = Object.keys(catSet).length;
+      document.getElementById("statShops").textContent = Object.keys(SHOPS).length;
+      render();
+      renderShops();
+    </script>
+  </body>
+</html>
