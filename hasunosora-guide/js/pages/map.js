@@ -1,3 +1,7 @@
+/* 蓮ノ空 聖地巡禮指南 — pages/map.js
+ * 巡禮地圖頁：Leaflet 標記、區域切換、篩選與選取地點。依賴 core/*.js 與全部 js/data/*.js。
+ */
+
 const MAP_REGIONS = [
   { id: 'kanazawa', label: '石川・金澤市區', center: [36.57, 136.65], zoom: 12 },
   { id: 'noto', label: '石川・能登半島', center: [37.05, 136.92], zoom: 9 },
@@ -6,18 +10,9 @@ const MAP_REGIONS = [
   { id: 'all', label: '全日本視角', center: [36.4, 137.9], zoom: 5 }
 ];
 
-const SERIES_DATA = [
-  { key: 'plus', series: 'せーはす Plus', data: sehasuPlusData },
-  { key: 'prayer', series: '劇場版大賣祈願', data: moviePrayerData },
-  { key: 'sehasu103', series: 'せーはす 103', data: sehasu103Data },
-  { key: 'sehasu104', series: 'せーはす 104', data: sehasu104Data },
-  { key: 'sehasu105', series: 'せーはす 105', data: sehasu105Data }
-];
+// 系列清單統一由 core/config.js 的 SERIES_META 提供，不在這裡重複維護
+const SERIES_DATA = SERIES_META.map(meta => ({ key: meta.key, series: meta.series, data: meta.getData() || [] }));
 
-const escapeMapHtml = value => String(value ?? '').replace(/[&<>"']/g, char =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-
-const normalizeMapKey = value => String(value ?? '').trim().replace(/\s+/g, ' ');
 
 function mapRegionFor(lat, lng) {
   if (lng >= 135.8 && lng <= 137.8 && lat >= 36 && lat <= 37.8) {
@@ -29,19 +24,15 @@ function mapRegionFor(lat, lng) {
   return 'other';
 }
 
-function locationKey(location) {
-  return normalizeMapKey(location.mapQuery || location.name);
-}
-
 function collectMapLocations(dataSets) {
-  const coordinates = new Map(mapLocationCoordinates.map(entry => [normalizeMapKey(entry.key), entry]));
+  const coordinates = new Map(mapLocationCoordinates.map(entry => [normalizeLocKey(entry.key), entry]));
   const locations = new Map();
   const unlocated = new Map();
 
   dataSets.forEach(({ series, href, data }) => data.forEach(ep => {
     const episodeLocations = ep.locations || (ep.location ? [ep.location] : []);
     episodeLocations.forEach(location => {
-      const key = locationKey(location);
+      const key = locKeyOf(location);
       const metadata = coordinates.get(key);
       // 沒有座標資料的地點一律列入「尚待補充」，不再用名稱關鍵字猜區域預設點
       const fallback = metadata;
@@ -109,29 +100,29 @@ function renderMapSelection(location, { autoPlay = true, scroll = true, updateUr
   const locationLink = location.mapQuery
     ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.mapQuery)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Google Maps</a>`
     : '';
-  const shareLocBtn = `<button type="button" class="map-back-button" data-share-loc="${escapeMapHtml(location.key)}" data-share-loc-name="${escapeMapHtml(location.name)}" title="複製此聖地地圖連結"><i class="fa-solid fa-link"></i> 分享此點位</button>`;
+  const shareLocBtn = `<button type="button" class="map-back-button" data-share-loc="${esc(location.key)}" data-share-loc-name="${esc(location.name)}" title="複製此聖地地圖連結"><i class="fa-solid fa-link"></i> 分享此點位</button>`;
   const stampButtons = window.HasuApp ? window.HasuApp.renderStampButtonsHtml(location.key, location.name) : '';
   const backToMapBtn = `<button type="button" class="map-back-button" id="mapBackToTop"><i class="fa-solid fa-arrow-up"></i> 回到地圖</button>`;
 
   const episodeCards = location.episodes.map(({ ep, series, href, isRestaurant }) => {
     const foods = (ep.foods || []).length
-      ? `<ul class="map-food-list">${ep.foods.map(food => `<li>${escapeMapHtml(food)}</li>`).join('')}</ul>`
+      ? `<ul class="map-food-list">${ep.foods.map(food => `<li>${esc(food)}</li>`).join('')}</ul>`
       : '';
     const playButton = ep.videoId
-      ? `<button type="button" class="map-play-button" data-map-episode="${escapeMapHtml(ep.id)}"><i class="fa-solid fa-play"></i> 播放影片</button>`
+      ? `<button type="button" class="map-play-button" data-map-episode="${esc(ep.id)}"><i class="fa-solid fa-play"></i> 播放影片</button>`
       : '<span class="map-no-video">此集尚未提供影片</span>';
     const pageLink = href
-      ? `<a class="map-ep-page-link" href="${escapeMapHtml(href)}"><i class="fa-regular fa-clock"></i> 查看完整時間軸</a>`
+      ? `<a class="map-ep-page-link" href="${esc(href)}"><i class="fa-regular fa-clock"></i> 查看完整時間軸</a>`
       : '';
     return `
-      <article class="map-episode-card" id="${escapeMapHtml(ep.id)}">
+      <article class="map-episode-card" id="${esc(ep.id)}">
         <div class="map-episode-meta">
-          <span>${escapeMapHtml(series)}</span>
-          <span>${escapeMapHtml(ep.epNum)}</span>
+          <span>${esc(series)}</span>
+          <span>${esc(ep.epNum)}</span>
           ${isRestaurant ? '<span class="map-food-label"><i class="fa-solid fa-utensils"></i> 同款美食</span>' : '<span class="map-spot-label">外景</span>'}
         </div>
-        <h3>${escapeMapHtml(ep.title)}</h3>
-        <p>${escapeMapHtml(ep.cast || '')}</p>
+        <h3>${esc(ep.title)}</h3>
+        <p>${esc(ep.cast || '')}</p>
         ${foods}
         <div class="map-ep-card-actions">
           ${playButton}
@@ -144,7 +135,7 @@ function renderMapSelection(location, { autoPlay = true, scroll = true, updateUr
     <div class="map-selection-heading">
       <div>
         <p class="map-selection-eyebrow">地點資訊 ${approximateLabel}</p>
-        <h2>${escapeMapHtml(location.name)}</h2>
+        <h2>${esc(location.name)}</h2>
       </div>
       <div class="map-selection-actions">
         ${stampButtons}
@@ -186,7 +177,7 @@ function renderUnlocatedList(items) {
   const section = document.getElementById('mapUnlocated');
   section.hidden = false;
   document.getElementById('mapUnlocatedList').innerHTML = items.map(item =>
-    `<li>${escapeMapHtml(item.name)} <span>${item.episodes.map(entry => `${escapeMapHtml(entry.series)}・${escapeMapHtml(entry.episode)}`).join('、')}</span></li>`
+    `<li>${esc(item.name)} <span>${item.episodes.map(entry => `${esc(entry.series)}・${esc(entry.episode)}`).join('、')}</span></li>`
   ).join('');
 }
 
@@ -194,7 +185,7 @@ function renderMapFilterToolbar() {
   const holder = document.getElementById('mapFilterToolbar');
   if (!holder || !window.HasuApp) return;
   const unitButtons = window.HasuApp.UNIT_FILTERS.map((u, idx) =>
-    `<button type="button" class="filter-chip${idx === 0 ? ' is-active' : ''}" data-map-unit="${u.id}" aria-pressed="${idx === 0}">${escapeMapHtml(u.short)}</button>`
+    `<button type="button" class="filter-chip${idx === 0 ? ' is-active' : ''}" data-map-unit="${u.id}" aria-pressed="${idx === 0}">${esc(u.short)}</button>`
   ).join('');
 
   holder.innerHTML = `
@@ -286,7 +277,7 @@ function initPilgrimageMap(dataSets) {
       mapCategory: location.isRestaurant ? 'food' : 'spot',
       keyboard: true
     });
-    marker.bindTooltip(`${escapeMapHtml(location.name)}${location.approximate ? '（約略位置）' : ''}`);
+    marker.bindTooltip(`${esc(location.name)}${location.approximate ? '（約略位置）' : ''}`);
     marker.on('click', () => {
       selectMapLocation(location, { autoPlay: true, scroll: true, updateUrl: true });
     });
@@ -484,7 +475,7 @@ function initPilgrimageMap(dataSets) {
   }
 
   if (locParam) {
-    const normTarget = normalizeMapKey(locParam).toLowerCase();
+    const normTarget = normalizeLocKey(locParam).toLowerCase();
     const found = markers.find(({ location }) =>
       location.key.toLowerCase() === normTarget ||
       location.name.toLowerCase().includes(normTarget) ||

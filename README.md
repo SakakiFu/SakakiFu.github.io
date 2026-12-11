@@ -52,10 +52,9 @@ SakakiFu 的 GitHub Pages 個人站。目前收錄一個專案：
     ├── *.html                # 各系列頁面與地圖頁
     ├── css/style.css         # 共用 RWD 樣式
     ├── js/
-    │   ├── app.js            # 共用渲染、播放器、搜尋、打卡、Deep Link
-    │   ├── map.js            # 地圖標記與篩選
-    │   ├── data-*.js         # 各系列集數資料
-    │   └── map-location-coordinates.js
+    │   ├── core/             # 共用引擎（依職責拆分，各頁依序載入）
+    │   ├── data/             # 各系列集數資料與地圖座標（日常維護只改這裡）
+    │   └── pages/map.js      # 地圖頁專用
     ├── scripts/validate_data.py   # 資料檢查
     └── README.md             # 詳細文件與資料格式
 ```
@@ -90,7 +89,7 @@ python -m http.server 8000
 
 ### 資料維護
 
-集數資料在 `hasunosora-guide/js/data-*.js`，格式說明見 [hasunosora-guide/README.md](./hasunosora-guide/README.md#集數資料維護)。改完跑一次檢查：
+集數資料在 `hasunosora-guide/js/data/*.js`，格式說明見 [hasunosora-guide/README.md](./hasunosora-guide/README.md#集數資料維護)。改完跑一次檢查：
 
 ```powershell
 python hasunosora-guide/scripts/validate_data.py

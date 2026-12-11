@@ -42,69 +42,95 @@ hasunosora-guide/
 ├── css/
 │   └── style.css              # 全站共用 RWD 樣式
 ├── js/
-│   ├── app.js                 # 導覽列、搜尋篩選、打卡匯出、Deep Link 與共用播放器
-│   ├── data-sehasu-plus.js    # せーはす Plus 集數資料
-│   ├── data-movie-prayer.js   # 劇場版大賣祈願資料
-│   ├── data-sehasu-103.js     # せーはす 103 集數資料
-│   ├── data-sehasu-104.js     # せーはす 104 集數資料
-│   ├── data-sehasu-105.js     # せーはす 105 集數資料
-│   ├── map-location-coordinates.js # 地圖座標與區域資料
-│   └── map.js                 # 地圖標記、篩選與選取地點
+│   ├── data/                  # 資料層：只放資料，不含邏輯
+│   │   ├── sehasu-plus.js     #   sehasuPlusData
+│   │   ├── movie-prayer.js    #   moviePrayerData
+│   │   ├── sehasu-103.js      #   sehasu103Data
+│   │   ├── sehasu-104.js      #   sehasu104Data
+│   │   ├── sehasu-105.js      #   sehasu105Data
+│   │   └── map-coordinates.js #   mapLocationCoordinates（地圖座標與區域）
+│   ├── core/                  # 共用引擎：依下列順序載入
+│   │   ├── config.js          #   NAV_ITEMS／SERIES_META（系列清單唯一來源）、Unit、成員
+│   │   ├── utils.js           #   esc、地點 key、時間碼換算、Toast、分享網址、剪貼簿
+│   │   ├── pilgrimage.js      #   想去／已踩點 localStorage 與打卡按鈕
+│   │   ├── data-loader.js     #   動態載入其他系列資料、彙整有座標的地點
+│   │   ├── export.js          #   KML／GeoJSON 匯出
+│   │   ├── filters.js         #   搜尋與 Unit／打卡篩選比對（純函式）
+│   │   ├── player.js          #   底部常駐 YouTube 播放器（dock）
+│   │   ├── events.js          #   全域點擊事件委派
+│   │   ├── render.js          #   集數卡片、工具列、導覽列 HTML
+│   │   └── page.js            #   initPage／initMapPage、篩選狀態、Deep Link、window.HasuApp
+│   └── pages/
+│       └── map.js             # 地圖頁：Leaflet 標記、區域切換、篩選
+├── scripts/
+│   └── validate_data.py       # 資料檢查
 └── README.md                  # 專案說明
 ```
+
+### 分層與載入順序
+
+所有 JS 都是一般 `<script>`（非 ES module），共用同一個全域範圍，所以**載入順序就是相依關係**：
+
+```text
+js/data/*.js  →  js/core/config.js → utils → pilgrimage → data-loader → export
+              →  filters → player → events → render → page
+              →  （系列頁）inline initPage(...)／（地圖頁）js/pages/map.js
+              →  YouTube iframe_api（必須最後，player.js 先定義回呼）
+```
+
+- **data**：只有 `const xxxData = [...]`，不依賴任何程式。
+- **core**：只依賴前面載入的 core 檔與 `config.js` 裡的 `SERIES_META`；跨頁共用。
+- **pages**：頁面專屬邏輯，可使用全部 core 函式。
+- 系列清單只在 `core/config.js` 的 `NAV_ITEMS` 維護一次，導覽列、跨系列搜尋、地圖頁、匯出都從這裡讀。
+
+### 新增一個系列
+
+1. 新增 `js/data/<系列>.js`，內容為 `const xxxData = [...]`。
+2. 在 `js/core/config.js` 的 `NAV_ITEMS` 加一筆（`key`、`href`、`series`、`script`、`getData`）。
+3. 複製任一系列頁 HTML，改標題、資料檔 `<script>` 與 `initPage({ active: '<key>', data: xxxData })`。
+4. 在 `map.html` 加上資料檔 `<script>`，並把檔名加進 `scripts/validate_data.py` 的 `SERIES_FILES`。
 
 ### 頁面與共用程式的關係
 
 ```mermaid
 flowchart TD
-    Visitor[訪客] --> Browser[瀏覽器]
-
-    subgraph Site[靜態網站：hasunosora-guide]
-        Browser --> Plus[index.html<br/>せーはす Plus]
-        Browser --> Prayer[prayer.html<br/>劇場版大賣祈願]
-        Browser --> Sehasu103[sehasu103.html<br/>せーはす 103]
-        Browser --> Sehasu104[sehasu104.html<br/>せーはす 104]
-        Browser --> Sehasu105[sehasu105.html<br/>せーはす 105]
-        Browser --> Map[map.html<br/>聖地美食巡禮地圖]
-
-        Plus --> PlusData[data-sehasu-plus.js]
-        Prayer --> PrayerData[data-movie-prayer.js]
-        Sehasu103 --> Sehasu103Data[data-sehasu-103.js]
-        Sehasu104 --> Sehasu104Data[data-sehasu-104.js]
-        Sehasu105 --> Sehasu105Data[data-sehasu-105.js]
-
-        Plus --> App[app.js<br/>共用渲染、搜尋、打卡與播放器]
-        Prayer --> App
-        Sehasu103 --> App
-        Sehasu104 --> App
-        Sehasu105 --> App
-        Plus --> Style[css/style.css<br/>共用 RWD 樣式]
-        Prayer --> Style
-        Sehasu103 --> Style
-        Sehasu104 --> Style
-        Sehasu105 --> Style
-
-        Map --> MapData[map-location-coordinates.js]
-        Map --> MapScript[map.js]
-        MapScript --> App
-        Map --> Style
+    subgraph Pages[頁面]
+        Series[index / prayer / sehasu103-105.html]
+        Map[map.html]
     end
-
-    App --> YouTube[YouTube IFrame Player API]
-    App -. API 無法載入時改用 iframe .-> Embed[YouTube 嵌入播放器]
-    App --> Storage[localStorage 巡禮清單與 KML/GeoJSON 匯出]
-    Map --> Tiles[地理院 淡色地圖底圖]
-    App --> Maps[Google Maps 地點搜尋連結]
-    MapScript --> Maps
+    subgraph Data[js/data]
+        SeriesData[各系列集數資料]
+        Coords[map-coordinates.js]
+    end
+    subgraph Core[js/core]
+        Config[config.js] --> Utils[utils.js]
+        Utils --> Pilgrimage[pilgrimage.js]
+        Pilgrimage --> Loader[data-loader.js] --> Export[export.js]
+        Filters[filters.js]
+        Player[player.js]
+        Events[events.js]
+        Render[render.js]
+        PageJS[page.js]
+    end
+    Series --> SeriesData
+    Series --> PageJS
+    Map --> SeriesData
+    Map --> Coords
+    Map --> MapJS[js/pages/map.js] --> PageJS
+    PageJS --> Render --> Filters
+    Events --> Player
+    Events --> Export
+    Loader -. 跨系列搜尋時動態載入 .-> SeriesData
+    Player --> YouTube[YouTube IFrame API／iframe 後備]
+    Pilgrimage --> Storage[localStorage]
+    MapJS --> Tiles[Leaflet + 地理院タイル]
 ```
 
-每個 HTML 頁面載入自己的集數資料、共用的 `app.js` 與 `css/style.css`。頁面初始化後由共用程式產生導覽列和集數卡片；播放器則在使用者開始播放時建立。若 YouTube IFrame Player API 無法及時載入，會改用一般 iframe 嵌入播放。
-
-地圖頁載入五份集數資料（包含 せーはす 103）並沿用 `app.js` 的播放器；Leaflet 顯示國土地理院「淡色地圖」底圖（僅涵蓋日本），標記座標維護於 `js/map-location-coordinates.js`。地圖底圖需連線載入，並依地理院規範標示來源（「地理院タイル」）。
+系列頁載入自己的資料檔與 core 模組；開啟「跨全站搜尋」或匯出時，`data-loader.js` 才動態載入其餘系列與座標。地圖頁一次載入全部資料，並沿用 core 的播放器、打卡與篩選。若 YouTube IFrame Player API 無法及時載入，播放器會改用一般 iframe。地圖底圖為國土地理院「淡色地圖」，需連線載入並標示來源（「地理院タイル」）。
 
 ## 集數資料維護
 
-請編輯對應的 `js/data-*.js` 資料檔。地點可使用 `locations` 陣列列出多個拍攝地點；有可用的 Google Maps 搜尋關鍵字時填入 `mapQuery`，地點尚未公開時填 `null`。既有的單數 `location` 格式仍相容。
+請編輯對應的 `js/data/*.js` 資料檔。地點可使用 `locations` 陣列列出多個拍攝地點；有可用的 Google Maps 搜尋關鍵字時填入 `mapQuery`，地點尚未公開時填 `null`。既有的單數 `location` 格式仍相容。
 
 ```js
 locations: [
@@ -115,4 +141,4 @@ locations: [
 
 集數資料亦可包含 `videoId`、`foods` 與 `timeline`。時間軸項目的 `time` 為顯示時間；可選填 `sec` 作為影片跳轉秒數，未填時會由 `time` 換算。美食片段可用 `isEating: true` 標記，並以 `foodTitle` 提供品項名稱。
 
-地圖座標以 `mapQuery` 為索引；`mapQuery` 為 `null` 時則以地點 `name` 為索引。座標資料的 `region` 可設為 `kanazawa`、`noto`、`kaga`、`kanto` 或 `other`；未公開或不精確的位置請設 `approximate: true`。
+地圖座標以 `mapQuery` 為索引；`mapQuery` 為 `null` 時則以地點 `name` 為索引。座標資料（`js/data/map-coordinates.js`）的 `region` 可設為 `kanazawa`、`noto`、`kaga`、`kanto` 或 `other`；未公開或不精確的位置請設 `approximate: true`。
