@@ -13,7 +13,7 @@
 | [`sehasu105.html`](./sehasu105.html) | せーはす 105 Unit 旅與金澤能登外景 |
 | [`map.html`](./map.html) | 整合各系列景點、餐廳與影片的巡禮地圖 |
 
-各頁面共用導覽列，可在六個主題之間切換。
+各頁面共用導覽列，可在六個主題之間切換，最後一項連到姊妹站「[聲優同款食物資料庫](../hasunosora-food/)」。導覽項目只在 `js/core/config.js` 的 `NAV_ITEMS` 維護，`hasunosora-food/` 也讀同一份。
 
 ## 使用方式
 

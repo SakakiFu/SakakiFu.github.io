@@ -1,333 +1,274 @@
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>" />
-    <meta name="description" content="蓮之空 11 位聲優在 IG、X 分享過的同款食物資料庫：157 筆紀錄，可依聲優、分類、關鍵字搜尋，點進去連回原始貼文。" />
-    <meta name="theme-color" content="#b9374f" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="蓮之空聲優同款食物資料庫 — 11 位聲優" />
-    <meta property="og:description" content="11 位聲優、157 筆食物紀錄、18 家店，可搜尋篩選並連回原始貼文。" />
-    <title>蓮之空聲優同款食物資料庫 — 11 位聲優</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet" />
-    <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蓮之空聲優同款食物資料庫 — 11 位聲優</title>
+  <meta name="description" content="蓮之空 11 位聲優在 IG、X 分享過的同款食物資料庫：157 筆紀錄，可依聲優、分類、關鍵字搜尋，點進去連回原始貼文。">
+  <meta name="theme-color" content="#ff7eb3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="蓮之空聲優同款食物資料庫 — 11 位聲優">
+  <meta property="og:description" content="11 位聲優、157 筆食物紀錄、18 家店，可搜尋篩選並連回原始貼文。">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
 
-      :root{
-        --bg:#fdf8f1;
-        --surface:#ffffff;
-        --surface-2:#f7ecdd;
-        --ink:#2c2019;
-        --ink-soft:#6f5d4e;
-        --line:#e8d9c6;
-        --brand:#b9374f;        /* lotus crimson */
-        --brand-ink:#ffffff;
-        --brand-soft:#fbe7ea;
-        --green:#2f6f5e;
-        --green-soft:#e2efe9;
-        --gold:#c07f1f;
-        --gold-soft:#fbf0d7;
-        --chip:#ffffff;
-        --shadow:0 10px 28px rgba(90,52,20,.10);
-        --radius:14px;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#1d1712;
-          --surface:#2a211a;
-          --surface-2:#332820;
-          --ink:#f3e9dc;
-          --ink-soft:#c4ae97;
-          --line:#4a3a2d;
-          --brand:#e06a80;
-          --brand-ink:#2a1218;
-          --brand-soft:#452730;
-          --green:#7fc3ac;
-          --green-soft:#22392f;
-          --gold:#e5b45e;
-          --gold-soft:#3d3016;
-          --chip:#2a211a;
-          --shadow:0 10px 28px rgba(0,0,0,.35);
-        }
-      }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 共用巡禮指南的全站樣式（導覽列、header、篩選元件、footer），下方只放本頁專用元件 -->
+  <link rel="stylesheet" href="../hasunosora-guide/css/style.css">
+  <style>
+    /* ---------- 概覽數字與聲優名單 ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 8px; text-align: center; box-shadow: var(--shadow);
+    }
+    .stat .num { font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', sans-serif; font-size: 1.5rem; font-weight: 800; color: #be185d; line-height: 1.2; }
+    .stat .lab { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+    .roster-hint { display: inline-block; margin-left: 8px; font-size: 0.75rem; font-weight: 600; opacity: 0.8; }
+    .roster-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+      gap: 8px; padding: 0 16px 14px;
+    }
+    .roster-item {
+      display: flex; gap: 10px; align-items: center; padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.88); border: 1px solid var(--sb-item-border); border-radius: 10px;
+    }
+    .roster-main { flex: 1; min-width: 0; }
+    .roster-main .name { font-weight: 700; font-size: 0.92rem; color: #1f2937; line-height: 1.3; }
+    .roster-main .role { font-size: 0.75rem; color: var(--text-muted); line-height: 1.35; }
+    .roster-links { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 0.75rem; color: var(--text-muted); }
+    .roster-links a { color: #be185d; font-weight: 600; }
+    .roster-btn {
+      flex: none; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.25;
+      padding: 5px 10px; border: 1px solid #fbcfe8; border-radius: 12px; background: #fdf2f8;
+      color: #be185d; font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: all 0.18s;
+    }
+    .roster-btn small { font-size: 0.68rem; font-weight: 600; }
+    .roster-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-      *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
-      body{
-        margin:0;background:var(--bg);color:var(--ink);
-        font-family:"Noto Sans TC",system-ui,sans-serif;
-        line-height:1.65;
-        -webkit-font-smoothing:antialiased;
-      }
-      .ja{font-family:"Noto Sans JP","Noto Sans TC",sans-serif}
-      a{color:var(--green);font-weight:700}
-      button{font-family:inherit;cursor:pointer}
-      :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    /* ---------- 篩選面板（沿用 .filter-panel / .filter-chip，補上分組標籤） ---------- */
+    .filter-panel { margin-bottom: 14px; }
+    .filter-panel .search-input-wrap { flex-basis: 180px; }
+    .result-bar { scroll-margin-top: calc(var(--nav-h) + 8px); }
+    .sort-select {
+      padding: 7px 12px; border: 1px solid #f3d0df; border-radius: 20px; background: #fffbfd;
+      color: var(--text); font-size: 0.84rem; font-family: inherit; font-weight: 700; cursor: pointer;
+    }
+    .sort-select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .filter-group { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+    .filter-label { flex: none; min-width: 4.5em; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+    .filter-chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .filter-chip.is-active .dot { background: #fff !important; }
+    .filter-chip .cnt { font-size: 0.7rem; padding: 0 6px; border-radius: 999px; background: #fdf2f8; color: #be185d; }
+    .filter-chip.is-active .cnt { background: rgba(255, 255, 255, 0.28); color: #fff; }
+    .filter-status { border-top: 0; padding: 4px 2px 12px; }
+    .filter-status b { color: #be185d; font-size: 1.05rem; }
+    @media (max-width: 780px) {
+      .filter-group { flex-wrap: nowrap; align-items: flex-start; }
+      .filter-label { min-width: 0; padding-top: 5px; }
+      .filter-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .filter-chips::-webkit-scrollbar { display: none; }
+      .filter-chip { flex: none; }
+      .stat .num { font-size: 1.2rem; }
+    }
 
-      .wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+    /* ---------- 食物卡片 ---------- */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .food-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
+      overflow: clip; display: flex; flex-direction: column; transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .food-card:hover { box-shadow: var(--shadow-hover); border-color: #ff80ab; }
+    .card-art { height: 118px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .card-art svg { width: 76px; height: 76px; }
+    .card-art.has-thumb { height: 152px; display: block; background: #efe3d0; }
+    .card-art.has-thumb .thumb, .card-art.has-thumb .thumb svg { width: 100%; height: 100%; display: block; }
+    /* X 原帖照片：蓋在重畫示意圖上，載入失敗移除後自動露出備援示意圖 */
+    .card-art.has-photo .photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-art .thumb-badge, .card-art .src-badge { z-index: 2; }
+    .art-ramen { background: #fde8d4; } .art-sweets { background: #ffe4ec; } .art-cafe { background: #f3e8dc; }
+    .art-japanese { background: #e3f1e8; } .art-western { background: #fdf0d2; } .art-fastfood { background: #ffe8d6; }
+    .thumb-badge {
+      position: absolute; left: 10px; bottom: 10px; padding: 2px 9px; border-radius: 999px;
+      background: rgba(17, 24, 39, 0.82); color: #fff; font-size: 0.68rem; font-weight: 700;
+    }
+    .no-photo-badge { position: absolute; left: 10px; bottom: 8px; font-size: 0.68rem; color: var(--text-muted); }
+    .src-badge {
+      position: absolute; top: 10px; right: 10px; padding: 2px 8px; border-radius: 6px;
+      background: var(--primary); color: #fff; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.5px;
+    }
+    .food-card .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .who { display: flex; align-items: center; gap: 9px; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 0.95rem; font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', sans-serif;
+    }
+    .who .name { font-weight: 700; font-size: 0.9rem; color: #1f2937; line-height: 1.3; }
+    .who .role { font-size: 0.75rem; color: var(--text-muted); line-height: 1.3; }
+    .food-name { font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', sans-serif; font-size: 1.12rem; font-weight: 800; color: #1f2937; line-height: 1.4; }
+    .food-ja { font-size: 0.8rem; color: var(--text-muted); }
+    .meta { display: grid; gap: 2px; font-size: 0.82rem; color: var(--text-muted); }
+    .meta b { color: var(--food-tag); }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; padding: 1px 9px; border-radius: 16px;
+      background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8;
+    }
+    .card-actions { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 7px 14px;
+      border: 1px solid #fbcfe8; border-radius: 10px; background: #fdf2f8; color: #be185d;
+      font-size: 0.84rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s ease;
+    }
+    .btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary { flex: 1; background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary:hover { background: #be185d; border-color: #be185d; }
+    .btn.want { background: #fff; border-color: #e5e7eb; color: #6b7280; }
+    .btn.want:hover { background: #fffbeb; border-color: #f59e0b; color: #b45309; }
+    .btn.want[aria-pressed="true"] { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+    .empty-state {
+      padding: 40px 20px; text-align: center; color: var(--text-muted);
+      background: var(--card-bg); border: 1px dashed #fbcfe8; border-radius: 18px;
+    }
+    .empty-state .big { font-size: 1.1rem; font-weight: 800; color: #1f2937; margin-bottom: 4px; }
+    .empty-state p { margin-bottom: 12px; font-size: 0.88rem; }
 
-      /* ---------- Hero ---------- */
-      .hero{padding:34px 0 8px}
-      .hero-top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
-      h1{
-        font-family:"Noto Serif TC",serif;font-weight:900;
-        font-size:clamp(30px,5.4vw,46px);line-height:1.2;margin:0 0 8px;letter-spacing:.01em;
-      }
-      h1 .accent{color:var(--brand)}
-      .hero p.lede{margin:0;max-width:56ch;color:var(--ink-soft);font-size:16px}
-      .stats{display:flex;gap:10px;flex-wrap:wrap}
-      .roster{
-        margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
-      }
-      .roster summary{padding:14px 18px;font-weight:700;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
-      .roster-hint{font-size:12.5px;font-weight:500;color:var(--ink-soft)}
-      .roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:0 14px 14px}
-      .roster-item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
-      .roster-main{flex:1;min-width:0}
-      .roster-main .name{font-weight:700;font-size:15px;line-height:1.3}
-      .roster-main .role{font-size:12px;color:var(--ink-soft);line-height:1.35}
-      .roster-links{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;margin-top:2px;color:var(--ink-soft)}
-      .roster-links a{font-weight:500}
-      .roster-btn{flex:none;flex-direction:column;gap:0;padding:6px 10px;line-height:1.25}
-      .roster-btn small{font-size:10.5px;font-weight:500;color:var(--ink-soft)}
-      .stat{
-        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-        padding:10px 16px;min-width:96px;text-align:center;box-shadow:var(--shadow);
-      }
-      .stat .num{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;line-height:1.1}
-      .stat .lab{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+    /* ---------- 店家表 ---------- */
+    .shop-section { margin-top: 36px; }
+    .shop-section .card-header h2 { font-size: 1.15rem; font-weight: 700; color: #1f2937; display: flex; align-items: center; gap: 8px; }
+    .shop-lede { padding: 14px 20px 0; font-size: 0.85rem; color: var(--text-muted); }
+    .shop-table-wrap { padding: 8px 20px 16px; }
+    table.shops { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.shops th, table.shops td { padding: 9px 8px; text-align: left; border-bottom: 1px dashed #e5e7eb; vertical-align: top; }
+    table.shops th { font-size: 0.75rem; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    table.shops tr:last-child td { border-bottom: none; }
+    table.shops td b { color: #1f2937; }
+    table.shops .btn { min-height: 32px; padding: 4px 10px; font-size: 0.78rem; white-space: nowrap; }
+    @media (max-width: 640px) {
+      table.shops thead { display: none; }
+      table.shops tr { display: block; padding: 8px 0; border-bottom: 1px dashed #e5e7eb; }
+      table.shops tr:last-child { border-bottom: none; }
+      table.shops td { display: block; border: none; padding: 2px 4px; }
+    }
 
-      /* ---------- Search / filters ---------- */
-      .panel{
-        background:var(--surface);border:1px solid var(--line);border-radius:18px;
-        box-shadow:var(--shadow);padding:18px;margin-top:22px;
-      }
-      .search-row{display:flex;gap:10px;flex-wrap:wrap}
-      .search-box{flex:1 1 260px;position:relative}
-      .search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
-      .search-box input{
-        width:100%;padding:10px 14px 10px 40px;font-size:16px;color:var(--ink);
-        background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
-      }
-      .search-box input::placeholder{color:var(--ink-soft)}
-      select{
-        padding:8px 12px;font-size:15px;color:var(--ink);
-        background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:44px;
-      }
-      .filter-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ink-soft);margin:16px 0 8px}
-      .chips{display:flex;flex-wrap:wrap;gap:8px}
-      .chip{
-        border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
-        border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;min-height:38px;
-        display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,background .15s;
-      }
-      .chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
-      .chip .cnt{font-size:12px;background:var(--surface-2);color:var(--ink-soft);border-radius:999px;padding:1px 8px;font-weight:700}
-      .chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.25);color:inherit}
-      .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
-      .chip[aria-pressed="true"] .dot{background:var(--brand-ink)!important}
-      .chip.cat[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-      .result-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 2px 12px}
-      .result-bar .count{font-size:15px}
-      .result-bar .count b{color:var(--brand);font-size:19px}
-      .text-btn{background:none;border:none;color:var(--ink-soft);font-size:14px;text-decoration:underline;padding:8px;min-height:38px}
+    /* ---------- 詳情 dialog ---------- */
+    dialog {
+      border: 1px solid var(--border); border-radius: 18px; background: var(--card-bg); color: var(--text);
+      max-width: 560px; width: calc(100% - 32px); padding: 0; margin: auto; box-shadow: var(--shadow-hover), 0 24px 60px rgba(0, 0, 0, 0.2);
+    }
+    dialog::backdrop { background: rgba(17, 24, 39, 0.5); }
+    .dlg-art { height: 130px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .dlg-art svg { width: 88px; height: 88px; }
+    .dlg-art.has-thumb { height: 210px; display: block; }
+    .dlg-art.has-thumb .thumb, .dlg-art.has-thumb .thumb svg { width: 100%; height: 100%; display: block; }
+    .dlg-art .dlg-photos { position: absolute; inset: 0; display: flex; }
+    .dlg-art .dlg-photos .photo-img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; display: block; }
+    .dlg-art .thumb-badge { z-index: 2; }
+    .dlg-art .dlg-close { z-index: 3; }
+    .dlg-close {
+      position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: #fff; color: #374151; font-size: 1rem; cursor: pointer;
+    }
+    .dlg-close:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .dlg-body { padding: 18px 20px 22px; }
+    .dlg-body h3 { font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', sans-serif; font-size: 1.35rem; font-weight: 800; color: #1f2937; margin-top: 8px; }
+    dl.fields { display: grid; grid-template-columns: 5.5em 1fr; gap: 6px 12px; font-size: 0.88rem; margin: 14px 0; }
+    dl.fields dt { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; padding-top: 2px; }
+    .note-box { background: #fdf2f8; border: 1px solid #fbcfe8; color: #831843; border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; margin-bottom: 14px; }
+    .dlg-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dlg-actions .btn { flex: 1; }
+    .dlg-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" id="siteNav" aria-label="頁面導覽"></nav>
 
-      /* ---------- Cards ---------- */
-      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
-      .card{
-        background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
-        display:flex;flex-direction:column;box-shadow:var(--shadow);
-      }
-      .card-art{height:118px;position:relative;display:flex;align-items:center;justify-content:center}
-      .card-art svg{width:76px;height:76px}
-      /* 有原帖照片的紀錄：示意圖位置改放縮圖 */
-      .card-art.has-thumb{height:152px;padding:0;display:block;background:#efe3d0}
-      .card-art.has-thumb .thumb{width:100%;height:100%;display:block}
-      .card-art.has-thumb .thumb svg{width:100%;height:100%;display:block}
-      /* X 原帖照片：蓋在重畫示意圖上，載入失敗移除後自動露出備援示意圖 */
-      .card-art.has-photo .photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-      .card-art .thumb-badge,.card-art .src-badge{z-index:2}
-      .dlg-art .dlg-photos{position:absolute;inset:0;display:flex}
-      .dlg-art .dlg-photos .photo-img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block}
-      .dlg-art .thumb-badge{z-index:2}
-      .thumb-badge{
-        position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;
-        background:rgba(44,32,25,.86);color:#fff;border-radius:999px;padding:3px 9px;letter-spacing:.02em;
-      }
-      .no-photo-badge{
-        position:absolute;left:10px;bottom:8px;font-size:10.5px;color:var(--ink-soft);
-      }
-      .art-ramen{background:#f6dfc8}.art-sweets{background:#f9dde3}.art-cafe{background:#e6ddcb}
-      .art-japanese{background:#dcebe2}.art-western{background:#f3e5c3}.art-fastfood{background:#f8dcc4}
-      @media (prefers-color-scheme: dark){
-        .art-ramen{background:#4a3520}.art-sweets{background:#4a2731}.art-cafe{background:#3d3626}
-        .art-japanese{background:#24382e}.art-western{background:#453a1e}.art-fastfood{background:#4a3018}
-      }
-      .src-badge{
-        position:absolute;top:10px;right:10px;font-size:11px;font-weight:900;letter-spacing:.06em;
-        background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 8px;
-      }
-      .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-      .who{display:flex;align-items:center;gap:9px}
-      .avatar{
-        width:34px;height:34px;border-radius:50%;flex:none;color:#fff;font-weight:900;font-size:15px;
-        display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;
-      }
-      .who .name{font-weight:700;font-size:14.5px;line-height:1.3}
-      .who .role{font-size:12px;color:var(--ink-soft);line-height:1.3}
-      .food-name{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;line-height:1.35;margin:2px 0 0}
-      .food-ja{font-size:13px;color:var(--ink-soft)}
-      .meta{font-size:13.5px;color:var(--ink-soft);display:grid;gap:3px}
-      .meta b{color:var(--ink);font-weight:700}
-      .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-      .tag{font-size:11.5px;background:var(--surface-2);border-radius:999px;padding:2px 9px;color:var(--ink-soft)}
-      .card-actions{margin-top:auto;padding-top:10px;display:flex;gap:8px}
-      .btn{
-        border-radius:10px;font-size:14px;font-weight:700;padding:9px 14px;min-height:40px;
-        border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
-        display:inline-flex;align-items:center;gap:6px;justify-content:center;
-      }
-      .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);flex:1}
-      .btn.want[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
-      .empty{
-        border:1.5px dashed var(--line);border-radius:18px;padding:44px 20px;text-align:center;color:var(--ink-soft);
-        background:var(--surface);
-      }
-      .empty .big{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;color:var(--ink);margin-bottom:6px}
+  <header>
+    <div class="header-badge">Love Live! Hasunosora</div>
+    <h1>蓮之空聲優同款食物資料庫</h1>
+    <p class="header-desc">收錄蓮之空 <span data-stat="seiyuu">11</span> 位聲優在 IG、X 分享過的食物，共 <span data-stat="foods">157</span> 筆。先選聲優，再用關鍵字或分類搜尋，點卡片可連回原始貼文。</p>
+  </header>
 
-      /* ---------- Sections ---------- */
-      section.block{margin-top:52px}
-      h2{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3.6vw,29px);font-weight:900;margin:0 0 6px}
-      .sec-lede{color:var(--ink-soft);margin:0 0 18px;max-width:64ch}
-      .box{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-      table.shops{width:100%;border-collapse:collapse;font-size:14.5px}
-      table.shops th,table.shops td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-      table.shops th{font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
-      table.shops tr:last-child td{border-bottom:none}
-      .shop-stack{display:grid;gap:0}
-      @media (max-width:640px){
-        table.shops thead{display:none}
-        table.shops tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
-        table.shops td{display:block;border:none;padding:2px 8px}
-      }
-      footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--ink-soft)}
-
-      /* ---------- Dialog ---------- */
-      dialog{
-        border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);
-        max-width:560px;width:calc(100% - 32px);padding:0;box-shadow:0 24px 60px rgba(0,0,0,.28);
-      }
-      dialog::backdrop{background:rgba(30,18,10,.5)}
-      .dlg-art{height:130px;display:flex;align-items:center;justify-content:center;position:relative}
-      .dlg-art svg{width:88px;height:88px}
-      .dlg-art.has-thumb{height:210px;padding:0;display:block}
-      .dlg-art.has-thumb .thumb{width:100%;height:100%;display:block}
-      .dlg-art.has-thumb .thumb svg{width:100%;height:100%;display:block}
-      .dlg-art .dlg-close{z-index:3}
-      .dlg-body{padding:20px 22px 24px}
-      .dlg-body h3{font-family:"Noto Serif TC",serif;font-size:23px;margin:0 0 2px;font-weight:900}
-      .dlg-close{
-        position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;
-        border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:1;color:var(--ink);
-      }
-      dl.fields{display:grid;grid-template-columns:86px 1fr;gap:7px 14px;font-size:14.5px;margin:16px 0}
-      dl.fields dt{color:var(--ink-soft);font-size:13px;padding-top:2px}
-      dl.fields dd{margin:0}
-      .note-box{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 16px}
-      .dlg-actions{display:flex;gap:10px;flex-wrap:wrap}
-      .dlg-actions .btn{flex:1}
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-
-      <!-- ===================== HERO ===================== -->
-      <nav aria-label="站內導覽" style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 0;font-size:.92rem"><a href="../hasunosora-guide/index.html">🌸 蓮ノ空外景與美食指南</a><span aria-hidden="true">·</span><a href="../hasunosora-guide/sehasu104.html">せーはす 104</a><span aria-hidden="true">·</span><a href="../hasunosora-guide/map.html">聖地美食巡禮地圖</a></nav>
-      <header class="hero">
-        <div class="hero-top">
-          <div>
-            <h1>蓮之空聲優<span class="accent">同款食物</span>資料庫</h1>
-            <p class="lede">收錄蓮之空 <span data-stat="seiyuu">11</span> 位聲優在 IG、X 分享過的食物，共 <span data-stat="foods">157</span> 筆。先選聲優，再用關鍵字或分類搜尋，點卡片可連回原始貼文。貼文沒寫店名就留空不猜；只在照片裡出現、未確認有吃或喝的，會標成待確認。X 紀錄附原貼文照片，IG 紀錄為依描述重畫的示意圖。</p>
-          </div>
-          <div class="stats" aria-label="資料庫概覽">
-            <div class="stat"><div class="num" id="statSeiyuu">–</div><div class="lab">聲優人數</div></div>
-            <div class="stat"><div class="num" id="statFoods">–</div><div class="lab">食物紀錄</div></div>
-            <div class="stat"><div class="num" id="statCats">–</div><div class="lab">食物分類</div></div>
-            <div class="stat"><div class="num" id="statShops">–</div><div class="lab">店家</div></div>
-          </div>
-        </div>
-        <details class="roster">
-          <summary><span>聲優名單與帳號（<span data-stat="seiyuu">11</span> 位）</span><span class="roster-hint">點筆數可只看她的紀錄</span></summary>
-          <div class="roster-grid" id="rosterGrid"></div>
-        </details>
-      </header>
-
-      <!-- ===================== SEARCH ===================== -->
-      <div class="panel" role="search">
-        <div class="search-row">
-          <div class="search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#6f5d4e" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="#6f5d4e" stroke-width="2" stroke-linecap="round"/></svg>
-            <input type="search" id="q" placeholder="搜尋食物、店名（中文或日文都可以）…" aria-label="關鍵字搜尋" />
-          </div>
-          <select id="sortSel" aria-label="排序方式">
-            <option value="new">排序：最新發文</option>
-            <option value="old">排序：最舊發文</option>
-            <option value="shop">排序：店名 A→Z</option>
-          </select>
-        </div>
-
-        <p class="filter-label">聲優</p>
-        <div class="chips" id="seiyuuChips"></div>
-
-        <p class="filter-label">分類</p>
-        <div class="chips" id="catChips"></div>
-
-        <p class="filter-label">來源平台</p>
-        <div class="chips" id="srcChips">
-          <button type="button" class="chip" data-src="" aria-pressed="true">全部</button>
-          <button type="button" class="chip" data-src="IG" aria-pressed="false">Instagram</button>
-          <button type="button" class="chip" data-src="X" aria-pressed="false">X（Twitter）</button>
-        </div>
-
-        <p class="filter-label">其他</p>
-        <div class="chips">
-          <button type="button" class="chip" id="photoOnlyBtn" aria-pressed="false">只顯示有真實照片</button>
-          <button type="button" class="chip" id="wantOnlyBtn" aria-pressed="false">☆ 只看想去<span class="cnt" id="wantCount">0</span></button>
-        </div>
-      </div>
-
-      <div class="result-bar">
-        <div class="count" id="resultCount" aria-live="polite"></div>
-        <button type="button" class="text-btn" id="clearBtn">清除全部篩選</button>
-      </div>
-
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="emptyState" hidden>
-        <div class="big" id="emptyTitle">找不到符合的食物</div>
-        <p id="emptyText">換個關鍵字，或清除部分篩選再試一次。</p>
-        <button type="button" class="btn" id="emptyClear">清除篩選</button>
-      </div>
-
-      <!-- ===================== SHOPS ===================== -->
-      <section class="block" aria-labelledby="shopH">
-        <h2 id="shopH">去過的店家</h2>
-        <p class="sec-lede">只列出貼文有寫店名，或照片裡（杯身、包裝、杯墊、店招）能清楚辨認店名的紀錄；沒寫店名的不猜地點。大多數貼文沒寫分店，所以地區欄多為「未提及分店」。<span id="shopSummary"></span></p>
-        <div class="box">
-          <table class="shops">
-            <thead><tr><th>店家</th><th>地區</th><th>被記錄次數</th><th>在這間店吃過的食物</th><th></th></tr></thead>
-            <tbody id="shopBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-
-      <footer>資料來源：蓮之空 11 位聲優的 Instagram 與 X 貼文，搜尋範圍 2025 年 11 月 10 日至 2026 年 11 月 28 日，逐則開啟原帖查證後收錄。貼文未提及的店家與地點一律留空，不作推測。<br>非官方粉絲整理。資料格式與新增方式見 <a href="https://github.com/SakakiFu/SakakiFu.github.io/tree/main/hasunosora-food" target="_blank" rel="noopener">GitHub 說明</a>；發現錯誤歡迎到 <a href="https://github.com/SakakiFu/SakakiFu.github.io/issues" target="_blank" rel="noopener">Issues</a> 回報。</footer>
+  <main class="container">
+    <div class="stats" aria-label="資料庫概覽">
+      <div class="stat"><div class="num" id="statSeiyuu">–</div><div class="lab">聲優</div></div>
+      <div class="stat"><div class="num" id="statFoods">–</div><div class="lab">食物紀錄</div></div>
+      <div class="stat"><div class="num" id="statCats">–</div><div class="lab">分類</div></div>
+      <div class="stat"><div class="num" id="statShops">–</div><div class="lab">店家</div></div>
     </div>
 
+    <details class="summary-box">
+      <summary><i class="fa-solid fa-users"></i><span>聲優名單與帳號（<span data-stat="seiyuu">11</span> 位）<small class="roster-hint">點筆數可只看她的紀錄</small></span></summary>
+      <div class="roster-grid" id="rosterGrid"></div>
+    </details>
+
+    <div class="notice-bar">
+      <i class="fa-solid fa-utensils ic-pink"></i>
+      <div><strong>怎麼看：</strong>貼文沒寫店名就留空不猜；只在照片裡出現、未確認有吃或喝的標成「待確認」。X 紀錄附原貼文照片，IG 紀錄為依描述重畫的示意圖。</div>
+    </div>
+
+    <div class="filter-panel" role="search">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="search" id="q" class="search-input" placeholder="搜尋食物、店名（中文或日文都可以）…" aria-label="關鍵字搜尋" autocomplete="off">
+        </div>
+        <select id="sortSel" class="sort-select" aria-label="排序方式">
+          <option value="new">最新發文</option>
+          <option value="old">最舊發文</option>
+          <option value="shop">店名 A→Z</option>
+        </select>
+      </div>
+      <div class="filter-group"><span class="filter-label">聲優</span><div class="filter-chips" id="seiyuuChips" role="group" aria-label="聲優篩選"></div></div>
+      <div class="filter-group"><span class="filter-label">分類</span><div class="filter-chips" id="catChips" role="group" aria-label="分類篩選"></div></div>
+      <div class="filter-group"><span class="filter-label">來源</span>
+        <div class="filter-chips" id="srcChips" role="group" aria-label="來源平台篩選">
+          <button type="button" class="filter-chip" data-src="" aria-pressed="true">全部</button>
+          <button type="button" class="filter-chip" data-src="IG" aria-pressed="false"><i class="fa-brands fa-instagram"></i> Instagram</button>
+          <button type="button" class="filter-chip" data-src="X" aria-pressed="false"><i class="fa-brands fa-x-twitter"></i> X</button>
+        </div>
+      </div>
+      <div class="filter-group"><span class="filter-label">其他</span>
+        <div class="filter-chips">
+          <button type="button" class="filter-chip" id="photoOnlyBtn" aria-pressed="false"><i class="fa-solid fa-camera"></i> 只看真實照片</button>
+          <button type="button" class="filter-chip filter-chip--wish" id="wantOnlyBtn" aria-pressed="false"><i class="fa-solid fa-star"></i> 只看想去<span class="cnt" id="wantCount">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-status result-bar">
+      <span id="resultCount" aria-live="polite"></span>
+      <button type="button" class="inline-reset-btn" id="clearBtn"><i class="fa-solid fa-rotate-left"></i> 重設篩選</button>
+    </div>
+
+    <div class="food-grid" id="grid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="big" id="emptyTitle">找不到符合的食物</div>
+      <p id="emptyText">換個關鍵字，或清除部分篩選再試一次。</p>
+      <button type="button" class="btn" id="emptyClear"><i class="fa-solid fa-rotate-left"></i> 清除篩選</button>
+    </div>
+
+    <section class="episode-card shop-section" aria-labelledby="shopH">
+      <div class="card-header"><h2 id="shopH"><i class="fa-solid fa-store ic-pink"></i> 去過的店家</h2></div>
+      <p class="shop-lede">只列出貼文有寫店名，或照片裡（杯身、包裝、杯墊、店招）能清楚辨認店名的紀錄；沒寫店名的不猜地點。大多數貼文沒寫分店，所以地區欄多為「未提及分店」。<span id="shopSummary"></span></p>
+      <div class="shop-table-wrap">
+        <table class="shops">
+          <thead><tr><th>店家</th><th>地區</th><th>紀錄</th><th>在這間店吃過的食物</th><th></th></tr></thead>
+          <tbody id="shopBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>資料來源：蓮之空 11 位聲優的 Instagram 與 X 貼文，搜尋範圍 2025 年 11 月 10 日至 2026 年 11 月 28 日，逐則開啟原帖查證後收錄。貼文未提及的店家與地點一律留空，不作推測。</p>
+    <p>非官方粉絲整理站。資料格式與新增方式見 <a href="https://github.com/SakakiFu/SakakiFu.github.io/tree/main/hasunosora-food" target="_blank" rel="noopener">GitHub 說明</a>；發現錯誤歡迎到 <a href="https://github.com/SakakiFu/SakakiFu.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報。</p>
+    <p>© 蓮ノ空女学院スクールアイドルクラブ ｜ 聲優同款食物資料庫</p>
+  </footer>
     <!-- ===================== DETAIL DIALOG ===================== -->
     <dialog id="detailDlg" aria-labelledby="dlgFoodName">
       <div class="dlg-art" id="dlgArt">
@@ -340,13 +281,14 @@
         <dl class="fields" id="dlgFields"></dl>
         <p class="note-box" id="dlgNote"></p>
         <div class="dlg-actions">
-          <button type="button" class="btn primary" id="dlgSourceBtn">前往原始貼文</button>
-          <button type="button" class="btn" id="dlgMapBtn">在地圖找這間店</button>
+          <button type="button" class="btn primary" id="dlgSourceBtn"><i class="fa-solid fa-arrow-up-right-from-square"></i> 前往原始貼文</button>
+          <button type="button" class="btn" id="dlgMapBtn"><i class="fa-solid fa-map-location-dot"></i> 在地圖找這間店</button>
         </div>
-        <p style="font-size:12.5px;color:var(--ink-soft);margin:12px 0 0" id="dlgHint"></p>
+        <p class="dlg-hint" id="dlgHint"></p>
       </div>
     </dialog>
 
+    <script src="../hasunosora-guide/js/core/config.js"></script>
     <script src="js/data/seiyuu-food-data.js"></script>
     <script src="js/data/seiyuu-food-photos.js"></script>
     <script>
@@ -442,7 +384,7 @@
             + '<div class="roster-main"><div class="name ja">' + esc(s.name) + '</div>'
             + '<div class="role">' + esc(s.role) + '</div>'
             + '<div class="roster-links">' + links + '</div></div>'
-            + '<button type="button" class="btn roster-btn" data-roster="' + esc(s.name) + '">'
+            + '<button type="button" class="roster-btn" data-roster="' + esc(s.name) + '">'
             + n + ' 筆' + (pn ? '<small>（' + pn + ' 待確認）</small>' : '') + '</button>'
             + '</div>';
         }).join("");
@@ -450,22 +392,26 @@
 
       function buildChips(){
         var counts = countBy(function(f){ return f.seiyuu; });
-        var sHtml = '<button type="button" class="chip" data-seiyuu="" aria-pressed="true">全部聲優</button>';
+        var sHtml = '<button type="button" class="filter-chip" data-seiyuu="" aria-pressed="true">全部</button>';
         SEIYUU.forEach(function(s){
-          sHtml += '<button type="button" class="chip" data-seiyuu="' + esc(s.name) + '" aria-pressed="false"><span class="dot" style="background:' + esc(s.color) + '"></span><span class="ja">' + esc(s.name) + '</span><span class="cnt">' + (counts[s.name] || 0) + ' 筆</span></button>';
+          sHtml += '<button type="button" class="filter-chip" data-seiyuu="' + esc(s.name) + '" aria-pressed="false"><span class="dot" style="background:' + esc(s.color) + '"></span><span class="ja">' + esc(s.name) + '</span><span class="cnt">' + (counts[s.name] || 0) + ' 筆</span></button>';
         });
         document.getElementById("seiyuuChips").innerHTML = sHtml;
 
-        var catHtml = '<button type="button" class="chip cat" data-cat="" aria-pressed="true">全部分類</button>';
+        var catHtml = '<button type="button" class="filter-chip" data-cat="" aria-pressed="true">全部</button>';
         CATEGORIES.forEach(function(c){
-          catHtml += '<button type="button" class="chip cat" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
+          catHtml += '<button type="button" class="filter-chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
         });
         document.getElementById("catChips").innerHTML = catHtml;
       }
 
+      function setPressed(el, on){
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+        el.classList.toggle("is-active", !!on);
+      }
       function setChipGroup(container, attr, value){
-        container.querySelectorAll(".chip").forEach(function(ch){
-          ch.setAttribute("aria-pressed", ch.getAttribute(attr) === value ? "true" : "false");
+        container.querySelectorAll(".filter-chip").forEach(function(ch){
+          setPressed(ch, ch.getAttribute(attr) === value);
         });
       }
       function syncControls(){
@@ -474,8 +420,8 @@
         setChipGroup(document.getElementById("seiyuuChips"), "data-seiyuu", state.seiyuu);
         setChipGroup(document.getElementById("catChips"), "data-cat", state.cat);
         setChipGroup(document.getElementById("srcChips"), "data-src", state.src);
-        document.getElementById("photoOnlyBtn").setAttribute("aria-pressed", state.photoOnly ? "true" : "false");
-        document.getElementById("wantOnlyBtn").setAttribute("aria-pressed", state.wantOnly ? "true" : "false");
+        setPressed(document.getElementById("photoOnlyBtn"), state.photoOnly);
+        setPressed(document.getElementById("wantOnlyBtn"), state.wantOnly);
       }
       function updateWantCount(){
         var n = FOODS.filter(function(f){ return wantSet[f.id]; }).length;
@@ -484,7 +430,7 @@
 
       function bindChipGroup(id, attr, key){
         document.getElementById(id).addEventListener("click", function(e){
-          var b = e.target.closest(".chip"); if (!b) return;
+          var b = e.target.closest(".filter-chip"); if (!b) return;
           state[key] = b.getAttribute(attr); state.shopName = "";
           syncControls(); render();
         });
@@ -586,7 +532,7 @@
 
         grid.innerHTML = list.map(function(f){
           var s = seiyuuOf(f.seiyuu), shop = shopOf(f), want = !!wantSet[f.id];
-          return '<article class="card">'
+          return '<article class="food-card">'
             + artHtml(f, "card-art")
             + '<div class="card-body">'
             + '<div class="who">' + whoHtml(s) + '</div>'
@@ -598,7 +544,7 @@
             + '<div class="tags">' + f.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>'
             + '<div class="card-actions">'
             + '<button type="button" class="btn primary" data-detail="' + esc(f.id) + '">看詳情</button>'
-            + '<button type="button" class="btn want" data-want="' + esc(f.id) + '" aria-pressed="' + want + '">' + (want ? "★ 想去" : "☆ 想去") + '</button>'
+            + '<button type="button" class="btn want" data-want="' + esc(f.id) + '" aria-pressed="' + want + '"><i class="fa-' + (want ? 'solid' : 'regular') + ' fa-star"></i> 想去</button>'
             + '</div></div></article>';
         }).join("");
 
@@ -693,7 +639,20 @@
       });
       dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 
+      /* ============ 導覽列：沿用巡禮指南的 NAV_ITEMS（hasunosora-guide/js/core/config.js） ============ */
+      function renderSiteNav(){
+        var nav = document.getElementById("siteNav");
+        if (!nav || typeof NAV_ITEMS === "undefined") return;
+        var guideBase = new URL("../hasunosora-guide/", location.href);
+        nav.innerHTML = NAV_ITEMS.map(function(n){
+          var href = new URL(n.href, guideBase).href;
+          return '<a class="nav-btn" href="' + esc(href) + '"' + (n.key === "food" ? ' aria-current="page"' : '') + '>'
+            + '<i class="fa-solid ' + esc(n.icon) + '"></i> <span class="nav-full">' + esc(n.label) + '</span><span class="nav-short">' + esc(n.short) + '</span></a>';
+        }).join("");
+      }
+
       /* ============ 初始化 ============ */
+      renderSiteNav();
       document.getElementById("statSeiyuu").textContent = SEIYUU.length;
       document.getElementById("statFoods").textContent = FOODS.length;
       document.getElementById("statCats").textContent = Object.keys(countBy(function(f){ return f.category; })).length;
