@@ -14,6 +14,19 @@
 //   updated   最後更新日期 YYYY-MM-DD，列表依此排序
 const projects = [
   {
+    id: "hasunosora-food",
+    title: "蓮之空聲優同款食物資料庫",
+    subtitle: "11 位聲優 IG・X 食物紀錄",
+    desc: "整理蓮之空聲優在 IG、X 分享過的食物，可依聲優、分類、店名搜尋，每筆都連回原始貼文；可標「想去」並分享篩選結果。",
+    href: "./hasunosora-food/",
+    repo: "https://github.com/SakakiFu/SakakiFu.github.io/tree/main/hasunosora-food",
+    emoji: "🍰",
+    accent: "#b9374f",
+    tags: ["Love Live!", "蓮ノ空", "美食"],
+    status: "active",
+    updated: "2026-12-12"
+  },
+  {
     id: "hasunosora-guide",
     title: "蓮ノ空聖地巡禮與外景美食指南",
     subtitle: "せーので！はすのそら！外景整理",

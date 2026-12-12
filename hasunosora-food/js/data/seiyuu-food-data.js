@@ -1,40 +1,40 @@
 /* 蓮之空聲優同款食物資料庫 — 資料檔
- * SEIYUU／SHOPS／FOODS／CATEGORIES／CAT_ART／THUMB_ALT。
+ * SEIYUU（含 IG／X 帳號）／SHOPS（aliases 為搜尋用別名）／FOODS／CATEGORIES／CAT_ART／THUMB_ALT。
  * 一筆食物 = 人 + 食物 + 店家 + 來源；貼文沒寫店名就填 shopId: null，不猜。
  */
 var SEIYUU = [
-        { name: "野中ここな", role: "村野さやか 聲優", color: "#c07f1f" },
-        { name: "佐々木琴子", role: "夕霧つづり 聲優", color: "#4a6fa5" },
-        { name: "楡井希実", role: "日野下花帆 聲優", color: "#b9374f" },
-        { name: "菅叶和", role: "大沢瑠璃乃 聲優", color: "#2f6f5e" },
-        { name: "月音こな", role: "藤島慈 聲優", color: "#2a7f7f" },
-        { name: "葉山風花", role: "徒町小鈴 聲優", color: "#7a8c2f" },
-        { name: "来栖りん", role: "安養寺姫芽 聲優", color: "#8c5a2b" },
-        { name: "三宅美羽", role: "セラス・柳田・リリエンフェルト 聲優", color: "#8a5a7a" },
-        { name: "進藤天音", role: "桂城泉 聲優", color: "#4a7a8c" },
-        { name: "花宮初奈", role: "乙宗梢 聲優", color: "#a03d63" },
-        { name: "櫻井陽菜", role: "百生吟子 聲優", color: "#2e6da4" }
+        { name: "野中ここな", ig: "cocona_nnk", x: "cocona_nonaka", role: "村野さやか 聲優", color: "#c07f1f" },
+        { name: "佐々木琴子", ig: "sasaki_kotoko828", x: "ssk_ktk828", role: "夕霧つづり 聲優", color: "#4a6fa5" },
+        { name: "楡井希実", ig: "nirei_nozomi_official", x: "NozomiNirei", role: "日野下花帆 聲優", color: "#b9374f" },
+        { name: "菅叶和", ig: "fuwafuwanna", x: "kannkannna", role: "大沢瑠璃乃 聲優", color: "#2f6f5e" },
+        { name: "月音こな", ig: "cona.paw", x: "KonaTsukine", role: "藤島慈 聲優", color: "#2a7f7f" },
+        { name: "葉山風花", ig: "hayama_fuka_official", x: "Hayama_Fuka", role: "徒町小鈴 聲優", color: "#7a8c2f" },
+        { name: "来栖りん", ig: "ringring_rin", x: "kurusurindesu", role: "安養寺姫芽 聲優", color: "#8c5a2b" },
+        { name: "三宅美羽", ig: "miyake_miu_", x: "_mmiya_mm", role: "セラス・柳田・リリエンフェルト 聲優", color: "#8a5a7a" },
+        { name: "進藤天音", ig: "amane_shindo_official", x: "amane_bushi", role: "桂城泉 聲優", color: "#4a7a8c" },
+        { name: "花宮初奈", ig: null, x: "hanamiya_nina", role: "乙宗梢 聲優", color: "#a03d63" },
+        { name: "櫻井陽菜", ig: null, x: "sakuraihi_na", role: "百生吟子 聲優", color: "#2e6da4" }
       ];
 
       var SHOPS = {
-        "shop-sb": { name: "スタバ（Starbucks）", area: "", mapQuery: "" },
-        "shop-gigo": { name: "GiGOコラボカフェ", area: "", mapQuery: "" },
-        "shop-harrys": { name: "Harry's Cafe - Brasserie La Maree", area: "", mapQuery: "" },
-        "shop-hachiban": { name: "8番らーめん", area: "", mapQuery: "" },
-        "shop-shinjuku-takashimaya": { name: "新宿高島屋", area: "", mapQuery: "" },
-        "shop-aubergine": { name: "オーベルジーヌ", area: "", mapQuery: "" },
-        "shop-paiks-coffee": { name: "Paik's Coffee", area: "", mapQuery: "" },
-        "shop-happy-kebab": { name: "HAPPY KEBAB", area: "", mapQuery: "" },
-        "shop-mcdonalds": { name: "マクドナルド", area: "", mapQuery: "" },
-        "shop-kakko-dango": { name: "郭公だんご", area: "", mapQuery: "" },
-        "shop-mariage-freres": { name: "マリアージュフレール", area: "", mapQuery: "" },
-        "shop-takemura": { name: "竹むら", area: "", mapQuery: "" },
-        "shop-nessie-cafe": { name: "ネッシーカフェ（Nessie Cafe）", area: "", mapQuery: "" },
-        "shop-koppetei": { name: "コッペ亭", area: "", mapQuery: "" },
-        "shop-gongcha": { name: "貢茶（Gong Cha）", area: "", mapQuery: "" },
-        "shop-carlsjr": { name: "Carl's Jr.（カールスジュニア）", area: "", mapQuery: "" },
-        "shop-kuaaina": { name: "KUA'AINA（クアアイナ）", area: "", mapQuery: "" },
-        "shop-marinhouse": { name: "MARINE HOUSE", area: "", mapQuery: "" }
+        "shop-sb": { name: "スタバ（Starbucks）", area: "", mapQuery: "", aliases: "星巴克 Starbucks スターバックス" },
+        "shop-gigo": { name: "GiGOコラボカフェ", area: "", mapQuery: "", aliases: "GiGO 合作咖啡 コラボカフェ" },
+        "shop-harrys": { name: "Harry's Cafe - Brasserie La Maree", area: "", mapQuery: "", aliases: "ハリーズカフェ" },
+        "shop-hachiban": { name: "8番らーめん", area: "", mapQuery: "", aliases: "8番拉麵 八番拉麵 ハチバン" },
+        "shop-shinjuku-takashimaya": { name: "新宿高島屋", area: "", mapQuery: "", aliases: "高島屋 新宿" },
+        "shop-aubergine": { name: "オーベルジーヌ", area: "", mapQuery: "", aliases: "Aubergine" },
+        "shop-paiks-coffee": { name: "Paik's Coffee", area: "", mapQuery: "", aliases: "白鍾元 パイクスコーヒー" },
+        "shop-happy-kebab": { name: "HAPPY KEBAB", area: "", mapQuery: "", aliases: "ケバブ" },
+        "shop-mcdonalds": { name: "マクドナルド", area: "", mapQuery: "", aliases: "麥當勞 McDonald's マック" },
+        "shop-kakko-dango": { name: "郭公だんご", area: "", mapQuery: "", aliases: "郭公糰子" },
+        "shop-mariage-freres": { name: "マリアージュフレール", area: "", mapQuery: "", aliases: "Mariage Frères 瑪黑兄弟" },
+        "shop-takemura": { name: "竹むら", area: "", mapQuery: "", aliases: "竹村" },
+        "shop-nessie-cafe": { name: "ネッシーカフェ（Nessie Cafe）", area: "", mapQuery: "", aliases: "尼斯湖水怪咖啡" },
+        "shop-koppetei": { name: "コッペ亭", area: "", mapQuery: "", aliases: "Koppetei" },
+        "shop-gongcha": { name: "貢茶（Gong Cha）", area: "", mapQuery: "", aliases: "ゴンチャ" },
+        "shop-carlsjr": { name: "Carl's Jr.（カールスジュニア）", area: "", mapQuery: "", aliases: "卡樂星" },
+        "shop-kuaaina": { name: "KUA'AINA（クアアイナ）", area: "", mapQuery: "", aliases: "クア・アイナ" },
+        "shop-marinhouse": { name: "MARINE HOUSE", area: "", mapQuery: "", aliases: "マリンハウス" }
       };
 
       var FOODS = [
