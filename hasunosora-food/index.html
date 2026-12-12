@@ -79,27 +79,21 @@
       }
       h1 .accent{color:var(--brand)}
       .hero p.lede{margin:0;max-width:56ch;color:var(--ink-soft);font-size:16px}
-      .sample-banner{
-        margin-top:16px;display:flex;gap:10px;align-items:flex-start;
-        background:var(--gold-soft);border:1px solid var(--gold);
-        border-radius:var(--radius);padding:12px 16px;font-size:14px;
-      }
-      .sample-banner svg{flex:none;margin-top:3px}
-      .sample-banner b{color:var(--gold)}
-      .profile-strip{
-        margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;
-        background:var(--surface);border:1px solid var(--line);border-radius:18px;
-        padding:16px 18px;box-shadow:var(--shadow);
-      }
-      .profile-strip .big-avatar{
-        width:60px;height:60px;border-radius:50%;flex:none;background:var(--gold);color:#fff;
-        display:flex;align-items:center;justify-content:center;
-        font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;
-      }
-      .profile-strip .p-name{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;line-height:1.25}
-      .profile-strip .p-role{font-size:13.5px;color:var(--ink-soft)}
-      .profile-strip .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
       .stats{display:flex;gap:10px;flex-wrap:wrap}
+      .roster{
+        margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+      }
+      .roster summary{padding:14px 18px;font-weight:700;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+      .roster-hint{font-size:12.5px;font-weight:500;color:var(--ink-soft)}
+      .roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:0 14px 14px}
+      .roster-item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
+      .roster-main{flex:1;min-width:0}
+      .roster-main .name{font-weight:700;font-size:15px;line-height:1.3}
+      .roster-main .role{font-size:12px;color:var(--ink-soft);line-height:1.35}
+      .roster-links{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;margin-top:2px;color:var(--ink-soft)}
+      .roster-links a{font-weight:500}
+      .roster-btn{flex:none;flex-direction:column;gap:0;padding:6px 10px;line-height:1.25}
+      .roster-btn small{font-size:10.5px;font-weight:500;color:var(--ink-soft)}
       .stat{
         background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
         padding:10px 16px;min-width:96px;text-align:center;box-shadow:var(--shadow);
@@ -177,10 +171,6 @@
         position:absolute;top:10px;right:10px;font-size:11px;font-weight:900;letter-spacing:.06em;
         background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 8px;
       }
-      .sample-tag{
-        position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;
-        background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold);border-radius:6px;padding:2px 7px;
-      }
       .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
       .who{display:flex;align-items:center;gap:9px}
       .avatar{
@@ -213,28 +203,7 @@
       section.block{margin-top:52px}
       h2{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3.6vw,29px);font-weight:900;margin:0 0 6px}
       .sec-lede{color:var(--ink-soft);margin:0 0 18px;max-width:64ch}
-      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-      @media (max-width:760px){.two-col{grid-template-columns:1fr}}
-      .box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-      .box h3{margin:0 0 10px;font-size:16.5px;font-weight:900}
-      .box p{margin:0 0 10px;font-size:14.5px;color:var(--ink-soft)}
-      .box p:last-child{margin-bottom:0}
-      pre{
-        margin:0;background:#241a12;color:#f3e3cb;border-radius:12px;padding:16px;
-        font-size:12.8px;line-height:1.7;overflow-x:auto;white-space:pre;
-        font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-      }
-      @media (prefers-color-scheme: dark){pre{background:#120d09}}
-      @media (max-width:640px){ pre{white-space:pre-wrap;word-break:break-word} }
-      pre .k{color:#e8a2b0}pre .s{color:#a8d3a2}pre .c{color:#9b8b78}
-      .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-      .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-      .step .n{
-        width:30px;height:30px;border-radius:50%;background:var(--green-soft);color:var(--green);
-        font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:14px;
-      }
-      .step h4{margin:0 0 4px;font-size:15px}
-      .step p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+      .box{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
       table.shops{width:100%;border-collapse:collapse;font-size:14.5px}
       table.shops th,table.shops td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
       table.shops th{font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
@@ -245,9 +214,6 @@
         table.shops tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
         table.shops td{display:block;border:none;padding:2px 8px}
       }
-      .copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
-      .copy-ok{font-size:13.5px;color:var(--green);font-weight:700;opacity:0;transition:opacity .2s}
-      .copy-ok.show{opacity:1}
       footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--ink-soft)}
 
       /* ---------- Dialog ---------- */
@@ -285,7 +251,7 @@
         <div class="hero-top">
           <div>
             <h1>蓮之空聲優<span class="accent">同款食物</span>資料庫</h1>
-            <p class="lede">收錄蓮之空 11 位聲優在 IG、X 分享過的食物，共 157 筆。先選聲優，再用關鍵字或分類搜尋，點卡片可連回原始貼文。貼文沒寫店名就留空不猜；只在照片裡出現、未確認有吃或喝的，會標成待確認。X 紀錄附原貼文照片，IG 紀錄為依描述重畫的示意圖。</p>
+            <p class="lede">收錄蓮之空 <span data-stat="seiyuu">11</span> 位聲優在 IG、X 分享過的食物，共 <span data-stat="foods">157</span> 筆。先選聲優，再用關鍵字或分類搜尋，點卡片可連回原始貼文。貼文沒寫店名就留空不猜；只在照片裡出現、未確認有吃或喝的，會標成待確認。X 紀錄附原貼文照片，IG 紀錄為依描述重畫的示意圖。</p>
           </div>
           <div class="stats" aria-label="資料庫概覽">
             <div class="stat"><div class="num" id="statSeiyuu">–</div><div class="lab">聲優人數</div></div>
@@ -294,138 +260,10 @@
             <div class="stat"><div class="num" id="statShops">–</div><div class="lab">店家</div></div>
           </div>
         </div>
-        <div class="profile-strip" aria-label="野中ここな簡介">
-          <span class="big-avatar" aria-hidden="true">野</span>
-          <div>
-            <div class="p-name ja">野中ここな</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 村野さやか（<span class="ja">村野さやか</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @cocona_nnk</span>
-            <span class="tag">X @cocona_nonaka</span>
-            <span class="tag">16 筆紀錄（1 筆待確認）</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="佐々木琴子簡介">
-          <span class="big-avatar" style="background:#4a6fa5" aria-hidden="true">佐</span>
-          <div>
-            <div class="p-name ja">佐々木琴子</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部・DOLLCHESTRA — 夕霧綴理（<span class="ja">夕霧つづり</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @sasaki_kotoko828</span>
-            <span class="tag">X @ssk_ktk828</span>
-            <span class="tag">51 筆紀錄（2 筆待確認）</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="楡井希実簡介">
-          <span class="big-avatar" style="background:#b9374f" aria-hidden="true">楡</span>
-          <div>
-            <div class="p-name ja">楡井希実</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 日野下花帆（<span class="ja">日野下花帆</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @nirei_nozomi_official</span>
-            <span class="tag">X @NozomiNirei</span>
-            <span class="tag">5 筆紀錄（1 筆待確認）</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="菅叶和簡介">
-          <span class="big-avatar" style="background:#2f6f5e" aria-hidden="true">菅</span>
-          <div>
-            <div class="p-name ja">菅叶和</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 大澤瑠璃乃（<span class="ja">大沢瑠璃乃</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @fuwafuwanna</span>
-            <span class="tag">X @kannkannna</span>
-            <span class="tag">8 筆紀錄</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="月音こな簡介">
-          <span class="big-avatar" style="background:#2a7f7f" aria-hidden="true">月</span>
-          <div>
-            <div class="p-name ja">月音こな</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 藤島慈（<span class="ja">藤島慈</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @cona.paw</span>
-            <span class="tag">X @KonaTsukine</span>
-            <span class="tag">23 筆紀錄</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="葉山風花簡介">
-          <span class="big-avatar" style="background:#7a8c2f" aria-hidden="true">葉</span>
-          <div>
-            <div class="p-name ja">葉山風花</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 徒町小鈴（<span class="ja">徒町小鈴</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @hayama_fuka_official</span>
-            <span class="tag">X @Hayama_Fuka</span>
-            <span class="tag">4 筆紀錄</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="来栖りん簡介">
-          <span class="big-avatar" style="background:#8c5a2b" aria-hidden="true">来</span>
-          <div>
-            <div class="p-name ja">来栖りん</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 安養寺姫芽（<span class="ja">安養寺姫芽</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @ringring_rin</span>
-            <span class="tag">X @kurusurindesu</span>
-            <span class="tag">4 筆紀錄</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="三宅美羽簡介">
-          <span class="big-avatar" style="background:#8a5a7a" aria-hidden="true">三</span>
-          <div>
-            <div class="p-name ja">三宅美羽</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — セラス・柳田・リリエンフェルト（<span class="ja">セラス・柳田・リリエンフェルト</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @miyake_miu_</span>
-            <span class="tag">X @_mmiya_mm</span>
-            <span class="tag">15 筆紀錄</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="進藤天音簡介">
-          <span class="big-avatar" style="background:#4a7a8c" aria-hidden="true">進</span>
-          <div>
-            <div class="p-name ja">進藤天音</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 桂城泉（<span class="ja">桂城泉</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">IG @amane_shindo_official</span>
-            <span class="tag">X @amane_bushi</span>
-            <span class="tag">8 筆紀錄</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="花宮初奈簡介">
-          <span class="big-avatar" style="background:#a03d63" aria-hidden="true">花</span>
-          <div>
-            <div class="p-name ja">花宮初奈</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 乙宗梢（<span class="ja">乙宗梢</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">無 IG 帳號</span>
-            <span class="tag">X @hanamiya_nina</span>
-            <span class="tag">11 筆紀錄</span>
-          </div>
-        </div>
-        <div class="profile-strip" aria-label="櫻井陽菜簡介">
-          <span class="big-avatar" style="background:#2e6da4" aria-hidden="true">櫻</span>
-          <div>
-            <div class="p-name ja">櫻井陽菜</div>
-            <div class="p-role">蓮之空女學院學園偶像俱樂部 — 百生吟子（<span class="ja">百生吟子</span>）聲優</div>
-          </div>
-          <div class="p-tags">
-            <span class="tag">無 IG 帳號</span>
-            <span class="tag">X @sakuraihi_na</span>
-            <span class="tag">12 筆紀錄</span>
-          </div>
-        </div>
+        <details class="roster">
+          <summary><span>聲優名單與帳號（<span data-stat="seiyuu">11</span> 位）</span><span class="roster-hint">點筆數可只看她的紀錄</span></summary>
+          <div class="roster-grid" id="rosterGrid"></div>
+        </details>
       </header>
 
       <!-- ===================== SEARCH ===================== -->
@@ -443,20 +281,7 @@
         </div>
 
         <p class="filter-label">聲優</p>
-        <div class="chips" id="seiyuuChips">
-          <button type="button" class="chip" data-seiyuu="" aria-pressed="true">全部聲優</button>
-          <button type="button" class="chip" data-seiyuu="野中ここな" aria-pressed="false"><span class="dot" style="background:#c07f1f"></span><span class="ja">野中ここな</span><span class="cnt">16 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="佐々木琴子" aria-pressed="false"><span class="dot" style="background:#4a6fa5"></span><span class="ja">佐々木琴子</span><span class="cnt">51 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="楡井希実" aria-pressed="false"><span class="dot" style="background:#b9374f"></span><span class="ja">楡井希実</span><span class="cnt">5 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="菅叶和" aria-pressed="false"><span class="dot" style="background:#2f6f5e"></span><span class="ja">菅叶和</span><span class="cnt">1 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="月音こな" aria-pressed="false"><span class="dot" style="background:#2a7f7f"></span><span class="ja">月音こな</span><span class="cnt">1 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="葉山風花" aria-pressed="false"><span class="dot" style="background:#7a8c2f"></span><span class="ja">葉山風花</span><span class="cnt">4 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="来栖りん" aria-pressed="false"><span class="dot" style="background:#8c5a2b"></span><span class="ja">来栖りん</span><span class="cnt">3 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="三宅美羽" aria-pressed="false"><span class="dot" style="background:#8a5a7a"></span><span class="ja">三宅美羽</span><span class="cnt">0 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="進藤天音" aria-pressed="false"><span class="dot" style="background:#4a7a8c"></span><span class="ja">進藤天音</span><span class="cnt">0 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="花宮初奈" aria-pressed="false"><span class="dot" style="background:#a03d63"></span><span class="ja">花宮初奈</span><span class="cnt">1 筆</span></button>
-          <button type="button" class="chip" data-seiyuu="櫻井陽菜" aria-pressed="false"><span class="dot" style="background:#2e6da4"></span><span class="ja">櫻井陽菜</span><span class="cnt">3 筆</span></button>
-        </div>
+        <div class="chips" id="seiyuuChips"></div>
 
         <p class="filter-label">分類</p>
         <div class="chips" id="catChips"></div>
@@ -468,9 +293,10 @@
           <button type="button" class="chip" data-src="X" aria-pressed="false">X（Twitter）</button>
         </div>
 
-        <p class="filter-label">照片</p>
+        <p class="filter-label">其他</p>
         <div class="chips">
           <button type="button" class="chip" id="photoOnlyBtn" aria-pressed="false">只顯示有真實照片</button>
+          <button type="button" class="chip" id="wantOnlyBtn" aria-pressed="false">☆ 只看想去<span class="cnt" id="wantCount">0</span></button>
         </div>
       </div>
 
@@ -489,7 +315,7 @@
       <!-- ===================== SHOPS ===================== -->
       <section class="block" aria-labelledby="shopH">
         <h2 id="shopH">去過的店家</h2>
-        <p class="sec-lede">有店名的紀錄才會列在這裡：貼文有寫出店名，或像杯墊這種在照片裡看得清楚、並有標明來源的；沒寫店名的不猜地點、不會出現在這張表。目前 157 筆紀錄中有 24 筆有店名：野中ここな的スタバ與 GiGOコラボカフェ、楡井希実與菅叶和的 GiGOコラボカフェ、葉山風花的 8番らーめん、月音こな的ネッシーカフェ（聯名活動店家）、コッペ亭（包裝標籤與店家回覆）、貢茶（杯身標誌）、Carl's Jr.（包裝與杯身標誌）與 KUA'AINA（杯身標誌與回覆）、三宅美羽的新宿高島屋、花宮初奈的郭公だんご與竹むら是貼文寫的（都沒寫是哪間分店），来栖りん的 Harry's Cafe - Brasserie La Maree 是照片裡杯墊上所見、三宅美羽的オーベルジーヌ是便當照片標籤上所見、進藤天音的 Paik's Coffee 是照片裡杯套與店招所見、HAPPY KEBAB 是烤肉捲包裝上所見、進藤天音的マクドナルド是照片裡托盤與包裝可辨認的、櫻井陽菜的マクドナルド是照片裡包裝與杯身標誌辨認的、櫻井陽菜的スタバ與花宮初奈的スタバ是照片裡星巴克標誌辨認的、櫻井陽菜的 MARINE HOUSE 是照片中蛋糕旁的卡片所見、花宮初奈的マリアージュフレール兩筆中一筆內文與照片都有店名、另一筆是照片裡盤子與杯子標誌辨認的（這些同樣沒寫分店）。佐々木琴子的 51 筆、野中ここな其餘 14 筆、楡井希実其餘 4 筆、菅叶和其餘 7 筆、月音こな其餘 18 筆、葉山風花其餘 3 筆、来栖りん其餘 3 筆、三宅美羽其餘 13 筆、進藤天音其餘 5 筆、花宮初奈其餘 6 筆與櫻井陽菜其餘 9 筆都沒有寫店名。點「只看這間」可直接篩出該店的紀錄。</p>
+        <p class="sec-lede">只列出貼文有寫店名，或照片裡（杯身、包裝、杯墊、店招）能清楚辨認店名的紀錄；沒寫店名的不猜地點。大多數貼文沒寫分店，所以地區欄多為「未提及分店」。<span id="shopSummary"></span></p>
         <div class="box">
           <table class="shops">
             <thead><tr><th>店家</th><th>地區</th><th>被記錄次數</th><th>在這間店吃過的食物</th><th></th></tr></thead>
@@ -498,75 +324,8 @@
         </div>
       </section>
 
-      <!-- ===================== ARCHITECTURE ===================== -->
-      <section class="block" aria-labelledby="archH">
-        <h2 id="archH">資料架構</h2>
-        <p class="sec-lede">沿用 sehasu104 現有的純靜態做法：一筆食物 = 人 + 食物 + 店家 + 來源四件事，<span class="ja">seiyuu</span> 欄位就是上方聲優篩選用的值。前端 JS 直接篩選，不需要後端。目前名單共 11 位聲優，11 位都已有紀錄；来栖りん已有 4 筆、楡井希実已有 5 筆、菅叶和已有 8 筆、月音こな已有 23 筆、葉山風花已有 4 筆、三宅美羽已有 15 筆、進藤天音已有 8 筆、花宮初奈已有 11 筆、櫻井陽菜已有 12 筆。</p>
 
-        <div class="two-col">
-          <div class="box">
-            <h3>一筆紀錄的欄位</h3>
-            <pre id="schemaPre">// data-food-nonaka.js / data-food-sasaki.js — 一人一檔
-{
-  id: "nonaka-001",
-  seiyuu: "野中ここな",      // 聲優篩選用的值
-  foodNameJa: "カフェラテとキッシュ",
-  foodNameZh: "咖啡拿鐵與鹹派",
-  category: "咖啡・茶",
-  shopId: "shop-sb",     // 對應店家表；貼文沒寫店名填 null，不猜
-  date: "2026-09-15",   // 發文日期
-  source: { platform: "IG", url: "https://www.instagram.com/p/DdTjd_7E1nL/" },
-  tags: ["貼文提及"],
-  note: "她在貼文裡說…",
-  // X 原帖有照片的加進 PHOTOS，卡片改放原貼文照片
-  // （載入失敗自動退回重畫示意圖）；
-  // IG 有照片的加進 THUMB_ALT／thumbSVG 放重畫示意圖，
-  // 沒有照片就維持分類示意圖
-  relatedEp: "sehasu104-…" // 選填
-}</pre>
-          </div>
-          <div class="box">
-            <h3>檔案結構（GitHub Pages）</h3>
-            <pre>hasunosora-food/
-  index.html                    <span class="c"># 本頁：11 位聲優共用</span>
-  js/data/
-    seiyuu-food-data.js         <span class="c"># 聲優、店家與 157 筆食物紀錄</span>
-    seiyuu-food-photos.js       <span class="c"># X 原貼文照片連結</span></pre>
-            <p style="margin-top:14px">一人一支資料檔：已有紀錄的野中ここな放在 <span class="ja">data-food-nonaka.js</span>、佐々木琴子放在 <span class="ja">data-food-sasaki.js</span>，主頁邏輯不用改，聲優篩選靠每筆的 <span class="ja">seiyuu</span> 欄位。来栖りん已有第一筆紀錄，放在 <span class="ja">data-food-kurusu.js</span>；楡井希実的 5 筆放在 <span class="ja">data-food-nirei.js</span>；菅叶和的 8 筆放在 <span class="ja">data-food-suga.js</span>；月音こな的 23 筆放在 <span class="ja">data-food-tsukine.js</span>；葉山風花的 4 筆放在 <span class="ja">data-food-hayama.js</span>；三宅美羽的 15 筆放在 <span class="ja">data-food-miyake.js</span>、進藤天音的 8 筆放在 <span class="ja">data-food-shindo.js</span>；花宮初奈的 11 筆放在 <span class="ja">data-food-hanamiya.js</span>、櫻井陽菜的 12 筆放在 <span class="ja">data-food-sakurai.js</span>。店家的經緯度可直接沿用現有的 <span class="ja">map-location-coordinates.js</span> 的寫法。</p>
-            <p>圖片處理分兩種：X 原帖有照片的紀錄（84 筆），卡片改放原貼文照片（照片取自原帖圖片，標為「原貼文照片」），照片載入失敗時自動改顯示依描述重畫的示意圖當備援；IG 原帖有照片的紀錄不下載原圖，卡片上方示意圖的位置改放依照片描述重畫的示意圖（標為「依描述重畫的示意圖」），詳情裡看大圖，原始照片連回原帖確認；沒有確認照片的紀錄維持分類示意圖，並標明「無確認照片・分類示意圖」。</p>
-          </div>
-        </div>
-
-        <h3 style="margin:26px 0 12px;font-size:16.5px">收集一筆新資料的流程</h3>
-        <div class="flow">
-          <div class="step"><div class="n">1</div><h4>看到她的貼文</h4><p>在 11 位聲優的 IG / X 看到食物照，先記下發文日期與貼文連結；像琴子這種只寫在文字裡的，也照樣記下來。</p></div>
-          <div class="step"><div class="n">2</div><h4>辨認食物與店家</h4><p>對照菜單、定位或留言確認店名；不確定就先在 note 標「待確認」。</p></div>
-          <div class="step"><div class="n">3</div><h4>套用範本新增一筆</h4><p>複製下方範本改內容；新店家才需要另外在店家表加一筆。</p></div>
-          <div class="step"><div class="n">4</div><h4>確認後再推上線</h4><p>推上 GitHub 前先檢查一遍連結與日期。</p></div>
-        </div>
-
-        <div class="box" style="margin-top:16px">
-          <h3>新增紀錄範本</h3>
-          <pre id="templatePre">{
-  id: "nonaka-0XX",    // 琴子用 sasaki-0XX、楡井用 nirei-0XX、菅用 suga-0XX、月音用 tsukine-0XX、葉山用 hayama-0XX、来栖用 kurusu-0XX、美羽用 miyake-0XX、天音用 shindo-0XX、花宮用 hanamiya-0XX、櫻井用 sakurai-0XX
-  seiyuu: "",          // 11 位之一：野中ここな / 佐々木琴子 / 楡井希実 / 菅叶和 / 月音こな / 葉山風花 / 来栖りん / 三宅美羽 / 進藤天音 / 花宮初奈 / 櫻井陽菜
-  foodNameJa: "",
-  foodNameZh: "",
-  category: "",        // 拉麵 / 甜點 / 咖啡・茶 / 和食 / 西式 / 速食 / 飲品
-  shopId: "",          // 先查店家表，沒有再新增
-  date: "YYYY-MM-DD",  // 發文日期
-  source: { platform: "IG", url: "" },
-  tags: [],
-  note: ""
-}</pre>
-          <div class="copy-row">
-            <button type="button" class="btn primary" id="copyBtn" style="flex:none">複製範本</button>
-            <span class="copy-ok" id="copyOk">已複製，貼到對應聲優的資料檔就能改</span>
-          </div>
-        </div>
-      </section>
-
-      <footer>資料來源：蓮之空 11 位聲優的 Instagram 與 X 貼文，搜尋範圍 2025 年 11 月 10 日至 2026 年 11 月 28 日，逐則開啟原帖查證後收錄。貼文未提及的店家與地點一律留空，不作推測。</footer>
+      <footer>資料來源：蓮之空 11 位聲優的 Instagram 與 X 貼文，搜尋範圍 2025 年 11 月 10 日至 2026 年 11 月 28 日，逐則開啟原帖查證後收錄。貼文未提及的店家與地點一律留空，不作推測。<br>非官方粉絲整理。資料格式與新增方式見 <a href="https://github.com/SakakiFu/SakakiFu.github.io/tree/main/hasunosora-food" target="_blank" rel="noopener">GitHub 說明</a>；發現錯誤歡迎到 <a href="https://github.com/SakakiFu/SakakiFu.github.io/issues" target="_blank" rel="noopener">Issues</a> 回報。</footer>
     </div>
 
     <!-- ===================== DETAIL DIALOG ===================== -->
@@ -593,7 +352,12 @@
     <script>
       "use strict";
 
-      /* ============ 真實資料：最近一年 SNS 搜尋，2026-11-10 查證 ============ */
+      /* ============ 小工具 ============ */
+      function esc(v){
+        return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+          return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+        });
+      }
       function hasPhoto(id){ return !!PHOTOS[id]; }
       function photoAlt(id){
         var a = THUMB_ALT[id] || "食物照片";
@@ -616,106 +380,201 @@
         for (var i=0;i<SEIYUU.length;i++) if (SEIYUU[i].name===name) return SEIYUU[i];
         return { name:name, role:"", color:"#888" };
       }
+      function shopOf(f){ return f.shopId ? SHOPS[f.shopId] : null; }
       function fmtDate(d){
         var p=d.split("-"); return p[0]+" 年 "+(+p[1])+" 月 "+(+p[2])+" 日";
       }
+      function platformLabel(f){ return f.source.platform === "IG" ? "Instagram" : "X"; }
+      function countBy(fn){ var c = {}; FOODS.forEach(function(f){ var k = fn(f); c[k] = (c[k] || 0) + 1; }); return c; }
 
-      /* ============ 篩選狀態 ============ */
-      var state = { q:"", seiyuu:"", cat:"", src:"", sort:"new", shopName:"", photoOnly:false };
+      /* ============ 「想去」清單：存在瀏覽器 localStorage ============ */
+      var WANT_KEY = "hasunosora_food_want_v1";
+      var wantSet = (function(){
+        try { var v = JSON.parse(localStorage.getItem(WANT_KEY) || "{}"); return v && typeof v === "object" ? v : {}; }
+        catch(e){ return {}; }
+      })();
+      function saveWant(){ try { localStorage.setItem(WANT_KEY, JSON.stringify(wantSet)); } catch(e){} }
+
+      /* ============ 篩選狀態（同步到網址，可直接分享） ============ */
+      var DEFAULT_STATE = { q:"", seiyuu:"", cat:"", src:"", sort:"new", shopName:"", photoOnly:false, wantOnly:false };
+      var URL_KEYS = { q:"q", seiyuu:"seiyuu", cat:"cat", src:"src", sort:"sort", shopName:"shop", photoOnly:"photo", wantOnly:"want" };
+      var state = Object.assign({}, DEFAULT_STATE);
+
+      function readUrlState(){
+        var params = new URLSearchParams(location.search);
+        Object.keys(URL_KEYS).forEach(function(k){
+          var v = params.get(URL_KEYS[k]);
+          if (v === null) return;
+          state[k] = typeof DEFAULT_STATE[k] === "boolean" ? (v === "1" || v === "true") : v;
+        });
+        if (["new","old","shop"].indexOf(state.sort) === -1) state.sort = "new";
+        if (state.seiyuu && !SEIYUU.some(function(s){ return s.name === state.seiyuu; })) state.seiyuu = "";
+        if (state.cat && CATEGORIES.indexOf(state.cat) === -1) state.cat = "";
+        if (state.src && ["IG","X"].indexOf(state.src) === -1) state.src = "";
+      }
+      function writeUrlState(){
+        if (!window.history || !history.replaceState) return;
+        var url = new URL(location.href);
+        Object.keys(URL_KEYS).forEach(function(k){
+          var v = state[k];
+          if (v === DEFAULT_STATE[k] || v === "") url.searchParams.delete(URL_KEYS[k]);
+          else url.searchParams.set(URL_KEYS[k], typeof v === "boolean" ? "1" : v);
+        });
+        history.replaceState(null, "", url.toString());
+      }
 
       var grid = document.getElementById("grid");
       var emptyState = document.getElementById("emptyState");
       var resultCount = document.getElementById("resultCount");
 
+      /* ============ 聲優名單與篩選 chip（全部由 SEIYUU / FOODS 產生，數字不用手改） ============ */
+      function buildRoster(){
+        var counts = countBy(function(f){ return f.seiyuu; });
+        var pending = countBy(function(f){ return f.tags.indexOf("待確認") !== -1 ? f.seiyuu : ""; });
+        document.getElementById("rosterGrid").innerHTML = SEIYUU.map(function(s){
+          var links = (s.ig
+              ? '<a href="https://www.instagram.com/' + esc(s.ig) + '/" target="_blank" rel="noopener">IG @' + esc(s.ig) + '</a>'
+              : '<span>無 IG 帳號</span>')
+            + '<a href="https://x.com/' + esc(s.x) + '" target="_blank" rel="noopener">X @' + esc(s.x) + '</a>';
+          var n = counts[s.name] || 0, pn = pending[s.name] || 0;
+          return '<div class="roster-item">'
+            + '<span class="avatar" style="background:' + esc(s.color) + '" aria-hidden="true">' + esc(s.name.charAt(0)) + '</span>'
+            + '<div class="roster-main"><div class="name ja">' + esc(s.name) + '</div>'
+            + '<div class="role">' + esc(s.role) + '</div>'
+            + '<div class="roster-links">' + links + '</div></div>'
+            + '<button type="button" class="btn roster-btn" data-roster="' + esc(s.name) + '">'
+            + n + ' 筆' + (pn ? '<small>（' + pn + ' 待確認）</small>' : '') + '</button>'
+            + '</div>';
+        }).join("");
+      }
+
       function buildChips(){
-        var counts = {};
-        FOODS.forEach(function(f){ counts[f.seiyuu] = (counts[f.seiyuu] || 0) + 1; });
+        var counts = countBy(function(f){ return f.seiyuu; });
         var sHtml = '<button type="button" class="chip" data-seiyuu="" aria-pressed="true">全部聲優</button>';
         SEIYUU.forEach(function(s){
-          sHtml += '<button type="button" class="chip" data-seiyuu="' + s.name + '" aria-pressed="false"><span class="dot" style="background:' + s.color + '"></span><span class="ja">' + s.name + '</span><span class="cnt">' + (counts[s.name] || 0) + ' 筆</span></button>';
+          sHtml += '<button type="button" class="chip" data-seiyuu="' + esc(s.name) + '" aria-pressed="false"><span class="dot" style="background:' + esc(s.color) + '"></span><span class="ja">' + esc(s.name) + '</span><span class="cnt">' + (counts[s.name] || 0) + ' 筆</span></button>';
         });
         document.getElementById("seiyuuChips").innerHTML = sHtml;
 
         var catHtml = '<button type="button" class="chip cat" data-cat="" aria-pressed="true">全部分類</button>';
         CATEGORIES.forEach(function(c){
-          catHtml += '<button type="button" class="chip cat" data-cat="'+c+'" aria-pressed="false">'+c+'</button>';
+          catHtml += '<button type="button" class="chip cat" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
         });
         document.getElementById("catChips").innerHTML = catHtml;
-
       }
 
       function setChipGroup(container, attr, value){
-        var chips = container.querySelectorAll(".chip");
-        chips.forEach(function(ch){ ch.setAttribute("aria-pressed", ch.getAttribute(attr)===value ? "true":"false"); });
+        container.querySelectorAll(".chip").forEach(function(ch){
+          ch.setAttribute("aria-pressed", ch.getAttribute(attr) === value ? "true" : "false");
+        });
+      }
+      function syncControls(){
+        document.getElementById("q").value = state.q;
+        document.getElementById("sortSel").value = state.sort;
+        setChipGroup(document.getElementById("seiyuuChips"), "data-seiyuu", state.seiyuu);
+        setChipGroup(document.getElementById("catChips"), "data-cat", state.cat);
+        setChipGroup(document.getElementById("srcChips"), "data-src", state.src);
+        document.getElementById("photoOnlyBtn").setAttribute("aria-pressed", state.photoOnly ? "true" : "false");
+        document.getElementById("wantOnlyBtn").setAttribute("aria-pressed", state.wantOnly ? "true" : "false");
+      }
+      function updateWantCount(){
+        var n = FOODS.filter(function(f){ return wantSet[f.id]; }).length;
+        document.getElementById("wantCount").textContent = n;
       }
 
-      document.getElementById("seiyuuChips").addEventListener("click", function(e){
-        var b = e.target.closest(".chip"); if(!b) return;
-        state.seiyuu = b.getAttribute("data-seiyuu"); state.shopName="";
-        setChipGroup(document.getElementById("seiyuuChips"), "data-seiyuu", state.seiyuu); render();
-      });
-      document.getElementById("catChips").addEventListener("click", function(e){
-        var b = e.target.closest(".chip"); if(!b) return;
-        state.cat = b.getAttribute("data-cat"); state.shopName="";
-        setChipGroup(document.getElementById("catChips"), "data-cat", state.cat); render();
-      });
-      document.getElementById("srcChips").addEventListener("click", function(e){
-        var b = e.target.closest(".chip"); if(!b) return;
-        state.src = b.getAttribute("data-src"); state.shopName="";
-        setChipGroup(document.getElementById("srcChips"), "data-src", state.src); render();
-      });
+      function bindChipGroup(id, attr, key){
+        document.getElementById(id).addEventListener("click", function(e){
+          var b = e.target.closest(".chip"); if (!b) return;
+          state[key] = b.getAttribute(attr); state.shopName = "";
+          syncControls(); render();
+        });
+      }
+      bindChipGroup("seiyuuChips", "data-seiyuu", "seiyuu");
+      bindChipGroup("catChips", "data-cat", "cat");
+      bindChipGroup("srcChips", "data-src", "src");
       document.getElementById("photoOnlyBtn").addEventListener("click", function(){
-        state.photoOnly = !state.photoOnly; state.shopName="";
-        this.setAttribute("aria-pressed", state.photoOnly ? "true" : "false"); render();
+        state.photoOnly = !state.photoOnly; state.shopName = ""; syncControls(); render();
       });
-      document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); state.shopName=""; render(); });
+      document.getElementById("wantOnlyBtn").addEventListener("click", function(){
+        state.wantOnly = !state.wantOnly; state.shopName = ""; syncControls(); render();
+      });
+      document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); state.shopName = ""; render(); });
       document.getElementById("sortSel").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+      document.getElementById("rosterGrid").addEventListener("click", function(e){
+        var b = e.target.closest("[data-roster]"); if (!b) return;
+        clearFilters({ keepSort:true, silent:true });
+        state.seiyuu = b.getAttribute("data-roster");
+        syncControls(); render();
+        document.querySelector(".result-bar").scrollIntoView({ behavior:"smooth", block:"start" });
+      });
 
-      function clearFilters(){
-        state = { q:"", seiyuu:"", cat:"", src:"", sort:state.sort, shopName:"", photoOnly:false };
-        document.getElementById("q").value = "";
-        setChipGroup(document.getElementById("seiyuuChips"), "data-seiyuu", "");
-        setChipGroup(document.getElementById("catChips"), "data-cat", "");
-        setChipGroup(document.getElementById("srcChips"), "data-src", "");
-        document.getElementById("photoOnlyBtn").setAttribute("aria-pressed", "false");
-        render();
+      function clearFilters(opts){
+        opts = opts || {};
+        state = Object.assign({}, DEFAULT_STATE, { sort: state.sort });
+        syncControls();
+        if (!opts.silent) render();
       }
-      document.getElementById("clearBtn").addEventListener("click", clearFilters);
-      document.getElementById("emptyClear").addEventListener("click", clearFilters);
+      document.getElementById("clearBtn").addEventListener("click", function(){ clearFilters(); });
+      document.getElementById("emptyClear").addEventListener("click", function(){ clearFilters(); });
 
       function matches(f){
-        var shop = f.shopId ? SHOPS[f.shopId] : null;
+        var shop = shopOf(f);
         if (state.seiyuu && f.seiyuu !== state.seiyuu) return false;
         if (state.cat && f.category !== state.cat) return false;
         if (state.src && f.source.platform !== state.src) return false;
         if (state.photoOnly && !hasPhoto(f.id)) return false;
+        if (state.wantOnly && !wantSet[f.id]) return false;
         if (state.shopName && (!shop || shop.name !== state.shopName)) return false;
         if (state.q){
-          var hay = (f.foodNameJa + " " + f.foodNameZh + " " + (shop ? shop.name : "") + " " + f.seiyuu + " " + f.category + " " + f.tags.join(" ")).toLowerCase();
-          if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+          var hay = [f.foodNameJa, f.foodNameZh, shop ? shop.name : "", shop ? (shop.aliases || "") : "",
+                     f.seiyuu, f.category, f.tags.join(" ")].join(" ").toLowerCase();
+          var tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+          if (!tokens.every(function(t){ return hay.indexOf(t) !== -1; })) return false;
         }
         return true;
       }
 
-      var wantSet = {}; /* 本次開啟期間的「想去」標記（不儲存） */
+      function artHtml(f, cls){
+        var badge = '<span class="src-badge">' + platformLabel(f) + '</span>';
+        if (hasPhoto(f.id)) {
+          return '<div class="' + cls + ' has-thumb has-photo">' + thumbSVG(f.id)
+            + '<img class="photo-img" src="' + esc(PHOTOS[f.id][0]) + '" alt="' + esc(photoAlt(f.id)) + '" loading="lazy">'
+            + '<span class="thumb-badge">原貼文照片</span>' + badge + '</div>';
+        }
+        if (hasThumb(f.id)) {
+          return '<div class="' + cls + ' has-thumb">' + thumbSVG(f.id)
+            + '<span class="thumb-badge">依描述重畫的示意圖</span>' + badge + '</div>';
+        }
+        return '<div class="' + cls + ' ' + CAT_ART[f.category] + '">' + artSVG(f.category)
+          + '<span class="no-photo-badge">無確認照片・分類示意圖</span>' + badge + '</div>';
+      }
+      function whoHtml(s){
+        return '<span class="avatar" style="background:' + esc(s.color) + '">' + esc(s.name.charAt(0)) + '</span>'
+          + '<span><span class="name ja">' + esc(s.name) + '</span><br><span class="role">' + esc(s.role) + '</span></span>';
+      }
 
       function render(){
         var list = FOODS.filter(matches);
         if (state.sort === "new") list.sort(function(a,b){ return b.date < a.date ? -1 : 1; });
         if (state.sort === "old") list.sort(function(a,b){ return a.date < b.date ? -1 : 1; });
-        if (state.sort === "shop") list.sort(function(a,b){ var an=(a.shopId&&SHOPS[a.shopId])?SHOPS[a.shopId].name:""; var bn=(b.shopId&&SHOPS[b.shopId])?SHOPS[b.shopId].name:""; return an.localeCompare(bn, "zh-Hant"); });
+        if (state.sort === "shop") list.sort(function(a,b){
+          var an = shopOf(a) ? shopOf(a).name : "", bn = shopOf(b) ? shopOf(b).name : "";
+          return an.localeCompare(bn, "zh-Hant");
+        });
 
-        resultCount.innerHTML = state.shopName
-          ? "「" + state.shopName + "」共 <b>" + list.length + "</b> 筆紀錄"
-          : (state.seiyuu
-            ? "「" + state.seiyuu + "」共 <b>" + list.length + "</b> 筆紀錄"
-            : "共找到 <b>" + list.length + "</b> 筆紀錄");
+        var label = state.shopName || (state.wantOnly ? "想去清單" : state.seiyuu);
+        resultCount.innerHTML = label
+          ? "「" + esc(label) + "」共 <b>" + list.length + "</b> 筆紀錄"
+          : "共找到 <b>" + list.length + "</b> 筆紀錄";
         emptyState.hidden = list.length > 0;
         if (list.length === 0) {
           var eTitle = document.getElementById("emptyTitle");
           var eText = document.getElementById("emptyText");
           var seiyuuTotal = state.seiyuu ? FOODS.filter(function(f){ return f.seiyuu === state.seiyuu; }).length : -1;
-          if (state.seiyuu && seiyuuTotal === 0) {
+          if (state.wantOnly && !Object.keys(wantSet).length) {
+            eTitle.textContent = "想去清單還是空的";
+            eText.textContent = "在卡片上按「☆ 想去」就會加進清單，會存在這台裝置的瀏覽器裡。";
+          } else if (state.seiyuu && seiyuuTotal === 0) {
             eTitle.textContent = state.seiyuu + " 目前 0 筆紀錄";
             eText.textContent = "這位聲優已加入清單，但在目前查證範圍內尚未找到可驗證的食物貼文；之後有新貼文會再補上。";
           } else {
@@ -726,38 +585,25 @@
         grid.style.display = list.length ? "" : "none";
 
         grid.innerHTML = list.map(function(f){
-          var s = seiyuuOf(f.seiyuu), shop = f.shopId ? SHOPS[f.shopId] : null;
-          var want = wantSet[f.id];
-          var thumb = hasThumb(f.id);
-          var photo = hasPhoto(f.id);
-          var artHtml = photo
-            ? '<div class="card-art has-thumb has-photo">' + thumbSVG(f.id)
-              + '<img class="photo-img" src="' + PHOTOS[f.id][0] + '" alt="' + photoAlt(f.id) + '" loading="lazy">'
-              + '<span class="thumb-badge">原貼文照片</span>'
-              + '<span class="src-badge">' + (f.source.platform === "IG" ? "Instagram" : "X") + '</span></div>'
-            : thumb
-            ? '<div class="card-art has-thumb">' + thumbSVG(f.id)
-              + '<span class="thumb-badge">依描述重畫的示意圖</span>'
-              + '<span class="src-badge">' + (f.source.platform === "IG" ? "Instagram" : "X") + '</span></div>'
-            : '<div class="card-art ' + CAT_ART[f.category] + '">' + artSVG(f.category)
-              + '<span class="no-photo-badge">無確認照片・分類示意圖</span>'
-              + '<span class="src-badge">' + (f.source.platform === "IG" ? "Instagram" : "X") + '</span></div>';
+          var s = seiyuuOf(f.seiyuu), shop = shopOf(f), want = !!wantSet[f.id];
           return '<article class="card">'
-            + artHtml
+            + artHtml(f, "card-art")
             + '<div class="card-body">'
-            + '<div class="who"><span class="avatar" style="background:'+s.color+'">' + s.name.charAt(0) + '</span>'
-            + '<span><span class="name ja">' + s.name + '</span><br><span class="role">' + s.role + '</span></span></div>'
-            + '<h3 class="food-name">' + f.foodNameZh + '</h3>'
-            + '<div class="food-ja ja">' + f.foodNameJa + '</div>'
-            + '<div class="meta">' + (shop ? '<span>店家　<b>' + shop.name + '</b></span>' : '<span>店家　貼文未提及</span>')
-            + (shop && shop.area ? '<span>地區　' + shop.area + '</span>' : '')
+            + '<div class="who">' + whoHtml(s) + '</div>'
+            + '<h3 class="food-name">' + esc(f.foodNameZh) + '</h3>'
+            + '<div class="food-ja ja">' + esc(f.foodNameJa) + '</div>'
+            + '<div class="meta">' + (shop ? '<span>店家　<b>' + esc(shop.name) + '</b></span>' : '<span>店家　貼文未提及</span>')
+            + (shop && shop.area ? '<span>地區　' + esc(shop.area) + '</span>' : '')
             + '<span>發文　' + fmtDate(f.date) + '</span></div>'
-            + '<div class="tags">' + f.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("") + '</div>'
+            + '<div class="tags">' + f.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>'
             + '<div class="card-actions">'
-            + '<button type="button" class="btn primary" data-detail="' + f.id + '">看詳情</button>'
-            + '<button type="button" class="btn want" data-want="' + f.id + '" aria-pressed="' + (want ? "true":"false") + '">' + (want ? "★ 想去" : "☆ 想去") + '</button>'
+            + '<button type="button" class="btn primary" data-detail="' + esc(f.id) + '">看詳情</button>'
+            + '<button type="button" class="btn want" data-want="' + esc(f.id) + '" aria-pressed="' + want + '">' + (want ? "★ 想去" : "☆ 想去") + '</button>'
             + '</div></div></article>';
         }).join("");
+
+        updateWantCount();
+        writeUrlState();
       }
 
       grid.addEventListener("click", function(e){
@@ -766,28 +612,30 @@
         var w = e.target.closest("[data-want]");
         if (w) {
           var id = w.getAttribute("data-want");
-          wantSet[id] = !wantSet[id]; render();
+          if (wantSet[id]) delete wantSet[id]; else wantSet[id] = 1;
+          saveWant(); render();
         }
       });
 
       /* ============ 店家表 ============ */
       function renderShops(){
         var rows = Object.keys(SHOPS).map(function(k){
-          var shop = SHOPS[k];
           var items = FOODS.filter(function(f){ return f.shopId === k; });
-          var foods = items.map(function(f){ return f.foodNameZh; });
-          return { shop: shop, count: items.length, foods: foods };
+          return { shop: SHOPS[k], count: items.length, foods: items.map(function(f){ return f.foodNameZh; }) };
         }).filter(function(r){ return r.count > 0; }).sort(function(a,b){ return b.count - a.count; });
 
         document.getElementById("shopBody").innerHTML = rows.map(function(r){
-          return '<tr><td><b>' + r.shop.name + '</b></td><td>' + (r.shop.area || '未提及分店') + '</td>'
-            + '<td>' + r.count + ' 筆</td><td>' + r.foods.join("、") + '</td>'
-            + '<td><button type="button" class="btn" data-shop="' + r.shop.name + '">只看這間</button></td></tr>';
+          return '<tr><td><b>' + esc(r.shop.name) + '</b></td><td>' + esc(r.shop.area || '未提及分店') + '</td>'
+            + '<td>' + r.count + ' 筆</td><td>' + esc(r.foods.join("、")) + '</td>'
+            + '<td><button type="button" class="btn" data-shop="' + esc(r.shop.name) + '">只看這間</button></td></tr>';
         }).join("");
+        var withShop = FOODS.filter(function(f){ return f.shopId; }).length;
+        document.getElementById("shopSummary").textContent =
+          "目前 " + FOODS.length + " 筆紀錄中有 " + withShop + " 筆能確認店名，共 " + rows.length + " 家。";
       }
       document.getElementById("shopBody").addEventListener("click", function(e){
-        var b = e.target.closest("[data-shop]"); if(!b) return;
-        clearFilters();
+        var b = e.target.closest("[data-shop]"); if (!b) return;
+        clearFilters({ silent:true });
         state.shopName = b.getAttribute("data-shop");
         render();
         document.querySelector(".result-bar").scrollIntoView({ behavior:"smooth", block:"start" });
@@ -796,46 +644,42 @@
       /* ============ 詳情 dialog ============ */
       var dlg = document.getElementById("detailDlg");
       var current = null;
+      var CLOSE_BTN = '<button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>';
       function openDetail(id){
         var f = FOODS.filter(function(x){ return x.id === id; })[0];
         if (!f) return;
         current = f;
-        var s = seiyuuOf(f.seiyuu), shop = f.shopId ? SHOPS[f.shopId] : null;
+        var s = seiyuuOf(f.seiyuu), shop = shopOf(f);
         var art = document.getElementById("dlgArt");
         if (hasPhoto(f.id)) {
           art.className = "dlg-art has-thumb has-photo";
-          var dlgImgs = PHOTOS[f.id].map(function(src){ return '<img class="photo-img" src="' + src + '" alt="' + photoAlt(f.id) + '">'; }).join("");
-          art.innerHTML = '<button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>' + thumbSVG(f.id) + '<div class="dlg-photos">' + dlgImgs + '</div><span class="thumb-badge">原貼文照片</span>';
+          var imgs = PHOTOS[f.id].map(function(src){ return '<img class="photo-img" src="' + esc(src) + '" alt="' + esc(photoAlt(f.id)) + '">'; }).join("");
+          art.innerHTML = CLOSE_BTN + thumbSVG(f.id) + '<div class="dlg-photos">' + imgs + '</div><span class="thumb-badge">原貼文照片</span>';
         } else if (hasThumb(f.id)) {
           art.className = "dlg-art has-thumb";
-          art.innerHTML = '<button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>' + thumbSVG(f.id) + '<span class="thumb-badge">依描述重畫的示意圖</span>';
+          art.innerHTML = CLOSE_BTN + thumbSVG(f.id) + '<span class="thumb-badge">依描述重畫的示意圖</span>';
         } else {
           art.className = "dlg-art " + CAT_ART[f.category];
-          art.innerHTML = '<button type="button" class="dlg-close" id="dlgClose" aria-label="關閉詳情">✕</button>' + artSVG(f.category);
+          art.innerHTML = CLOSE_BTN + artSVG(f.category);
         }
         document.getElementById("dlgClose").addEventListener("click", function(){ dlg.close(); });
-        document.getElementById("dlgWho").innerHTML =
-          '<span class="avatar" style="background:'+s.color+'">' + s.name.charAt(0) + '</span>'
-          + '<span><span class="name ja">' + s.name + '</span><br><span class="role">' + s.role + '</span></span>';
+        document.getElementById("dlgWho").innerHTML = whoHtml(s);
         document.getElementById("dlgFoodName").textContent = f.foodNameZh;
         document.getElementById("dlgFoodJa").textContent = f.foodNameJa;
         document.getElementById("dlgFields").innerHTML =
-          '<dt>分類</dt><dd>' + f.category + '</dd>'
-          + (shop ? '<dt>店家</dt><dd><b>' + shop.name + '</b></dd>' : '<dt>店家</dt><dd>貼文未提及</dd>')
-          + (shop && shop.area ? '<dt>地區</dt><dd>' + shop.area + '</dd>' : '')
+          '<dt>分類</dt><dd>' + esc(f.category) + '</dd>'
+          + '<dt>店家</dt><dd>' + (shop ? '<b>' + esc(shop.name) + '</b>' : '貼文未提及') + '</dd>'
+          + (shop && shop.area ? '<dt>地區</dt><dd>' + esc(shop.area) + '</dd>' : '')
           + '<dt>發文日期</dt><dd>' + fmtDate(f.date) + '</dd>'
           + '<dt>來源</dt><dd>' + (f.source.platform === "IG" ? "Instagram" : "X（Twitter）") + ' 貼文</dd>'
-          + '<dt>標籤</dt><dd>' + f.tags.join("、") + '</dd>'
-          + '<dt>紀錄編號</dt><dd>' + f.id + (f.shopId ? '（店家 ' + f.shopId + '）' : '') + '</dd>';
+          + '<dt>標籤</dt><dd>' + esc(f.tags.join("、")) + '</dd>'
+          + '<dt>紀錄編號</dt><dd>' + esc(f.id) + '</dd>';
         document.getElementById("dlgNote").textContent = f.note;
         var srcBtn = document.getElementById("dlgSourceBtn");
-        if (f.source.url) {
-          srcBtn.style.display = "";
-          document.getElementById("dlgHint").textContent = "原始貼文連結已逐則查證（琴子 X 貼文兩批於 2026 年 11 月 11 日查證、ここな X 貼文兩批、楡井希実、菅叶和與月音こな X 貼文於 2026 年 11 月 12 日查證、葉山風花與来栖りん X 貼文於 2026 年 11 月 25 日查證、三宅美羽與進藤天音 X 貼文於 2026 年 11 月 26 日查證、花宮初奈與櫻井陽菜 X 貼文於 2026 年 11 月 26 日查證、菅叶和・月音こな・来栖りん的媒體頁翻查批次於 2026 年 11 月 26 日查證）；Instagram／X 在未登入時可能要求先登入才能開啟。";
-        } else {
-          srcBtn.style.display = "none";
-          document.getElementById("dlgHint").textContent = "這一筆沒有直接貼文連結：僅由聚合器 Blogara 的索引確認貼文文字，原始貼文未能開啟查證。";
-        }
+        srcBtn.style.display = f.source.url ? "" : "none";
+        document.getElementById("dlgHint").textContent = f.source.url
+          ? "每筆都已開啟原始貼文逐則查證；未登入時 Instagram／X 可能會要求先登入。"
+          : "這一筆沒有直接貼文連結，原始貼文未能開啟查證。";
         document.getElementById("dlgMapBtn").style.display = (shop && shop.mapQuery) ? "" : "none";
         if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
       }
@@ -843,39 +687,28 @@
         if (current && current.source.url) window.open(current.source.url, "_blank", "noopener");
       });
       document.getElementById("dlgMapBtn").addEventListener("click", function(){
-        if (!current) return;
-        var mShop = current.shopId ? SHOPS[current.shopId] : null;
-        if (!mShop || !mShop.mapQuery) return;
-        var q = encodeURIComponent(mShop.mapQuery);
-        window.open("https://www.google.com/maps/search/?api=1&query=" + q, "_blank", "noopener");
+        var shop = current ? shopOf(current) : null;
+        if (!shop || !shop.mapQuery) return;
+        window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(shop.mapQuery), "_blank", "noopener");
       });
       dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 
-      /* ============ 複製範本 ============ */
-      document.getElementById("copyBtn").addEventListener("click", function(){
-        var text = document.getElementById("templatePre").textContent;
-        function done(){ var ok=document.getElementById("copyOk"); ok.classList.add("show"); setTimeout(function(){ ok.classList.remove("show"); }, 2600); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-        } else fallback();
-        function fallback(){
-          var ta = document.createElement("textarea");
-          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand("copy"); } catch(e){}
-          document.body.removeChild(ta); done();
-        }
-      });
-
       /* ============ 初始化 ============ */
-      buildChips();
       document.getElementById("statSeiyuu").textContent = SEIYUU.length;
       document.getElementById("statFoods").textContent = FOODS.length;
-      var catSet = {}; FOODS.forEach(function(f){ catSet[f.category]=1; });
-      document.getElementById("statCats").textContent = Object.keys(catSet).length;
+      document.getElementById("statCats").textContent = Object.keys(countBy(function(f){ return f.category; })).length;
       document.getElementById("statShops").textContent = Object.keys(SHOPS).length;
+      document.querySelectorAll('[data-stat="seiyuu"]').forEach(function(el){ el.textContent = SEIYUU.length; });
+      document.querySelectorAll('[data-stat="foods"]').forEach(function(el){ el.textContent = FOODS.length; });
+      buildRoster();
+      buildChips();
+      readUrlState();
+      syncControls();
       render();
       renderShops();
+      if (state.q || state.seiyuu || state.cat || state.src || state.shopName || state.photoOnly || state.wantOnly) {
+        document.querySelector(".result-bar").scrollIntoView({ block:"start" });
+      }
     </script>
   </body>
 </html>
