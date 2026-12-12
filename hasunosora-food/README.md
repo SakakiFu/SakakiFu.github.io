@@ -19,7 +19,7 @@
 
 ```text
 hasunosora-food/
-├── index.html                    # 頁面、樣式與篩選邏輯（純靜態，不需建置）
+├── index.html                    # 頁面、本頁專用樣式與篩選邏輯（純靜態，不需建置）
 ├── js/data/
 │   ├── seiyuu-food-data.js       # SEIYUU、SHOPS、FOODS、CATEGORIES、示意圖（artSVG / thumbSVG / THUMB_ALT）
 │   └── seiyuu-food-photos.js     # PHOTOS：X 原貼文照片連結（pbs.twimg.com）
@@ -27,6 +27,16 @@ hasunosora-food/
 ```
 
 頁面上的人數、筆數、店家數、每位聲優的筆數都由資料自動計算，新增資料後不用改 HTML。
+
+### 與巡禮指南共用的部分
+
+外觀以 [hasunosora-guide](../hasunosora-guide/) 為標準：
+
+- 樣式：載入 `../hasunosora-guide/css/style.css`（導覽列、粉紅 header、`notice-bar`、`summary-box`、`filter-panel`、`filter-chip`、footer），`index.html` 裡的 `<style>` 只放本頁專用元件（食物卡片、店家表、詳情視窗）。
+- 導覽列：載入 `../hasunosora-guide/js/core/config.js`，用同一份 `NAV_ITEMS` 產生，改導覽項目只要改那裡。
+- 字型與圖示：Noto Sans TC、M PLUS Rounded 1c、Font Awesome 6.4.0，和巡禮指南相同。
+
+因此修改 `hasunosora-guide/css/style.css` 或 `NAV_ITEMS` 時，記得也打開這頁確認。
 
 ## 資料格式
 
