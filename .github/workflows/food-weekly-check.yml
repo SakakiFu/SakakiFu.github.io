@@ -1,0 +1,45 @@
+# 聲優同款食物資料庫：每週一開一則「該去查新貼文了」的提醒 Issue，並在資料有變動時跑資料檢查。
+name: 聲優食物資料｜每週提醒與資料檢查
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # 每週一 01:00 UTC（台灣 09:00、日本 10:00）
+  workflow_dispatch: {}   # 也可以在 Actions 頁面手動執行
+  push:
+    branches: [main]
+    paths: ["hasunosora-food/**"]
+  pull_request:
+    paths: ["hasunosora-food/**"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查資料
+        run: python3 hasunosora-food/scripts/food_check.py validate
+
+  weekly-issue:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 產生本週清單
+        run: python3 hasunosora-food/scripts/food_check.py report --markdown > body.md
+      - name: 關掉上週的提醒，開新的
+        run: |
+          gh label create food-check --color F472B6 --description "聲優食物資料每週檢查" --force
+          for n in $(gh issue list --label food-check --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "已有新一週的提醒，這則先關閉。"
+          done
+          gh issue create --label food-check \
+            --title "🍰 聲優新貼文檢查｜$(TZ=Asia/Taipei date +%Y-%m-%d) 這週" \
+            --body-file body.md

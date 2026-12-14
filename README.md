@@ -42,7 +42,7 @@ SakakiFu 的 GitHub Pages 個人站。目前收錄兩個專案：
 
 **▶ 線上瀏覽：https://sakakifu.github.io/hasunosora-food/**
 
-整理蓮之空 11 位聲優在 Instagram、X 分享過的食物，可依聲優、分類、來源平台、店名搜尋篩選，每筆都連回原始貼文。可標「想去」（存在瀏覽器），篩選結果會同步到網址方便分享。資料格式與新增方式見 [hasunosora-food/README.md](./hasunosora-food/README.md)。
+整理蓮之空 11 位聲優在 Instagram、X 分享過的食物，可依聲優、分類、來源平台、店名搜尋篩選，每筆都連回原始貼文。可標「想去」（存在瀏覽器），篩選結果會同步到網址方便分享。資料格式與新增方式見 [hasunosora-food/README.md](./hasunosora-food/README.md)；每週一會自動開 Issue 提醒該查哪些新貼文，用 [補資料工作台](https://sakakifu.github.io/hasunosora-food/update.html) 整理。
 
 ## 技術與結構
 
@@ -52,6 +52,7 @@ SakakiFu 的 GitHub Pages 個人站。目前收錄兩個專案：
 .
 ├── index.html                # 專案列表首頁（https://sakakifu.github.io/）
 ├── projects.js               # 專案列表資料
+├── .github/workflows/        # 聲優食物資料每週提醒 Issue 與資料檢查
 ├── 404.html                  # GitHub Pages 找不到頁面時顯示
 ├── README.md                 # 本檔
 ├── hasunosora-guide/         # 聖地巡禮指南
@@ -65,7 +66,9 @@ SakakiFu 的 GitHub Pages 個人站。目前收錄兩個專案：
 │   └── README.md             # 詳細文件與資料格式
 └── hasunosora-food/          # 聲優同款食物資料庫
     ├── index.html            # 頁面與篩選邏輯
-    ├── js/data/              # 聲優、店家、食物紀錄與照片連結
+    ├── update.html           # 補資料工作台（找新貼文、產生資料草稿）
+    ├── js/data/              # 聲優、店家、食物紀錄、照片連結與檢查進度
+    ├── scripts/food_check.py # 資料檢查與待查清單
     └── README.md             # 資料格式與新增方式
 ```
 

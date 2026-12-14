@@ -20,9 +20,12 @@
 ```text
 hasunosora-food/
 ├── index.html                    # 頁面、本頁專用樣式與篩選邏輯（純靜態，不需建置）
+├── update.html                   # 補資料工作台：找新貼文、檢查是否收錄過、產生 FOODS 草稿
 ├── js/data/
 │   ├── seiyuu-food-data.js       # SEIYUU、SHOPS、FOODS、CATEGORIES、示意圖（artSVG / thumbSVG / THUMB_ALT）
-│   └── seiyuu-food-photos.js     # PHOTOS：X 原貼文照片連結（pbs.twimg.com）
+│   ├── seiyuu-food-photos.js     # PHOTOS：X 原貼文照片連結（pbs.twimg.com）
+│   └── check-log.js              # CHECK_LOG：每位聲優 X／IG 已查到哪一天；X_ALT_ACCOUNTS：其他 X 帳號
+├── scripts/food_check.py         # 資料檢查（validate）與待查清單（report）
 └── README.md
 ```
 
@@ -82,6 +85,24 @@ hasunosora-food/
 - **X 有照片**：在 `seiyuu-food-photos.js` 的 `PHOTOS` 加 `"id": ["照片網址", ...]`，卡片會顯示原貼文照片；照片載入失敗時自動退回示意圖。
 - **IG 有照片**：不下載原圖，在 `THUMB_ALT` 加描述、在 `thumbSVG()` 加一段依描述重畫的 SVG，卡片標為「依描述重畫的示意圖」。
 - **沒有確認的照片**：什麼都不用加，會顯示分類示意圖並標「無確認照片・分類示意圖」。
+
+## 定期補新貼文
+
+X 和 IG 都沒有免費、穩定的方式讓程式自動抓別人的貼文（X 官方 API 要付費，IG 只開放帳號本人），所以流程是「自動提醒＋半自動整理」，最後仍由人開原貼文核對：
+
+1. **每週一提醒**：GitHub Actions（`.github/workflows/food-weekly-check.yml`）每週一台灣時間 09:00 開一則標籤為 `food-check` 的 Issue，列出每位聲優「上次查到哪天」以及只顯示那天之後貼文的 X 搜尋連結，上週的提醒會自動關閉。也可以在 Actions 頁面手動執行。
+2. **找貼文**：打開 [補資料工作台](https://sakakifu.github.io/hasunosora-food/update.html)，點「X 新貼文（全部／有圖）」直接看新貼文，或按「問 Grok」複製提問範本貼給 Grok。IG 沒有日期搜尋，直接看帳號最新貼文。
+3. **檢查網址**：把貼文網址（或整段 Grok 回答）貼進工作台，已收錄的會標出 id，新的會產生 `FOODS` 草稿（X 的發文日期由網址自動算出、id 自動接續流水號）。
+4. **核對與收錄**：照下面「新增一筆的流程」開原貼文確認後，把草稿補完貼進 `FOODS`。
+5. **更新進度**：在工作台把查完的聲優按「標記今天查完」，複製產生的內容覆蓋 `js/data/check-log.js`。下週提醒就會從新日期開始。
+6. **檢查後推上**：
+
+```bash
+python hasunosora-food/scripts/food_check.py validate   # 重複 id／重複貼文／分類／店家／日期與貼文不符
+python hasunosora-food/scripts/food_check.py report     # 在終端機看每位聲優該從哪天查
+```
+
+推上 `main` 或開 PR 時，同一個 workflow 也會自動跑 `validate`。
 
 ## 新增一筆的流程
 
