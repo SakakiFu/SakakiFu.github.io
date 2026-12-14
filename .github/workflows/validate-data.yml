@@ -1,0 +1,30 @@
+name: 資料檢查
+
+on:
+  push:
+    paths:
+      - "hasunosora-guide/js/data/**"
+      - "hasunosora-guide/scripts/validate_data.py"
+      - ".github/workflows/validate-data.yml"
+  pull_request:
+    paths:
+      - "hasunosora-guide/js/data/**"
+      - "hasunosora-guide/scripts/validate_data.py"
+      - ".github/workflows/validate-data.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: 檢查集數資料與地圖座標
+        run: python hasunosora-guide/scripts/validate_data.py --todo
+      - name: 檢查資料檔 JS 語法
+        run: |
+          for f in hasunosora-guide/js/data/*.js hasunosora-food/js/data/*.js; do
+            node --check "$f" || exit 1
+          done

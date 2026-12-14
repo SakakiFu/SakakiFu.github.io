@@ -1,0 +1,41 @@
+name: 聲優食物貼文待收錄
+description: 聲優在 IG／X 發了吃東西的貼文，先記下來之後再收錄
+title: "[食物] "
+labels: ["資料待補"]
+body:
+  - type: markdown
+    attributes:
+      value: 收錄格式見 [hasunosora-food/README.md](https://github.com/SakakiFu/SakakiFu.github.io/blob/main/hasunosora-food/README.md)。
+  - type: dropdown
+    id: seiyuu
+    attributes:
+      label: 聲優
+      options:
+        - 野中ここな
+        - 佐々木琴子
+        - 楡井希実
+        - 菅叶和
+        - 月音こな
+        - 葉山風花
+        - 来栖りん
+        - 三宅美羽
+        - 進藤天音
+        - 花宮初奈
+        - 櫻井陽菜
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 貼文網址
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 發文日期
+      placeholder: "YYYY-MM-DD"
+  - type: textarea
+    id: detail
+    attributes:
+      label: 食物與店名（看得出來的話）

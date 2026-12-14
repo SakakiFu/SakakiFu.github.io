@@ -99,13 +99,15 @@ python -m http.server 8000
 
 ### 資料維護
 
+> **有新集數、新地點或聲優新貼文要補？照 [MAINTAINING.md](./MAINTAINING.md) 的步驟做。**
+
 集數資料在 `hasunosora-guide/js/data/*.js`，格式說明見 [hasunosora-guide/README.md](./hasunosora-guide/README.md#集數資料維護)。改完跑一次檢查：
 
 ```powershell
 python hasunosora-guide/scripts/validate_data.py
 ```
 
-會列出缺 `videoId`、待補時間軸的集數，以及沒有對應座標的地點。
+會列出缺 `videoId`、待補時間軸的集數，以及沒有對應座標的地點。加 `--todo` 會逐集列出還沒補時間軸的集數。每次 push 修改資料檔時，GitHub Actions 也會自動跑這個檢查。
 
 ## 聲明
 

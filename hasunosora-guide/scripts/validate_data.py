@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 蓮ノ空聖地巡禮指南：集數資料、影片連結、時間軸與地圖座標完整性驗證工具 (Data Linter)
-用法：python hasunosora-guide/scripts/validate_data.py
+用法：python hasunosora-guide/scripts/validate_data.py          # 檢查
+      python hasunosora-guide/scripts/validate_data.py --todo   # 另外列出待補的集數
 """
 import pathlib
 import re
@@ -63,7 +64,29 @@ def extract_locations_and_episodes(path: pathlib.Path):
     return ep_ids, locs, len(empty_vids), len(empty_timelines)
 
 
+def list_todo_episodes(path: pathlib.Path):
+    """回傳時間軸或 videoId 待補的集數 [(epNum, title, 缺什麼)]。"""
+    text = path.read_text(encoding="utf-8")
+    clean = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    clean = re.sub(r"//.*", "", clean)
+    starts = [m.start() for m in re.finditer(r'["\']?\bid["\']?\s*:\s*["\']', clean)]
+    todo = []
+    for i, start in enumerate(starts):
+        chunk = clean[start: starts[i + 1] if i + 1 < len(starts) else len(clean)]
+        missing = []
+        if re.search(r'["\']?videoId["\']?\s*:\s*["\']\s*["\']', chunk):
+            missing.append("videoId")
+        if re.search(r'["\']?timeline["\']?\s*:\s*\[\s*\]', chunk):
+            missing.append("timeline")
+        if missing:
+            ep = re.search(r'["\']?epNum["\']?\s*:\s*"([^"]*)"', chunk)
+            title = re.search(r'["\']?title["\']?\s*:\s*"([^"]*)"', chunk)
+            todo.append((ep.group(1) if ep else "?", title.group(1) if title else "", "、".join(missing)))
+    return todo
+
+
 def main() -> int:
+    show_todo = "--todo" in sys.argv[1:]
     coords_path = DATA_DIR / "map-coordinates.js"
     coords, dup_coords = parse_coordinates(coords_path)
     errors = []
@@ -88,6 +111,9 @@ def main() -> int:
         print(
             f"  - {label} ({filename}): {len(ep_ids)} 集 | 缺 videoId: {empty_vids} | 待補 timeline: {empty_tls}"
         )
+        if show_todo:
+            for ep_num, title, missing in list_todo_episodes(fpath):
+                print(f"      · {ep_num} {title}（缺 {missing}）")
         seen_ids = set()
         for eid in ep_ids:
             if eid in seen_ids:
