@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補資料工作台 — 蓮之空聲優同款食物資料庫</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ff7eb3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../hasunosora-guide/css/style.css">
+  <style>
+    .wb-section { margin-bottom: 18px; padding: 14px 16px 16px; }
+    .wb-section h2 { font-size: 1.05rem; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+    .wb-lede { font-size: 0.84rem; color: var(--text-muted); margin: 0 0 12px; line-height: 1.6; }
+    .wb-steps { margin: 0; padding-left: 1.4em; font-size: 0.9rem; line-height: 1.75; }
+    .wb-steps code, .wb-lede code { background: #fdf2f8; color: #be185d; padding: 0 5px; border-radius: 6px; font-size: 0.82em; }
+
+    .due-wrap { overflow-x: auto; }
+    table.due { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.due th, table.due td { padding: 8px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; white-space: nowrap; }
+    table.due th { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+    table.due .name { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    table.due .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .age { font-size: 0.72rem; color: var(--text-muted); }
+    .age.old { color: #b45309; font-weight: 700; }
+    .changed { background: #fef9c3; border-radius: 6px; padding: 0 4px; }
+    .lk { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .mini {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid #fbcfe8; background: #fdf2f8; color: #be185d; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; font-family: inherit; line-height: 1.3;
+    }
+    .mini:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .mini.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+    textarea.wb-input, pre.wb-out {
+      width: 100%; box-sizing: border-box; min-height: 120px; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid #f3d0df; background: #fffbfd; font: 0.8rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text); white-space: pre-wrap; word-break: break-all; margin: 0;
+    }
+    pre.wb-out { min-height: 0; background: #f8fafc; border-color: var(--border); max-height: 420px; overflow: auto; }
+    .wb-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+    .res-list { list-style: none; padding: 0; margin: 10px 0; font-size: 0.85rem; }
+    .res-list li { padding: 6px 0; border-bottom: 1px dashed var(--border); word-break: break-all; }
+    .tag { display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+    .tag.new { background: #fce7f3; color: #be185d; }
+    .tag.have { background: #e5e7eb; color: #4b5563; }
+    .tag.warn { background: #fef3c7; color: #92400e; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--primary); background: var(--primary); color: #fff; font-family: inherit; font-size: 0.88rem; font-weight: 800;
+    }
+    .btn:hover { background: #be185d; border-color: #be185d; }
+    select.wb-select { padding: 6px 10px; border-radius: 12px; border: 1px solid #f3d0df; background: #fffbfd; font-family: inherit; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" id="siteNav" aria-label="頁面導覽"></nav>
+
+  <header>
+    <div class="header-badge">Love Live! Hasunosora</div>
+    <h1>補資料工作台</h1>
+    <p class="header-desc">找出每位聲優「上次查到之後」的新貼文，貼上網址就知道收錄過沒有，並產生可以直接貼進資料檔的草稿。</p>
+  </header>
+
+  <main class="container">
+    <section class="episode-card wb-section">
+      <h2><i class="fa-solid fa-list-check ic-pink"></i> 流程</h2>
+      <ol class="wb-steps">
+        <li>在下面的表格點「X 新貼文」或「問 Grok」，找出上次查到的日期之後，跟食物有關的貼文。IG 沒辦法用日期搜尋，請直接看帳號最新貼文。</li>
+        <li>把找到的貼文網址（一行一個，或整段 Grok 回答）貼到「② 檢查貼文網址」，按檢查。已收錄的會標灰，新的會產生 <code>FOODS</code> 草稿。</li>
+        <li>開原貼文核對，把草稿裡的食物名稱、分類、店家、note 填好，貼進 <code>js/data/seiyuu-food-data.js</code> 的 <code>FOODS</code>。X 有照片的話，把照片網址加到 <code>seiyuu-food-photos.js</code>。</li>
+        <li>回到表格，查完的聲優按「標記今天查完」，把「③ 更新檢查進度」產生的內容整份貼回 <code>js/data/check-log.js</code>。</li>
+        <li>跑 <code>python hasunosora-food/scripts/food_check.py validate</code> 檢查沒有錯誤，再推上 GitHub。每週一 GitHub 會自動開一則提醒 Issue，列出這週要查的連結。</li>
+      </ol>
+    </section>
+
+    <section class="episode-card wb-section" aria-labelledby="dueH">
+      <h2 id="dueH"><i class="fa-solid fa-magnifying-glass ic-pink"></i> ① 該從哪天開始查</h2>
+      <p class="wb-lede">「已查到」來自 <code>check-log.js</code>；X 搜尋連結用 <code>since:</code> 只列出那天（含）之後的貼文，需要先在瀏覽器登入 X。</p>
+      <div class="due-wrap">
+        <table class="due">
+          <thead><tr><th>聲優</th><th>已收錄</th><th>最新紀錄</th><th>X 已查到</th><th>X 新貼文</th><th>IG</th><th></th></tr></thead>
+          <tbody id="dueBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="episode-card wb-section" aria-labelledby="pasteH">
+      <h2 id="pasteH"><i class="fa-solid fa-paste ic-pink"></i> ② 檢查貼文網址</h2>
+      <p class="wb-lede">支援 x.com／twitter.com 的貼文網址和 instagram.com 的 /p/、/reel/ 網址，其他文字會被忽略。X 貼文的發文日期會從網址自動算出（日本時間）；IG 的日期要自己填。</p>
+      <textarea id="pasteIn" class="wb-input" placeholder="https://x.com/cocona_nonaka/status/...&#10;https://www.instagram.com/p/..."></textarea>
+      <div class="wb-row">
+        <button type="button" class="btn primary" id="checkBtn"><i class="fa-solid fa-check"></i> 檢查</button>
+        <label for="igSeiyuu" style="font-size:0.8rem;color:var(--text-muted)">IG 網址沒有帳號名時算誰的：</label>
+        <select id="igSeiyuu" class="wb-select"></select>
+      </div>
+      <ul class="res-list" id="resList"></ul>
+      <div id="draftWrap" hidden>
+        <div class="wb-row"><strong style="font-size:0.9rem">FOODS 草稿</strong><button type="button" class="mini" data-copy="draftOut"><i class="fa-regular fa-copy"></i> 複製</button></div>
+        <pre class="wb-out" id="draftOut"></pre>
+        <p class="wb-lede" style="margin-top:8px">分類請從 <span id="catList"></span> 擇一；草稿預設標「待確認」，核對完原貼文再改成「貼文提及」或「照片所見」。</p>
+      </div>
+    </section>
+
+    <section class="episode-card wb-section" aria-labelledby="logH">
+      <h2 id="logH"><i class="fa-solid fa-calendar-check ic-pink"></i> ③ 更新檢查進度</h2>
+      <p class="wb-lede">在表格按「標記今天查完」後，這裡會產生新的 <code>check-log.js</code>，整份覆蓋原檔即可（只在這個頁面暫存，重新整理就會清掉）。</p>
+      <div class="wb-row"><button type="button" class="mini" data-copy="logOut"><i class="fa-regular fa-copy"></i> 複製</button><span class="age" id="logHint">還沒有標記任何人</span></div>
+      <pre class="wb-out" id="logOut"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="./">← 回到聲優同款食物資料庫</a>　｜　資料格式見 <a href="https://github.com/SakakiFu/SakakiFu.github.io/tree/main/hasunosora-food" target="_blank" rel="noopener">GitHub 說明</a></p>
+  </footer>
+
+  <script src="../hasunosora-guide/js/core/config.js"></script>
+  <script src="js/data/seiyuu-food-data.js"></script>
+  <script src="js/data/check-log.js"></script>
+  <script>
+    "use strict";
+
+    var ID_PREFIX = {
+      "野中ここな":"nonaka", "佐々木琴子":"sasaki", "楡井希実":"nirei", "菅叶和":"suga", "月音こな":"tsukine",
+      "葉山風花":"hayama", "来栖りん":"kurusu", "三宅美羽":"miyake", "進藤天音":"shindo", "花宮初奈":"hanamiya", "櫻井陽菜":"sakurai"
+    };
+    var DEFAULT_SINCE = "2025-11-10";
+    var X_RE = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/g;
+    var IG_RE = /https?:\/\/(?:www\.)?instagram\.com\/(?:([A-Za-z0-9_.]+)\/)?(?:p|reel|reels)\/([A-Za-z0-9_-]+)/g;
+
+    function esc(v){
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+        return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+      });
+    }
+    function jstToday(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+    function daysSince(d){ return d ? Math.round((Date.parse(jstToday()) - Date.parse(d)) / 864e5) : null; }
+    function xStatusDate(id){
+      var ms = Number((BigInt(id) >> 22n) + 1288834974657n);
+      return new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
+    }
+    function postKey(url){
+      var m = /(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/(\d+)/.exec(url || "");
+      if (m) return "x:" + m[1];
+      m = /instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(?:p|reel|reels)\/([A-Za-z0-9_-]+)/.exec(url || "");
+      return m ? "ig:" + m[1] : url;
+    }
+    function xSearch(handle, since, images){
+      var q = "from:" + handle + " since:" + since + (images ? " filter:images" : "");
+      return "https://x.com/search?q=" + encodeURIComponent(q) + "&f=live";
+    }
+    function grokPrompt(s, since){
+      return "請列出 X 帳號 @" + s.x + "（" + s.name + "）在 " + since + "（含）之後發的貼文中，"
+        + "所有提到或拍到食物、飲料、甜點、餐廳、咖啡廳的貼文。每則請給：發文日期、貼文網址（https://x.com/" + s.x + "/status/...）、"
+        + "貼文原文全文、提到的食物、店名（貼文沒寫店名就寫「無」，不要推測）。"
+        + "只列你實際找到的貼文，不要編造網址；找不到就說找不到。依日期由舊到新排列。";
+    }
+    function copyText(text, btn){
+      var done = function(){ var o = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-check"></i> 已複製'; setTimeout(function(){ btn.innerHTML = o; }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      else { fallbackCopy(text); done(); }
+    }
+    function fallbackCopy(text){
+      var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      t.remove();
+    }
+
+    /* ---------- 已收錄的貼文與每人的最新紀錄 ---------- */
+    var known = {};
+    var stats = {};
+    FOODS.forEach(function(f){
+      var k = postKey(f.source && f.source.url);
+      (known[k] = known[k] || []).push(f.id);
+      var st = stats[f.seiyuu] = stats[f.seiyuu] || { n: 0, latest: "", maxNo: 0 };
+      st.n++;
+      if (f.date > st.latest) st.latest = f.date;
+      var m = /-(\d+)$/.exec(f.id);
+      if (m) st.maxNo = Math.max(st.maxNo, +m[1]);
+    });
+    var log = JSON.parse(JSON.stringify(CHECK_LOG));
+    var touched = {};
+
+    var byX = {}, xHandle = {};
+    SEIYUU.forEach(function(s){ if (s.x) { byX[s.x.toLowerCase()] = s.name; xHandle[s.x.toLowerCase()] = s.x; } });
+    Object.keys(typeof X_ALT_ACCOUNTS === "object" ? X_ALT_ACCOUNTS : {}).forEach(function(h){ byX[h.toLowerCase()] = X_ALT_ACCOUNTS[h]; xHandle[h.toLowerCase()] = h; });
+    var byIG = {};
+    SEIYUU.forEach(function(s){ if (s.ig) byIG[s.ig.toLowerCase()] = s.name; });
+
+    /* ---------- ① 表格 ---------- */
+    function ageHtml(d){
+      if (!d) return '<span class="age old">未查</span>';
+      var n = daysSince(d);
+      return '<span class="age' + (n >= 14 ? ' old' : '') + '">' + n + ' 天前</span>';
+    }
+    function renderDue(){
+      document.getElementById("dueBody").innerHTML = SEIYUU.map(function(s, i){
+        var st = stats[s.name] || { n: 0, latest: "" };
+        var e = log[s.name] || {};
+        var since = e.x || DEFAULT_SINCE;
+        var xCell = s.x
+          ? '<span class="lk"><a class="mini" href="' + esc(xSearch(s.x, since, false)) + '" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> 全部</a>'
+            + '<a class="mini" href="' + esc(xSearch(s.x, since, true)) + '" target="_blank" rel="noopener"><i class="fa-regular fa-image"></i> 有圖</a>'
+            + '<button type="button" class="mini" data-grok="' + i + '"><i class="fa-regular fa-copy"></i> 問 Grok</button></span>'
+          : "—";
+        var igCell = s.ig
+          ? '<a class="mini" href="https://www.instagram.com/' + esc(s.ig) + '/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @' + esc(s.ig) + '</a> '
+            + '<span class="age">已查到 ' + esc(e.ig || "未查") + '</span>'
+          : "—";
+        return '<tr><td><span class="name"><span class="dot" style="background:' + esc(s.color) + '"></span>' + esc(s.name) + '</span></td>'
+          + '<td>' + st.n + '</td><td>' + esc(st.latest || "—") + '</td>'
+          + '<td><span class="' + (touched[s.name] ? 'changed' : '') + '">' + esc(e.x || "未查") + '</span> ' + ageHtml(e.x) + '</td>'
+          + '<td>' + xCell + '</td><td>' + igCell + '</td>'
+          + '<td><button type="button" class="mini' + (touched[s.name] ? ' done' : '') + '" data-done="' + i + '">'
+          + (touched[s.name] ? '<i class="fa-solid fa-check"></i> 已標記' : '標記今天查完') + '</button></td></tr>';
+      }).join("");
+    }
+    document.getElementById("dueBody").addEventListener("click", function(e){
+      var g = e.target.closest("[data-grok]");
+      if (g) {
+        var s = SEIYUU[+g.dataset.grok];
+        copyText(grokPrompt(s, (log[s.name] || {}).x || DEFAULT_SINCE), g);
+        return;
+      }
+      var d = e.target.closest("[data-done]");
+      if (d) {
+        var p = SEIYUU[+d.dataset.done];
+        var today = jstToday();
+        if (touched[p.name]) { log[p.name] = JSON.parse(JSON.stringify(CHECK_LOG[p.name] || {})); delete touched[p.name]; }
+        else { log[p.name] = { x: p.x ? today : null, ig: p.ig ? today : null }; touched[p.name] = true; }
+        renderDue();
+        renderLog();
+      }
+    });
+
+    /* ---------- ③ check-log.js ---------- */
+    function renderLog(){
+      var lines = SEIYUU.map(function(s){
+        var e = log[s.name] || {};
+        return '  ' + JSON.stringify(s.name) + ': { "x": ' + JSON.stringify(e.x || null) + ', "ig": ' + JSON.stringify(e.ig || null) + ' }';
+      });
+      var alt = Object.keys(typeof X_ALT_ACCOUNTS === "object" ? X_ALT_ACCOUNTS : {}).map(function(h){
+        return '  ' + JSON.stringify(h) + ': ' + JSON.stringify(X_ALT_ACCOUNTS[h]);
+      });
+      document.getElementById("logOut").textContent =
+        "/* 蓮之空聲優同款食物資料庫 — 檢查進度\n"
+        + " * 每位聲優的 X／IG「已經查到哪一天」（含當天）。下次只要查這天之後的新貼文。\n"
+        + " * 查完一輪後，到 update.html 按「標記今天查完」，把產生的內容整份貼回這個檔案。\n"
+        + " * 大括號裡請維持 JSON 格式（key 加雙引號、最後一項不要逗號），scripts/food_check.py 會讀這份檔案。\n"
+        + " */\n"
+        + "var CHECK_LOG = {\n" + lines.join(",\n") + "\n};\n\n"
+        + "/* 聲優的其他 X 帳號（貼上網址時用來判斷是誰） */\n"
+        + "var X_ALT_ACCOUNTS = {\n" + alt.join(",\n") + "\n};\n";
+      var n = Object.keys(touched).length;
+      document.getElementById("logHint").textContent = n ? "已標記 " + n + " 位：" + Object.keys(touched).join("、") : "還沒有標記任何人";
+    }
+
+    /* ---------- ② 檢查網址 ---------- */
+    var igSel = document.getElementById("igSeiyuu");
+    igSel.innerHTML = '<option value="">（自己填）</option>' + SEIYUU.filter(function(s){ return s.ig; }).map(function(s){
+      return '<option>' + esc(s.name) + '</option>';
+    }).join("");
+    document.getElementById("catList").textContent = CATEGORIES.join("／");
+
+    function draftLine(o){
+      return '{ id:' + JSON.stringify(o.id) + ', seiyuu:' + JSON.stringify(o.seiyuu) + ', foodNameJa:"", foodNameZh:"", category:"", shopId:null, '
+        + 'date:' + JSON.stringify(o.date) + ', source:{platform:' + JSON.stringify(o.platform) + ', url:' + JSON.stringify(o.url) + '}, '
+        + 'tags:["待確認"], note:"貼文原文：「」" },';
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", function(){
+      var text = document.getElementById("pasteIn").value;
+      var found = [], seen = {}, m;
+      X_RE.lastIndex = 0;
+      while ((m = X_RE.exec(text))) {
+        if (seen["x:" + m[2]]) continue;
+        seen["x:" + m[2]] = 1;
+        var handle = xHandle[m[1].toLowerCase()] || m[1];
+        found.push({ key: "x:" + m[2], platform: "X", url: "https://x.com/" + handle + "/status/" + m[2], seiyuu: byX[m[1].toLowerCase()] || "", handle: handle, date: xStatusDate(m[2]) });
+      }
+      IG_RE.lastIndex = 0;
+      while ((m = IG_RE.exec(text))) {
+        if (seen["ig:" + m[2]]) continue;
+        seen["ig:" + m[2]] = 1;
+        var who = m[1] ? (byIG[m[1].toLowerCase()] || "") : igSel.value;
+        found.push({ key: "ig:" + m[2], platform: "IG", url: "https://www.instagram.com/p/" + m[2] + "/", seiyuu: who, handle: m[1] || "", date: "YYYY-MM-DD" });
+      }
+      found.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+
+      var next = {};
+      var drafts = [];
+      document.getElementById("resList").innerHTML = found.length ? found.map(function(f){
+        if (known[f.key]) {
+          return '<li><span class="tag have">已收錄</span>' + esc(known[f.key].join("、")) + '　<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.url) + '</a></li>';
+        }
+        var warn = "";
+        if (!f.seiyuu) warn = '<span class="tag warn">不知道是哪位聲優</span>';
+        var prefix = ID_PREFIX[f.seiyuu] || "xxx";
+        if (!(prefix in next)) next[prefix] = ((stats[f.seiyuu] || {}).maxNo || 0);
+        next[prefix]++;
+        f.id = prefix + "-" + String(next[prefix]).padStart(3, "0");
+        drafts.push(draftLine(f));
+        return '<li><span class="tag new">新的</span>' + warn + esc(f.seiyuu || ("@" + f.handle)) + '・' + esc(f.date) + '　<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.url) + '</a></li>';
+      }).join("") : '<li>沒有找到 X 或 IG 的貼文網址。</li>';
+
+      document.getElementById("draftWrap").hidden = !drafts.length;
+      document.getElementById("draftOut").textContent = drafts.join("\n");
+    });
+
+    document.addEventListener("click", function(e){
+      var b = e.target.closest("[data-copy]");
+      if (b) copyText(document.getElementById(b.dataset.copy).textContent, b);
+    });
+
+    /* ---------- 導覽列（沿用巡禮指南的 NAV_ITEMS） ---------- */
+    (function(){
+      var nav = document.getElementById("siteNav");
+      if (!nav || typeof NAV_ITEMS === "undefined") return;
+      var guideBase = new URL("../hasunosora-guide/", location.href);
+      nav.innerHTML = NAV_ITEMS.map(function(n){
+        return '<a class="nav-btn" href="' + esc(new URL(n.href, guideBase).href) + '">'
+          + '<i class="fa-solid ' + esc(n.icon) + '"></i> <span class="nav-full">' + esc(n.label) + '</span><span class="nav-short">' + esc(n.short) + '</span></a>';
+      }).join("");
+    })();
+
+    renderDue();
+    renderLog();
+  </script>
+</body>
+</html>
