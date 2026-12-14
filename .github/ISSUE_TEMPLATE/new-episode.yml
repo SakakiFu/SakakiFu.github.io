@@ -1,0 +1,55 @@
+name: 新集數待整理
+description: 看到新的一集，先記下來之後再整理進網站
+title: "[新集數] "
+labels: ["資料待補"]
+body:
+  - type: markdown
+    attributes:
+      value: 整理步驟見 [MAINTAINING.md](https://github.com/SakakiFu/SakakiFu.github.io/blob/main/MAINTAINING.md)。
+  - type: dropdown
+    id: series
+    attributes:
+      label: 系列
+      options:
+        - せーはす Plus
+        - 劇場版大賣祈願
+        - せーはす 103
+        - せーはす 104
+        - せーはす 105
+        - 新系列（寫在備註）
+    validations:
+      required: true
+  - type: input
+    id: ep
+    attributes:
+      label: 集數與標題
+      placeholder: "EP 23 小組旅 ○○篇"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: YouTube 網址
+    validations:
+      required: true
+  - type: textarea
+    id: places
+    attributes:
+      label: 外景地點／餐廳（知道的話）
+  - type: textarea
+    id: foods
+    attributes:
+      label: 吃了什麼（知道的話）
+  - type: checkboxes
+    id: todo
+    attributes:
+      label: 進度
+      options:
+        - label: 已加進資料檔（id、epNum、title、cast、videoId）
+        - label: 地點已加 mapQuery，且 map-coordinates.js 有座標
+        - label: 時間軸已補
+        - label: validate_data.py 通過、本機預覽確認
+  - type: textarea
+    id: note
+    attributes:
+      label: 備註
